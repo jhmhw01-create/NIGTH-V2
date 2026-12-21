@@ -126,3 +126,21 @@ test('React build no longer reads a hand-maintained archive catalog',async()=>{
   assert.doesNotMatch(buildSource,/src\/data\/archive\.json|archive\.json/);
   assert.match(buildSource,/buildSearchCatalog/);
 });
+
+test('music search finds the new release with or without spaces, and includes unit tracks',()=>{
+  for(const query of ['FEVER','피버','Bad Manners','badmanners','배드 매너스','배드매너스','HOTEL FEVER']){
+    assert.ok(searchRecords(catalog,{query,category:'music'}).some(record=>record.href==='fever-2031.html'),query);
+  }
+  assert.ok(searchRecords(catalog,{query:'MIRROR',category:'music'}).some(record=>record.href==='mirror-2024.html'));
+  assert.ok(!searchRecords(catalog,{query:'MIRROR',category:'group'}).some(record=>record.href==='mirror-2024.html'));
+});
+
+test('quick searches follow the latest release even when a newer event is announced',async()=>{
+  const notices=JSON.parse(await readFile(new URL('../src/data/notices.json',import.meta.url),'utf8'));
+  const data={routes:reactRoutes,documents,albums};
+  const current=buildSearchCatalog({...data,notices});
+  assert.deepEqual(current.suggestions,['FEVER','Bad Manners']);
+  for(const query of current.suggestions)assert.ok(searchRecords(current,{query}).some(r=>r.href==='fever-2031.html'));
+  const release={date:'2032-01-01',release:{album:'Sample',track:'Track'}};
+  assert.deepEqual(buildSearchCatalog({...data,notices:[{date:'2032-02-01'},release,...notices]}).suggestions,['Sample','Track']);
+});

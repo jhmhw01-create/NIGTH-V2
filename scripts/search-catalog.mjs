@@ -1,4 +1,4 @@
-import {albumRoutes,stageRoutes,fanclubDetailRoutes,storyRoutes,playerRoutes,collectionRoutes,editorialRoutes,eventRoutes,personalRoutes,visualRoutes,memberContentRoutes} from '../src/react/routes.mjs';
+import {albumRoutes,stageRoutes,fanclubDetailRoutes,storyRoutes,playerRoutes,collectionRoutes,editorialRoutes,eventRoutes,personalRoutes,visualRoutes,memberContentRoutes,listenDetailRoutes} from '../src/react/routes.mjs';
 
 export const searchLabels={
   group:'그룹 · 연혁',
@@ -43,7 +43,7 @@ export function archiveFallback(catalog){
 }
 
 const sets={
-  music:new Set([...albumRoutes,'discography.html','listen.html','highlight-medley.html']),
+  music:new Set([...albumRoutes,...listenDetailRoutes,'discography.html','listen.html','highlight-medley.html']),
   stage:new Set(stageRoutes),
   luna:new Set(['fanclub.html','store.html','with-luna.html',...fanclubDetailRoutes,...eventRoutes.filter(route=>route!=='doha-play-on.html')]),
   stories:new Set(['contents.html','if-night.html','doha-play-on.html',...personalRoutes,...storyRoutes,...playerRoutes,...memberContentRoutes]),
@@ -121,7 +121,7 @@ export function categoryForRoute(route){
   return 'group';
 }
 
-export function buildSearchCatalog({routes,documents,albums}){
+export function buildSearchCatalog({routes,documents,albums,notices=[]}){
   const records=routes.map(route=>{
     const document=documents[route]||{};
     const head=document.headHtml||'';
@@ -161,5 +161,7 @@ export function buildSearchCatalog({routes,documents,albums}){
     hrefs.add(record.href);
     if(!Object.hasOwn(searchLabels,record.category))throw new Error('Unknown search category: '+record.category);
   }
-  return {labels:searchLabels,records};
+  const latest=notices.filter(item=>item.release).sort((a,b)=>b.date.localeCompare(a.date))[0]?.release;
+  const suggestions=latest?[latest.album,latest.track]:[];
+  return {labels:searchLabels,records,suggestions};
 }

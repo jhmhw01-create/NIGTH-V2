@@ -37,7 +37,9 @@ export function renderCollections(content, collections) {
   const membershipSlots=[...content.matchAll(/\{\{memberships:(\d+)\}\}/g)].map(match=>Number(match[1]));
   const membershipMax=membershipSlots.length?Math.max(...membershipSlots):-1;
   const newerMemberships=membershipMax>=0?(collections.memberships||[]).slice(membershipMax+1).toReversed():[];
+  const gallerySlots=[...content.matchAll(/\{\{galleryCards:(\d+)\}\}/g)].map(match=>collections.galleryCards?.[Number(match[1])]);
   const expanded=content
+    .replace(/\{\{galleryCount:([a-z]+)\}\}/g,(_,category)=>String(gallerySlots.filter(card=>category==='all'||card?.category===category).length))
     .replace(/\{\{contentsCount:([a-z]+)\}\}/g,(_,category)=>String(contentsRecords.filter(record=>category==='all'||record.category===category).length))
     .replaceAll('{{contentsEntries:all}}',contentsRecords.map(ContentsEntry).join('\n'))
     .replaceAll('{{noticeYears}}',()=>noticeYears(collections.notices||[]).map(year=>`<option value="${year}">${year}</option>`).join(''))

@@ -190,5 +190,221 @@
     "attributesHtml": " class=\"gallery-archive-entry\"",
     "bodyTemplateHtml": "<img src=\"assets/images/fever/008.webp\" alt=\"NIGHT · HIGH CLASS 단체 콘셉트 포토\" loading=\"lazy\"><div><span>2031.05.19 · ALBUM</span><h2>{{title}}</h2><p>세 버전의 포토북과 〈Bad Manners〉 뮤직비디오 스틸, 쇼케이스와 음악방송까지 총 158장.</p><a href=\"fever-2031.html\">ENTER FEVER ↗</a></div>",
     "href": "fever-2031.html"
+  },
+  {
+    "id": "gallery-return-2030",
+    "category": "music",
+    "title": "RETURN",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/return/album/return-origin-cover.webp\" alt=\"NIGHT RETURN ORIGIN cover\" loading=\"lazy\" decoding=\"async\"><div><span>2030.11.15 · ALBUM ARCHIVE</span><h2>{{title}}</h2><p>세 버전의 앨범 사진부터 〈5MM〉 뮤직비디오와 음악방송 무대까지.</p><a href=\"return-2030.html\">VIEW RETURN ↗</a></div>",
+    "href": "return-2030.html"
+  },
+  {
+    "id": "gallery-sometime",
+    "category": "music",
+    "title": "SOMETIME",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/sometime/night-sometime-album-cover.webp\" alt=\"NIGHT SOMETIME 앨범 커버\" loading=\"lazy\" decoding=\"async\"><div><span>2030.04.08 · ALBUM · 107 IMAGES</span><h2>{{title}}</h2><p>SOMEDAY와 SOMEWHERE 두 버전의 콘셉트 포토, 〈CINEMATIC〉 뮤직비디오와 퍼포먼스.</p><a href=\"sometime.html\">VIEW SOMETIME ↗</a></div>",
+    "href": "sometime.html"
+  },
+  {
+    "id": "gallery-so-good-2028",
+    "category": "music",
+    "title": "SO GOOD",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/2028/so-good/album-cover.webp\" alt=\"WOOHYUN × JIWOO SO GOOD 앨범 커버\" loading=\"lazy\" decoding=\"async\"><div><span>2028.06.16 · UNIT ALBUM</span><h2>{{title}}</h2><p>록 페스티벌에서 방송 무대까지, 우현과 지우가 함께한 유닛 활동.</p><a href=\"so-good-2028.html\">VIEW SO GOOD ↗</a></div>",
+    "href": "so-good-2028.html"
+  },
+  {
+    "id": "gallery-phantom-2026",
+    "category": "music",
+    "title": "PHANTOM",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/PHANTOM_ALBUM/A-B.group.webp\" alt=\"PHANTOM A / B NIGHT 단체 비주얼\" loading=\"lazy\" decoding=\"async\"><div><span>2026.09.14 · ALBUM ARCHIVE</span><h2>{{title}}</h2><p>A와 B 두 버전의 콘셉트 포토와 앨범 패키지, 〈ILLUSION〉 활동 사진.</p><a href=\"phantom-2026.html\">VIEW PHANTOM ↗</a></div>",
+    "href": "phantom-2026.html"
+  },
+  {
+    "id": "gallery-fashion-week-2030",
+    "category": "visual",
+    "title": "FASHION WEEK",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/2030_FASHION_WEEK/MILAN SS DOHA-RUNWAY.webp\" alt=\"2030 FASHION WEEK DOHA 이미지\" loading=\"lazy\" decoding=\"async\"><div><span>2030 · FASHION</span><h2>{{title}}</h2><p>도하부터 태훈까지 다섯 멤버의 패션위크 공식 사진.</p><a href=\"fashion-week-2030.html\">VIEW FASHION WEEK ↗</a></div>",
+    "href": "fashion-week-2030.html"
+  },
+  {
+    "id": "gallery-luxury-brand-ambassador-2030",
+    "category": "visual",
+    "title": "LUXURY BRAND AMBASSADOR",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/2030 NIGHT-LUXURY BRAND AMBASSADOR/DOHA × Saint Laurent.webp\" alt=\"DOHA × SAINT LAURENT 2030 Brand Ambassador image\" loading=\"lazy\" decoding=\"async\"><div><span>2030 · CAMPAIGN</span><h2>{{title}}</h2><p>다섯 멤버가 각자의 브랜드와 함께한 앰배서더 활동 사진.</p><a href=\"luxury-brand-ambassador-2030.html\">VIEW LUXURY BRAND AMBASSADOR ↗</a></div>",
+    "href": "luxury-brand-ambassador-2030.html"
+  },
+  {
+    "id": "gallery-night-selfie-archive",
+    "category": "visual",
+    "title": "NIGHT SELFIE ARCHIVE",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/selfie/doha bed selfie.webp\" alt=\"DOHA BED SELFIE\" loading=\"lazy\" decoding=\"async\"><div><span>SELFIE · PHOTO ARCHIVE</span><h2>{{title}}</h2><p>운동 직후부터 무대 뒤와 눈사람 옆까지, 다섯 가지 테마로 모은 셀피.</p><a href=\"night-selfie-archive.html\">VIEW NIGHT SELFIE ARCHIVE ↗</a></div>",
+    "href": "night-selfie-archive.html"
+  },
+  {
+    "id": "gallery-member-fragrance-match",
+    "category": "visual",
+    "title": "MEMBER FRAGRANCE MATCH",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/NIGHT-MEMBER FRAGRANCE MATCH/DOHA × Tom Ford Oud Wood.webp\" alt=\"DOHA × TOM FORD OUD WOOD fragrance match image\" loading=\"lazy\" decoding=\"async\"><div><span>EDITORIAL · FRAGRANCE MATCH</span><h2>{{title}}</h2><p>다섯 멤버의 이미지와 어울리는 향수를 짝지은 화보.</p><a href=\"member-fragrance-match.html\">VIEW MEMBER FRAGRANCE MATCH ↗</a></div>",
+    "href": "member-fragrance-match.html"
+  },
+  {
+    "id": "gallery-after-hours-photobook",
+    "category": "visual",
+    "title": "AFTER HOURS PHOTOBOOK",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/NIGHT_AFTER_HOURS_PHOTOBOOK/FRONT COVER.webp\" alt=\"NIGHT AFTER HOURS PHOTOBOOK 전면 표지\" loading=\"lazy\" decoding=\"async\"><div><span>VISUAL · PHOTOBOOK</span><h2>{{title}}</h2><p>ALLURE, PROVOCATION, DANGER 세 콘셉트와 BEHIND THE SCENES로 구성된 NIGHT의 독립 화보 프로젝트.</p><a href=\"after-hours-photobook.html\">VIEW AFTER HOURS PHOTOBOOK ↗</a></div>",
+    "href": "after-hours-photobook.html"
+  },
+  {
+    "id": "gallery-halloween-2026",
+    "category": "visual",
+    "title": "HALLOWEEN 2026",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/HALLOWEEN_COSTUME/halloween-2026.webp\" alt=\"NIGHT HALLOWEEN 2026 단체 비주얼\" loading=\"lazy\" decoding=\"async\"><div><span>VISUAL · COSTUME COLLECTION</span><h2>{{title}}</h2><p>NIGHT 다섯 멤버의 두 가지 HALLOWEEN COSTUME 비주얼 컬렉션.</p><a href=\"halloween-2026.html\">VIEW HALLOWEEN 2026 ↗</a></div>",
+    "href": "halloween-2026.html"
+  },
+  {
+    "id": "gallery-debut-archive",
+    "category": "visual",
+    "title": "DEBUT ARCHIVE",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/visual-archive/who-is-night.webp\" alt=\"WHO IS NIGHT?\" loading=\"lazy\" decoding=\"async\"><div><span>DEBUT · PROMOTION</span><h2>{{title}}</h2><p>첫 티저부터 다섯 멤버의 공개까지, NIGHT의 이름을 세상에 알린 데뷔 프로모션.</p><a href=\"debut-archive.html\">VIEW DEBUT ARCHIVE ↗</a></div>",
+    "href": "debut-archive.html"
+  },
+  {
+    "id": "gallery-jiwoo-woohyun-mariners-2030",
+    "category": "stage",
+    "title": "JIWOO × WOOHYUN",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/night-baseball/05-jiwoo-woohyun-pre-game-practice.webp\" alt=\"JIWOO와 WOOHYUN의 경기 전 연습\" loading=\"lazy\" decoding=\"async\"><div><span>2030.09.07 · INCHEON MARINERS</span><h2>{{title}}</h2><p>INCHEON MARINERS 홈경기에서 시구를 맡은 지우와 시타를 맡은 우현의 현장 기록.</p><a href=\"jiwoo-woohyun-mariners-2030.html\">VIEW JIWOO × WOOHYUN ↗</a></div>",
+    "href": "jiwoo-woohyun-mariners-2030.html"
+  },
+  {
+    "id": "gallery-ihwan-mariners-2030",
+    "category": "stage",
+    "title": "IHWAN",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/night-baseball/ihwan-before-national-anthem.webp\" alt=\"IHWAN의 애국가 제창 직전\" loading=\"lazy\" decoding=\"async\"><div><span>2030.07.20 · INCHEON MARINERS</span><h2>{{title}}</h2><p>INCHEON MARINERS 홈경기 시작 전, 그라운드에서 애국가를 부른 이환의 모습.</p><a href=\"ihwan-mariners-2030.html\">VIEW IHWAN ↗</a></div>",
+    "href": "ihwan-mariners-2030.html"
+  },
+  {
+    "id": "gallery-doha-taehoon-mariners-2030",
+    "category": "stage",
+    "title": "DOHA × TAEHOON",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/night-baseball/01-doha-taehoon-pre-game-practice.webp\" alt=\"DOHA와 TAEHOON의 경기 전 시구·시타 연습\" loading=\"lazy\" decoding=\"async\"><div><span>2030.05.18 · INCHEON MARINERS</span><h2>{{title}}</h2><p>INCHEON MARINERS 홈경기에서 시구를 맡은 도하와 시타를 맡은 태훈의 현장 기록.</p><a href=\"doha-taehoon-mariners-2030.html\">VIEW DOHA × TAEHOON ↗</a></div>",
+    "href": "doha-taehoon-mariners-2030.html"
+  },
+  {
+    "id": "gallery-coachella-2029",
+    "category": "stage",
+    "title": "COACHELLA 2029",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/NIGHT_coachella/coachella-before-stage-backstage.webp\" alt=\"COACHELLA 공연 전 백스테이지의 NIGHT\" loading=\"lazy\" decoding=\"async\"><div><span>2029 · FESTIVAL ARCHIVE</span><h2>{{title}}</h2><p>NIGHT가 COACHELLA 무대에 오른 순간. 공연 전부터 메인 스테이지, 공연 후 인터뷰와 프레스 포토까지 이어지는 공식 기록.</p><a href=\"coachella-2029.html\">VIEW COACHELLA 2029 ↗</a></div>",
+    "href": "coachella-2029.html"
+  },
+  {
+    "id": "gallery-global-special-music-show",
+    "category": "stage",
+    "title": "GLOBAL SPECIAL MUSIC SHOW",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/GLOBAL SPECIAL MUSIC SHOW/GLOBAL SPECIAL MUSIC SHOW OPENING.webp\" alt=\"GLOBAL SPECIAL MUSIC SHOW 오프닝 무대의 NIGHT\" loading=\"lazy\" decoding=\"async\"><div><span>MUSIC SHOW · PERFORMANCE ARCHIVE</span><h2>{{title}}</h2><p>오프닝부터 메인 스테이지, 엔딩까지 세 장면으로 이어지는 NIGHT의 스페셜 음악방송 무대 기록.</p><a href=\"global-special-music-show.html\">VIEW GLOBAL SPECIAL MUSIC SHOW ↗</a></div>",
+    "href": "global-special-music-show.html"
+  },
+  {
+    "id": "gallery-woohyun-jiwoo-unit-2024",
+    "category": "stage",
+    "title": "WOOHYUN × JIWOO UNIT",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/WOOHYUN_X_JIWOO_UNIT/WOOHYUN X JIWOO UNIT.webp\" alt=\"WOOHYUN X JIWOO UNIT\" loading=\"lazy\" decoding=\"async\"><div><span>2024 · UNIT ACTIVITY ARCHIVE</span><h2>{{title}}</h2><p>NO SIGNAL 활동 이후, TAEHOON 합류 전 WOOHYUN과 JIWOO가 함께한 유닛 무대와 팬사인회 기록.</p><a href=\"woohyun-jiwoo-unit-2024.html\">VIEW WOOHYUN × JIWOO UNIT ↗</a></div>",
+    "href": "woohyun-jiwoo-unit-2024.html"
+  },
+  {
+    "id": "gallery-concert-archive",
+    "category": "stage",
+    "title": "CONCERT ARCHIVE",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/visual-archive/concert-01.webp\" alt=\"1ST CONCERT · INTO THE NIGHT\" loading=\"lazy\" decoding=\"async\"><div><span>LIVE · TOUR</span><h2>{{title}}</h2><p>태훈이 합류한 뒤 다섯 멤버가 함께한 단독 콘서트와 해외 투어 기록.</p><a href=\"concert-archive.html\">VIEW CONCERT ARCHIVE ↗</a></div>",
+    "href": "concert-archive.html"
+  },
+  {
+    "id": "gallery-night-in-the-house-2030",
+    "category": "luna",
+    "title": "NIGHT IN THE HOUSE",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/FANMEETING-NIGHT-IN-THE-HOUSE/night-in-the-house-2030-fanmeeting-poster.webp\" alt=\"NIGHT IN THE HOUSE 2030 Fanmeeting Poster\" loading=\"lazy\" decoding=\"async\"><div><span>2030.07.06 · FANMEETING · 63 IMAGES</span><h2>{{title}}</h2><p>토크와 게임, 코스프레, 스페셜 스테이지와 앵콜까지 NIGHT와 LUNA가 한집에서 함께한 팬미팅의 전체 기록.</p><a href=\"night-in-the-house-2030.html\">VIEW NIGHT IN THE HOUSE ↗</a></div>",
+    "href": "night-in-the-house-2030.html"
+  },
+  {
+    "id": "gallery-moonlight-club-2029",
+    "category": "luna",
+    "title": "MOONLIGHT CLUB",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/FANCONCERT MOONLIGHT CLUB/FANCONCERT MOONLIGHT CLUB MAIN POSTER.webp\" alt=\"MOONLIGHT CLUB 메인 포스터\" loading=\"lazy\" decoding=\"async\"><div><span>2029.10.13 — 2029.10.14 · SMALL THEATER FAN-CON</span><h2>{{title}}</h2><p>NIGHT와 LUNA가 가까이 마주한 이틀의 밤. 공연과 이야기, 다양한 무대로 채운 첫 번째 FAN-CON의 공식 기록.</p><a href=\"moonlight-club-2029.html\">VIEW MOONLIGHT CLUB ↗</a></div>",
+    "href": "moonlight-club-2029.html"
+  },
+  {
+    "id": "gallery-season-greetings-2029",
+    "category": "luna",
+    "title": "SUNDAY CLUB",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/2029/season-greetings/sunday-club-01-main.webp\" alt=\"2029 SUNDAY CLUB 대표 이미지\" loading=\"lazy\" decoding=\"async\"><div><span>2029.01.02 · SEASON’S GREETINGS · 22 IMAGES</span><h2>{{title}}</h2><p>브런치와 음악, 보드게임, 멤버별 휴식 장면과 하루의 끝까지 이어지는 NIGHT의 느긋한 일요일.</p><a href=\"season-greetings-2029.html\">VIEW SUNDAY CLUB ↗</a></div>",
+    "href": "season-greetings-2029.html"
+  },
+  {
+    "id": "gallery-night-files",
+    "category": "stories",
+    "title": "NIGHT FILES",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/member-misc/doha-selfie-sequence.webp\" alt=\"NIGHT FILES — DOHA 셀카 연사 기록\" loading=\"lazy\" decoding=\"async\"><div><span>MEMBER CONTENT · IMAGE COLLECTION</span><h2>{{title}}</h2><p>NIGHT 멤버들의 여러 이미지 기록을 다섯 가지 테마로 모은 자체 콘텐츠.</p><a href=\"night-files.html\">VIEW NIGHT FILES ↗</a></div>",
+    "href": "night-files.html"
+  },
+  {
+    "id": "gallery-nights-closet",
+    "category": "stories",
+    "title": "NIGHT'S CLOSET",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/nights-closet/nights-closet-doha.webp\" alt=\"NIGHT'S CLOSET — DOHA Wardrobe Sheet\" loading=\"lazy\" decoding=\"async\"><div><span>MEMBER CONTENT · WARDROBE SHEETS</span><h2>{{title}}</h2><p>NIGHT 멤버들의 Wardrobe Sheet를 한곳에 모은 비주얼 콘텐츠.</p><a href=\"nights-closet.html\">VIEW NIGHT&#x27;S CLOSET ↗</a></div>",
+    "href": "nights-closet.html"
+  },
+  {
+    "id": "gallery-documentary-2029",
+    "category": "stories",
+    "title": "MOMENTS OF THE NIGHT",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/NIGHT_DOCUMENTARY/01-opening-night-of-history.webp\" alt=\"NIGHT 다큐멘터리 오프닝 기록\" loading=\"lazy\" decoding=\"async\"><div><span>2029.12.01 · OFFICIAL DOCUMENTARY</span><h2>{{title}}</h2><p>무대 직전과 공연 후, 새벽 이동과 PARADISE 컴백, REST 녹음까지 이어지는 NIGHT의 공식 다큐멘터리 기록.</p><a href=\"documentary-2029.html\">VIEW MOMENTS OF THE NIGHT ↗</a></div>",
+    "href": "documentary-2029.html"
+  },
+  {
+    "id": "gallery-night-off-summer",
+    "category": "stories",
+    "title": "NIGHT OFF SUMMER",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/night-off-summer/NIGHT OFF SUMMER-DAY 1-INCHEON AIRPORT.webp\" alt=\"NIGHT OFF SUMMER · 인천공항에서 시작된 여행\" loading=\"lazy\" decoding=\"async\"><div><span>DAY 1–4 · AFTER LIVE</span><h2>{{title}}</h2><p>공항에서 바다로, 마지막 아침과 돌아갈 준비까지. 여름 휴가 4일과 휴가 후 첫 라이브의 전체 기록.</p><a href=\"night-off-summer.html\">VIEW NIGHT OFF SUMMER ↗</a></div>",
+    "href": "night-off-summer.html"
+  },
+  {
+    "id": "gallery-travel",
+    "category": "stories",
+    "title": "TRAVEL LOG",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/travel/full/01-incheon-airport.webp\" alt=\"NIGHT 멤버들의 여행 출발 기록\" loading=\"lazy\" decoding=\"async\"><div><span>LOS ANGELES · LAS VEGAS · NEW YORK</span><h2>{{title}}</h2><p>무대 밖으로 나선 다섯 멤버가 도시의 빛 사이에 남긴 여행 기록.</p><a href=\"travel.html\">VIEW TRAVEL LOG ↗</a></div>",
+    "href": "travel.html"
+  },
+  {
+    "id": "gallery-behind",
+    "category": "stories",
+    "title": "BEHIND LOG",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/behind/full/01-agency.webp\" alt=\"NIGHT 비하인드 기록\" loading=\"lazy\" decoding=\"async\"><div><span>OFFICIAL BEHIND ARCHIVE</span><h2>{{title}}</h2><p>연습실과 스케줄 사이, 무대가 끝난 뒤에도 계속되는 NIGHT의 기록.</p><a href=\"behind.html\">VIEW BEHIND LOG ↗</a></div>",
+    "href": "behind.html"
   }
 ]

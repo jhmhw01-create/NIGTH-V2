@@ -6,5 +6,12 @@ export function searchRecords(catalog,{query='',category='all',sort='category'})
   const normalize=value=>value.normalize('NFKC').toLocaleLowerCase().trim();
   const terms=normalize(query).split(/\s+/).filter(Boolean);
   const categories=Object.keys(catalog.labels);
-  return catalog.records.filter(record=>(category==='all'||record.category===category)&&terms.every(term=>normalize([record.title,record.summary,record.keywords,record.searchText].join(' ')).includes(term))).sort((a,b)=>(sort==='category'?categories.indexOf(a.category)-categories.indexOf(b.category):0)||a.title.localeCompare(b.title,'ko'));
+  return catalog.records.filter(record=>{
+    if(category!=='all'&&record.category!==category)return false;
+    if(!terms.length)return true;
+    const text=normalize([record.title,record.summary,record.keywords,record.searchText].join(' '));
+    // Support joined names like 배드매너스 without merging body text across sentences.
+    const names=normalize(record.keywords||record.title).replace(/\s+/g,'');
+    return terms.every(term=>text.includes(term)||names.includes(term));
+  }).sort((a,b)=>(sort==='category'?categories.indexOf(a.category)-categories.indexOf(b.category):0)||a.title.localeCompare(b.title,'ko'));
 }

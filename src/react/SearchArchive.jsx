@@ -25,7 +25,7 @@ export function SearchArchive({catalog,dimensions={}}) {
   useEffect(()=>{
     if(focusIndex.current!==null){grid.current?.children[focusIndex.current]?.focus();focusIndex.current=null;}
   },[limit]);
-  const results=useMemo(()=>searchRecords(catalog,state),[state]);
+  const results=useMemo(()=>searchRecords(catalog,state),[catalog,state]);
   const visible=results.slice(0,limit);
   const change=patch=>{focusIndex.current=null;setState(previous=>({...previous,...patch}));setLimit(18);};
   return <main>
@@ -41,7 +41,7 @@ export function SearchArchive({catalog,dimensions={}}) {
         <label htmlFor="archive-query">전체 아카이브 검색</label>
         <div className="archive-search-row"><input id="archive-query" type="search" placeholder="앨범, 멤버 이름 또는 콘텐츠" autoComplete="off" value={state.query} disabled={!ready} onChange={event=>change({query:event.target.value})}/><button type="reset" disabled={!ready}>초기화</button></div>
       </form>
-      <div className="search-suggestions" role="group" aria-label="바로 검색"><span>바로 검색</span>{['LUNA','BEHIND','DOHA','WOOHYUN','JIWOO','IHWAN','TAEHOON'].map(query=><button key={query} type="button" disabled={!ready} onClick={()=>change({query,category:'all'})}>{query}</button>)}</div>
+      <div className="search-suggestions" role="group" aria-label="바로 검색"><span>바로 검색</span>{[...(catalog.suggestions??[]),'LUNA','BEHIND','DOHA','WOOHYUN','JIWOO','IHWAN','TAEHOON'].map(query=><button key={query} type="button" disabled={!ready} onClick={()=>change({query,category:'all'})}>{query}</button>)}</div>
       {(state.query.trim()||state.category!=='all')&&<div className="search-conditions" aria-label="선택한 검색 조건"><span>검색어: {state.query.trim()||'없음'}</span><span>분류: {state.category==='all'?'전체':catalog.labels[state.category]}</span><button type="button" onClick={()=>change({query:'',category:'all',sort:'category'})}>조건 모두 해제</button></div>}
       <div id="archive-filters" role="group" aria-label="아카이브 분류">{['all',...Object.keys(catalog.labels)].map(category=><button key={category} type="button" data-category={category} aria-pressed={state.category===category} disabled={!ready} onClick={()=>change({category})}>{category==='all'?'전체':catalog.labels[category]} · {catalog.records.filter(record=>category==='all'||record.category===category).length}</button>)}</div>
       <div className="archive-results-head"><p id="archive-status" role="status" aria-live="polite">{state.category==='all'?'전체':catalog.labels[state.category]} · {results.length}개 기록 · {visible.length}개 표시</p><label>정렬<select id="archive-sort" value={state.sort} disabled={!ready} onChange={event=>change({sort:event.target.value})}><option value="category">분류순</option><option value="title">이름순</option></select></label></div>

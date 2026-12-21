@@ -18,9 +18,13 @@ test('all 62 expandable photo buttons, captions and sources stay exactly unchang
  assert.deepEqual(html.match(/<button[^>]*class="gallery-item[^>]*>[\s\S]*?<\/button>/g),expected);
 });
 test('FEVER leads album visuals while preserving previous destinations and order',async()=>{
- assert.deepEqual(html.match(/\{\{galleryCards:\d+\}\}/g),["{{galleryCards:0}}","{{galleryCards:1}}","{{galleryCards:4}}","{{galleryCards:23}}","{{galleryCards:22}}","{{galleryCards:6}}","{{galleryCards:7}}","{{galleryCards:9}}","{{galleryCards:11}}","{{galleryCards:12}}","{{galleryCards:15}}","{{galleryCards:18}}","{{galleryCards:2}}","{{galleryCards:5}}","{{galleryCards:8}}","{{galleryCards:16}}","{{galleryCards:17}}","{{galleryCards:3}}","{{galleryCards:21}}","{{galleryCards:10}}","{{galleryCards:13}}","{{galleryCards:19}}","{{galleryCards:14}}","{{galleryCards:20}}"]);
  const cards=JSON.parse(await readFile(new URL('../src/data/galleryCards.json',import.meta.url),'utf8'));
- assert.equal(cards.length,24);
+ const slots=[...html.matchAll(/\{\{galleryCards:(\d+)\}\}/g)].map(match=>Number(match[1]));
+ assert.equal(cards.length,51);
+ assert.deepEqual([...slots].sort((a,b)=>a-b),cards.map((_,index)=>index));
+ assert.deepEqual(slots.filter(i=>i<24),[0,1,4,23,22,6,7,9,11,12,15,18,2,5,8,16,17,3,21,10,13,19,14,20]);
+ assert.deepEqual(slots.map(i=>cards[i]).filter(card=>card.category==='music').map(card=>card.title),
+   ['FEVER','RETURN','SOMETIME','PARADOX','NIGHTMARE','PERSONA','SO GOOD','WINGS','SENSATIONAL','INFINITY','COMPLETE','AFTER HOURS','PHANTOM']);
  for(const card of cards)await access(new URL('../src/pages/'+card.href.replace('.html','.json'),import.meta.url));
 });
 test('gallery filters have separate groups, reset and a no-results message',async()=>{

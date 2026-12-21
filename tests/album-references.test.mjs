@@ -107,7 +107,7 @@ test('PHANTOM keeps its canonical link correction without mutating authored data
   assert.deepEqual(phantom, original);
 });
 
-test('all 106 search records preserve their IDs, URLs, order, and search metadata', async () => {
+test('all 106 search records preserve IDs and order with MIRROR in music', async () => {
   const catalog = await buildSourceSearchCatalog();
   assert.equal(catalog.records.length, 106);
   const entries = [...baseline.catalogEntries];
@@ -119,7 +119,11 @@ test('all 106 search records preserve their IDs, URLs, order, and search metadat
   // search metadata here; compare complete production catalogs in clean builds.
   const metadata = catalog.records.map(({id, href, title, category, keywords, image}) => ({id, href, title, category, keywords, image}));
   assert.deepEqual(metadata.splice(index, 1), [{"id":"fever-2031","href":"fever-2031.html","title":"FEVER — NIGHT","category":"music","keywords":"FEVER — NIGHT FEVER 피버 Bad Manners 배드 매너스 HOTEL FEVER 2031 HIGH CLASS HIGH FEVER HANGOVER","image":"assets/images/fever/008.webp"}]);
-  assert.equal(sha256(JSON.stringify(metadata)), baseline.catalogMetadataSha256);
+  const mirror = metadata.find(record => record.href === 'mirror-2024.html');
+  assert.equal(mirror.category, 'music');
+  // The original snapshot classified MIRROR under group. Check every other field against it.
+  const prior = metadata.map(record => record===mirror ? {...record,category:'group'} : record);
+  assert.equal(sha256(JSON.stringify(prior)), baseline.catalogMetadataSha256);
 });
 
 test('leftover numeric album references fail, even for valid indices and mixed tokens', () => {

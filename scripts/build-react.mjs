@@ -64,7 +64,8 @@ export async function buildReactPages() {
   const catalog=buildSearchCatalog({
     routes,
     documents:Object.fromEntries(routes.map(route=>[route,{headHtml:pages[route].headHtml,markup:preliminaryMarkup[route]}])),
-    albums:collections.albums
+    albums:collections.albums,
+    notices:collections.notices
   });
   const homeStyleVersion=await styleVersion('home-fashion.css');
   const discographyStyleVersion=await styleVersion('discography-fashion.css');
