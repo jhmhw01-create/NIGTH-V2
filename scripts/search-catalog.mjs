@@ -17,6 +17,7 @@ const routeKeywords={
   'ihwan-musical.html':'IHWAN 박이환 MUSICAL PERSONAL SCHEDULE STAGE PHOTO ARCHIVE',
   'woohyun-night-off.html':"WOOHYUN 성우현 RADIO PERSONAL SCHEDULE WOOHYUN'S NIGHT OFF 우현의 나이트 오프",
   'night-in-the-house-2030.html':'NIGHT IN THE HOUSE FANMEETING LUNA 2030',
+  'fever-2031.html':'FEVER 피버 Bad Manners 배드 매너스 HOTEL FEVER 2031 HIGH CLASS HIGH FEVER HANGOVER',
   'return-2030.html':'RETURN 5MM 2030',
   'sometime.html':'SOMETIME CINEMATIC 2030',
   'luna8.html':'LUNA 8TH SHINE AND DAWN MEMBERSHIP KIT',
