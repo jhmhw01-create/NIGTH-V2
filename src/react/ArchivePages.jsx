@@ -1,5 +1,6 @@
 import {createElement,useEffect,useRef,useState} from 'react';
 import {medleyClassName} from './medley.mjs';
+import {FeverVideo} from './FeverVideo.jsx';
 import {NativeAudio} from './NativeAudio.jsx';
 import {releaseOrder} from './release-order.mjs';
 import {matchesContents,matchesNotice,matchesPhoto,matchesGalleryPhoto,nextPhotoIndex} from './filters.mjs';
@@ -90,6 +91,7 @@ export function ArchivePage({route,nodes}) {
   },[contents]);
   function render(node,key) {
     if(typeof node==='string')return node;
+    if(route==='fever-2031.html' && node.props.id==='fever-player') return <FeverVideo key={key}/>;
     if(node.props.id==='memberPhysicalDialog')return <CollectionPhotoDialog key={key} variant="physical" photo={physicalPhoto} onClose={()=>setActivePhoto(null)}/>;
     if(editorial&&node.props.id==='fv-viewer')return <CollectionPhotoDialog key={key} variant="editorial" photo={portraitPhoto} onClose={()=>setActivePhoto(null)}/>;
     if(gallery && node.props.id==='galleryLightbox')return <GalleryLightbox key={key} photo={photo} index={photoIndex} total={lightboxItems.length} onClose={()=>setActivePhoto(null)} onMove={movePhoto} />;

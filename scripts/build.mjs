@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir, readdir, cp, stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join, basename} from 'node:path';
@@ -34,6 +35,21 @@ for (const [legacyRoute, canonicalRoute] of Object.entries(legacyMemberRedirects
   await writeFile(join(output, legacyRoute),`<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>TAEHOON — NIGHT</title><link rel="canonical" href="${canonicalRoute}"/><meta http-equiv="refresh" content="0; url=${canonicalRoute}"/></head><body><p><a href="${canonicalRoute}">TAEHOON profile</a></p></body></html>`,'utf8');
 }
 await cp(join(root,'public'),output,{recursive:true});
+// Store the movie in transfer-sized parts, but serve one seekable fast-start MP4.
+const movieParts = join(root,'media','bad-manners');
+const movieDir = join(output,'assets','video');
+await mkdir(movieDir,{recursive:true});
+const movie = join(movieDir,'bad-manners-1080p.mp4');
+const movieHash = createHash('sha256');
+for (let i=0; i<31; i++) {
+  const chunk = await readFile(join(movieParts,String(i).padStart(2,'0')+'.part'));
+  movieHash.update(chunk);
+  await writeFile(movie,chunk,{flag:i===0?'w':'a'});
+}
+if (movieHash.digest('hex') !== 'd55b63b0fcfe4d8967eb435f5340577628f9a99419a7f6e4db7b85beadee89ce') {
+  throw new Error('Bad Manners MP4 integrity check failed');
+}
+
 const siteBase = 'https://jhmhw01-create.github.io/NIGTH-V2/';
 const sitemapUrls = [...routes].sort().map(route => route === 'index.html' ? siteBase : siteBase + route);
 await writeFile(join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`,'utf8');
