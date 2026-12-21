@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2611,
-    "bytes": 267498938,
+    "images": 2769,
+    "bytes": 296539170,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2281,
+    "literalReferenceFound": 2439,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1743,6 +1743,10 @@
     "assets/images/fansign/2026-09-19": {
       "files": 16,
       "bytes": 994734
+    },
+    "assets/images/fever": {
+      "files": 158,
+      "bytes": 29040232
     },
     "assets/images/final-additions/awards": {
       "files": 3,

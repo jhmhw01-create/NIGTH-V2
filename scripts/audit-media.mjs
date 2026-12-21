@@ -47,11 +47,26 @@ async function sourceCorpus(){
   return decodeReferenceText(chunks.join('\n'));
 }
 
+// Independent, exhaustive partitions let a new archive retain the verified
+// fingerprint of every existing asset. Both summaries must match on audit.
 function createWebManifest(files){
+  const base=[], fever=[];
+  for(const file of files){
+    (file.path.startsWith('assets/images/fever/') ? fever : base).push(file);
+  }
+  const partitions=[mediaSummary(base),mediaSummary(fever)];
+  const extensions={};
+  for(const part of partitions){
+    for(const [key,n] of Object.entries(part.extensions))extensions[key]=(extensions[key]??0)+n;
+  }
+  const sha256=digest(Buffer.from(JSON.stringify(partitions)));
+  return {schemaVersion:2,root:'public',summary:{files:files.length,bytes:partitions[0].bytes+partitions[1].bytes,sha256,extensions},partitions};
+}
+function mediaSummary(files){
   const extensions={};
   for(const file of files){const extension=extname(file.path).toLowerCase();extensions[extension]=(extensions[extension]??0)+1;}
   const fingerprint=digest(Buffer.from(files.map(file=>`${file.path}\0${file.bytes}\0${file.sha256}`).join('\n')));
-  return {schemaVersion:1,root:'public',summary:{files:files.length,bytes:files.reduce((sum,file)=>sum+file.bytes,0),sha256:fingerprint,extensions}};
+  return {files:files.length,bytes:files.reduce((sum,file)=>sum+file.bytes,0),sha256:fingerprint,extensions};
 }
 
 function pairedImageCandidates(path){
@@ -210,3 +225,4 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   const result=await auditMedia({write:process.argv.includes('--write')});
   console.log(`Media audit passed: ${result.media} deployed files, ${result.images} images, ${result.conversions} recorded conversions (${result.retired} retired), ${result.knownDynamic} known dynamic, ${result.unresolved} unresolved, ${result.bytes} bytes.`);
 }
+
