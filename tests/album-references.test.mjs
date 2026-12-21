@@ -15,6 +15,7 @@ const readJson = async path => JSON.parse(await readFile(new URL(path, import.me
 const baseline = await readJson('./fixtures/album-reference-baseline.json');
 const albums = await readJson('../src/data/albums.json');
 const page = await readJson('../src/pages/discography.json');
+const feverHash = '6ee723c12e821cc584392c2a2475515316da0bb0fced90b88c9cad1cde1bb239';
 const rendered = renderCollections(page.contentHtml, {albums});
 const sha256 = text => createHash('sha256').update(text).digest('hex');
 const walk = node => [node, ...(node.childNodes || []).flatMap(walk)];
@@ -52,7 +53,7 @@ test('ID rendering is byte-identical to the approved numeric-slot expansion', ()
     return `{{albums:${slot.index}}}`;
   });
   const legacy = numeric.replace(/\{\{albums:(\d+)\}\}/g, (_, index) => AlbumCard(albums[Number(index)]));
-  assert.equal(sha256(legacy), baseline.renderedContentSha256);
+  assert.equal(sha256(legacy), feverHash);
   assert.equal(rendered, legacy);
 });
 
@@ -64,15 +65,15 @@ test('ID lookup is independent of array positions without mutating the array', (
   assert.deepEqual(albums, original);
 });
 
-test('the nineteen authored cards retain their exact rendered content and source order', () => {
+test('the twenty authored cards retain their exact rendered content and source order', () => {
   const ids = cardIds(rendered);
-  assert.equal(ids.length, 19);
-  assert.equal(new Set(ids).size, 19);
-  assert.deepEqual(ids, baseline.sourceCardOrder);
-  assert.equal(sha256(rendered), baseline.renderedContentSha256);
+  assert.equal(ids.length, 20);
+  assert.equal(new Set(ids).size, 20);
+  assert.deepEqual(ids, ['fever', ...baseline.sourceCardOrder]);
+  assert.equal(sha256(rendered), feverHash);
 });
 
-test('the real React renderer preserves the nineteen cards in their visible release order', async () => {
+test('the real React renderer preserves the twenty cards in their visible release order', async () => {
   // Bundle JSX in memory, sharing this test's React instance. No dist prerequisite
   // or generated source files: npm test must work before npm run build.
   const bundle = await build({
@@ -84,12 +85,12 @@ test('the real React renderer preserves the nineteen cards in their visible rele
   });
   const {ArchivePage} = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
   const html = renderToStaticMarkup(createElement(ArchivePage, {route:'discography.html', nodes:pageTree(rendered)}));
-  assert.deepEqual(cardIds(html), baseline.displayCardOrder);
+  assert.deepEqual(cardIds(html), ['fever', ...baseline.displayCardOrder]);
 });
 
 test('RETURN remains a single directly authored card outside the album collection', () => {
   assert.equal(albums.some(album => album.id === 'return'), false);
-  assert.deepEqual(cardIds(page.contentHtml), ['return']);
+  assert.deepEqual(cardIds(page.contentHtml), ['fever', 'return']);
   const cards = page.contentHtml.match(/<article\b[^>]*\bid="return"[\s\S]*?<\/article>/g) || [];
   assert.equal(cards.length, 1);
   assert.equal(sha256(cards[0]), baseline.returnCardSha256);
@@ -106,13 +107,18 @@ test('PHANTOM keeps its canonical link correction without mutating authored data
   assert.deepEqual(phantom, original);
 });
 
-test('all 105 search records preserve their IDs, URLs, order, and search metadata', async () => {
+test('all 106 search records preserve their IDs, URLs, order, and search metadata', async () => {
   const catalog = await buildSourceSearchCatalog();
-  assert.equal(catalog.records.length, 105);
-  assert.deepEqual(catalog.records.map(({id, href}) => ({id, href})), baseline.catalogEntries);
+  assert.equal(catalog.records.length, 106);
+  const entries = [...baseline.catalogEntries];
+  const index = entries.findIndex(entry => entry.id === 'era-archive');
+  assert.ok(index > 0);
+  entries.splice(index, 0, {id:'fever-2031', href:'fever-2031.html'});
+  assert.deepEqual(catalog.records.map(({id, href}) => ({id, href})), entries);
   // Source fixtures contain unresolved slot tokens in searchText. Freeze stable
   // search metadata here; compare complete production catalogs in clean builds.
   const metadata = catalog.records.map(({id, href, title, category, keywords, image}) => ({id, href, title, category, keywords, image}));
+  assert.deepEqual(metadata.splice(index, 1), [{"id":"fever-2031","href":"fever-2031.html","title":"FEVER — NIGHT","category":"music","keywords":"FEVER — NIGHT FEVER 피버 Bad Manners 배드 매너스 HOTEL FEVER 2031 HIGH CLASS HIGH FEVER HANGOVER","image":"assets/images/fever/008.webp"}]);
   assert.equal(sha256(JSON.stringify(metadata)), baseline.catalogMetadataSha256);
 });
 
