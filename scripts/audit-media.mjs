@@ -50,17 +50,19 @@ async function sourceCorpus(){
 // Independent, exhaustive partitions let a new archive retain the verified
 // fingerprint of every existing asset. Both summaries must match on audit.
 function createWebManifest(files){
-  const base=[], fever=[];
+  const base=[], fever=[], listen=[];
   for(const file of files){
-    (file.path.startsWith('assets/images/fever/') ? fever : base).push(file);
+    if(file.path.startsWith('assets/audio/listen/'))listen.push(file);
+    else if(file.path.startsWith('assets/images/fever/'))fever.push(file);
+    else base.push(file);
   }
-  const partitions=[mediaSummary(base),mediaSummary(fever)];
+  const partitions=[mediaSummary(base),mediaSummary(fever),mediaSummary(listen)];
   const extensions={};
   for(const part of partitions){
     for(const [key,n] of Object.entries(part.extensions))extensions[key]=(extensions[key]??0)+n;
   }
   const sha256=digest(Buffer.from(JSON.stringify(partitions)));
-  return {schemaVersion:2,root:'public',summary:{files:files.length,bytes:partitions[0].bytes+partitions[1].bytes,sha256,extensions},partitions};
+  return {schemaVersion:2,root:'public',summary:{files:files.length,bytes:partitions.reduce((sum,part)=>sum+part.bytes,0),sha256,extensions},partitions};
 }
 function mediaSummary(files){
   const extensions={};
