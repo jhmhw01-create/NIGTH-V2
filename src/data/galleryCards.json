@@ -182,5 +182,13 @@
     "attributesHtml": " class=\"gallery-archive-entry\"",
     "bodyTemplateHtml": "<img src=\"assets/images/2029/paradox/comeback/15.webp\" alt=\"PARADOX 발매 이미지\" loading=\"lazy\"><div><span>2029.08.27 · ALBUM</span><h2>{{title}}</h2><p>콘셉트 · 컴백 자료 · 패키지 · 음악방송 58장.</p><a href=\"paradox-2029.html\">ENTER PARADOX ↗</a></div>",
     "href": "paradox-2029.html"
+  },
+  {
+    "id": "gallery-fever",
+    "category": "music",
+    "title": "FEVER",
+    "attributesHtml": " class=\"gallery-archive-entry\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/fever/008.webp\" alt=\"NIGHT · HIGH CLASS 단체 콘셉트 포토\" loading=\"lazy\"><div><span>2031.05.19 · ALBUM</span><h2>{{title}}</h2><p>세 버전의 포토북과 〈Bad Manners〉 뮤직비디오 스틸, 쇼케이스와 음악방송까지 총 158장.</p><a href=\"fever-2031.html\">ENTER FEVER ↗</a></div>",
+    "href": "fever-2031.html"
   }
 ]

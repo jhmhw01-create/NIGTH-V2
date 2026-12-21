@@ -14,6 +14,9 @@ export function ContentsEntry(record) {
   const external=/^https?:\/\//.test(record.href);
   return '<a class="content-card contents-text-entry" href="'+escape(record.href)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+' data-category="'+escape(record.category)+'"'+(record.anchor?' id="'+escape(record.anchor)+'"':'')+'><small class="contents-entry-label">'+escape(record.label)+'</small><h3>'+escape(record.title)+'</h3><p>'+escape(record.summary)+'</p><span class="contents-entry-action">'+escape(record.action)+'</span></a>';
 }
+function noticeYears(records) {
+  return [...new Set(records.map(record=>record.year))].sort((a,b)=>b-a);
+}
 export function NoticeArchive(records) {
   const ids=new Set();
   for(const record of records){
@@ -22,7 +25,7 @@ export function NoticeArchive(records) {
     ids.add(record.id);
   }
   const sorted=[...records].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
-  const years=[...new Set(sorted.map(record=>record.year))].sort((a,b)=>b-a);
+  const years=noticeYears(sorted);
   return years.map(year=>'<section class="notice-year-group" aria-labelledby="notice-year-'+year+'"><h2 class="notice-year-title" id="notice-year-'+year+'">'+year+'</h2><div class="notice-list">\n'+sorted.filter(record=>record.year===year).map(NoticeItem).join('\n')+'\n</div></section>').join('\n');
 }
 export function renderCollections(content, collections) {
@@ -37,6 +40,7 @@ export function renderCollections(content, collections) {
   const expanded=content
     .replace(/\{\{contentsCount:([a-z]+)\}\}/g,(_,category)=>String(contentsRecords.filter(record=>category==='all'||record.category===category).length))
     .replaceAll('{{contentsEntries:all}}',contentsRecords.map(ContentsEntry).join('\n'))
+    .replaceAll('{{noticeYears}}',()=>noticeYears(collections.notices||[]).map(year=>`<option value="${year}">${year}</option>`).join(''))
     .replaceAll('{{noticeCount}}',String(collections.notices?.length||0))
     .replaceAll('{{noticesByDate}}',NoticeArchive(collections.notices||[]));
   const albumsById=new Map();

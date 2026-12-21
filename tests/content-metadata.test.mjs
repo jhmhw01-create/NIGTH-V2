@@ -28,8 +28,16 @@ test('current releases remain connected across discography, notice and contents 
   const notices=await readJson('src/data/notices.json');
   const contents=await readJson('src/data/contentsEntries.json');
   const latest=[...notices].filter(item=>item.type==='music').sort((a,b)=>b.date.localeCompare(a.date))[0];
-  assert.equal(latest.id,'return-2030-release');
-  assert.equal(latest.href,'return-2030.html');
+  assert.equal(latest.id,'fever-2031-release');
+  assert.equal(latest.href,'fever-2031.html');
+  assert.ok(notices.some(item=>item.id==='return-2030-release'&&item.href==='return-2030.html'));
+  assert.ok(contents.some(item=>item.title==='FEVER'&&item.date===latest.date&&item.href===latest.href));
+  const album=await readJson('src/pages/fever-2031.json');
+  const listen=await readJson('src/pages/listen.json');
+  assert.ok(album.contentHtml.includes('href="listen.html#bad-manners"'));
+  assert.ok(latest.bodyTemplateHtml.includes('href="listen.html#bad-manners"'));
+  assert.ok(listen.contentHtml.includes('id="bad-manners"'));
+  assert.ok(listen.contentHtml.includes('href="fever-2031.html"'));
   assert.ok(albums.some(item=>item.title==='SOMETIME'));
   assert.ok(contents.some(item=>item.title==='SOMETIME'&&item.date==='2030-04-08'&&item.href==='sometime.html'));
 });

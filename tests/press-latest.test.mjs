@@ -8,6 +8,7 @@ test('PRESS archive includes current releases and documentary in newest-first or
   const section=page.contentHtml.split('id="post-phantom-heading"')[1]?.split('<h2 class="archive-heading">ARCHIVE</h2>')[0];
   assert.ok(section,'post-PHANTOM section should exist');
   for(const [id,date,album,track] of [
+    ['34','2031-05-19','FEVER','Bad Manners'],
     ['28','2030-04-08','SOMETIME','CINEMATIC'],
     ['27','2029-12-01','MOMENTS OF THE NIGHT','OFFICIAL DOCUMENTARY'],
     ['20','2027-08-01','INFINITY','RESTART'],
@@ -33,11 +34,11 @@ test('PRESS archive includes current releases and documentary in newest-first or
   const dom=page.contentHtml;
   assert.ok(dom.indexOf('id="post-phantom-heading"')<dom.indexOf('id="article-10"'));
   assert.ok(dom.indexOf('id="article-10"')<dom.indexOf('<h2 class="archive-heading">ARCHIVE</h2>'));
-  assert.equal(dates[0],'2030-04-08');
+  assert.equal(dates[0],'2031-05-19');
   const catalog=await buildSourceSearchCatalog();
   const record=catalog.records.find(row=>row.href==='press.html');
   assert.ok(record);
-  for(const album of ['SOMETIME','MOMENTS OF THE NIGHT','INFINITY','PARADOX','REST'])assert.ok(record.searchText.includes(album));
+  for(const album of ['FEVER','SOMETIME','MOMENTS OF THE NIGHT','INFINITY','PARADOX','REST'])assert.ok(record.searchText.includes(album));
 });
 
 test('PRESS archive includes four overseas tour records and the 2028 five-minute sellout report', async () => {

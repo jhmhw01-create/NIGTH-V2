@@ -661,5 +661,18 @@
     "endDate": null,
     "year": 2026,
     "type": "editorial"
+  },
+  {
+    "title": "FEVER",
+    "summary": "저녁 8시 체크인부터 다음 날 오전 11시 체크아웃까지. HOTEL FEVER의 하룻밤을 담은 여덟 곡과 〈Bad Manners〉 첫 무대를 만나보세요.",
+    "label": "2031.05.19 · ALBUM ARCHIVE",
+    "action": "VIEW FEVER →",
+    "href": "fever-2031.html",
+    "category": "album",
+    "anchor": null,
+    "date": "2031-05-19",
+    "endDate": null,
+    "year": 2031,
+    "type": "album"
   }
 ]

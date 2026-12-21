@@ -8,12 +8,12 @@ const image='assets/images/GLOBAL_AWARDS/night-2029-gcma-global-artist-of-the-ye
 
 const getArticle=(html,id)=>html.match(new RegExp(`<article class="[^"]*press-record[^"]*" id="article-${id}"[\\s\\S]*?<\\/article>`))?.[0]??'';
 
-test('PRESS keeps the existing 31 records and adds two year-only Daesang articles',async()=>{
+test('PRESS keeps all 34 records and year-only award dates',async()=>{
   const {contentHtml}=JSON.parse(await readFile(pressUrl,'utf8'));
   const ids=[...contentHtml.matchAll(/id="article-(\d+)"/g)].map(match=>match[1]);
-  assert.equal(ids.length,33);
-  assert.equal(new Set(ids).size,33);
-  assert.deepEqual([...ids].map(Number).sort((a,b)=>a-b),Array.from({length:33},(_,index)=>index+1));
+  assert.equal(ids.length,34);
+  assert.equal(new Set(ids).size,34);
+  assert.deepEqual([...ids].map(Number).sort((a,b)=>a-b),Array.from({length:34},(_,index)=>index+1));
   assert.ok(getArticle(contentHtml,30));
   assert.ok(getArticle(contentHtml,31));
   assert.ok(getArticle(contentHtml,32));

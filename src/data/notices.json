@@ -406,5 +406,22 @@
     "href": "return-2030.html",
     "attributesHtml": " data-notice-category=\"music\" class=\"notice-item reveal\"",
     "bodyTemplateHtml": "<summary><time>2030.11.15</time><span class=\"notice-category\">RELEASE</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>NIGHT의 앨범 <strong>RETURN</strong>과 타이틀곡 <strong>5MM</strong>가 공개되었습니다.</p><a class=\"notice-feature-image\" href=\"return-2030.html\"><img src=\"assets/images/return/album/return-origin-cover.webp\" alt=\"NIGHT RETURN ORIGIN 앨범 커버\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"return-2030.html\">VIEW RETURN →</a></div>"
+  },
+  {
+    "id": "fever-2031-release",
+    "title": "FEVER 발매 및 타이틀곡 〈Bad Manners〉 공개",
+    "date": "2031-05-19",
+    "endDate": null,
+    "year": 2031,
+    "type": "music",
+    "dateDisplay": "2031.05.19",
+    "href": "fever-2031.html",
+    "release": {
+      "album": "FEVER",
+      "track": "Bad Manners",
+      "listenHref": "listen.html#bad-manners"
+    },
+    "attributesHtml": " data-notice-category=\"music\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2031.05.19</time><span class=\"notice-category\">RELEASE</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>NIGHT의 새 앨범 <strong>FEVER</strong>가 5월 19일 오후 6시에 공개되었습니다. 앨범 아카이브에서 세 버전의 포토북과 컴백 쇼케이스 사진을 만나보세요.</p><p><a href=\"listen.html#bad-manners\"><strong>타이틀곡 〈Bad Manners〉 듣기 ↗</strong></a></p><a class=\"notice-feature-image\" href=\"fever-2031.html\"><img src=\"assets/images/fever/008.webp\" alt=\"NIGHT · HIGH CLASS 단체 콘셉트 포토\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"fever-2031.html\">VIEW FEVER →</a></div>"
   }
 ]
