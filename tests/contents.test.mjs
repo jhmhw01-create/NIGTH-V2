@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {ContentsEntry,renderCollections} from '../src/components/collections.mjs';
-test('65 text entries keep links, categories and existing deep links',async()=>{
+test('66 text entries keep links, categories and existing deep links',async()=>{
   const entries=JSON.parse(await readFile(new URL('../src/data/contentsEntries.json',import.meta.url),'utf8'));
-  assert.equal(entries.length,65);
-  assert.equal(new Set(entries.map(x=>x.href)).size,65);
+  assert.equal(entries.length,66);
+  assert.equal(new Set(entries.map(x=>x.href)).size,66);
   assert.equal(new Set(entries.map(x=>x.category)).size,6);
   assert.equal(entries[0].category,'daily');
   for(const entry of entries){
@@ -57,7 +57,7 @@ test('contents page renders every entry from the data-driven collection',async()
   const placeholders=[...page.contentHtml.matchAll(/\{\{contentsEntries:([^}]+)\}\}/g)].map(match=>match[1]);
   assert.deepEqual(placeholders,['all']);
   const rendered=renderCollections(page.contentHtml,{contentsEntries:entries});
-  assert(rendered.includes('전체 <span>65</span>'));
+  assert(rendered.includes('전체 <span>66</span>'));
   for(const entry of entries)assert(rendered.includes(`href="${entry.href}"`),entry.href);
   for(const route of ['fever-2031.html','return-2030.html','paradox-2029.html','nightmare-2029.html','phantom-2026.html'])assert(entries.some(entry=>entry.href===route&&entry.category==='album'));
   assert(!rendered.includes('{{contentsCount:'));

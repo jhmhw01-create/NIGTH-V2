@@ -107,18 +107,21 @@ test('PHANTOM keeps its canonical link correction without mutating authored data
   assert.deepEqual(phantom, original);
 });
 
-test('all 106 search records preserve IDs and order with MIRROR in music', async () => {
+test('all 107 search records preserve IDs and order with MIRROR in music', async () => {
   const catalog = await buildSourceSearchCatalog();
-  assert.equal(catalog.records.length, 106);
+  assert.equal(catalog.records.length, 107);
   const entries = [...baseline.catalogEntries];
   const index = entries.findIndex(entry => entry.id === 'era-archive');
   assert.ok(index > 0);
   entries.splice(index, 0, {id:'fever-2031', href:'fever-2031.html'});
+  entries.splice(entries.findIndex(entry=>entry.id==='store')+1,0,{id:'wolhaya',href:'wolhaya.html'});
   assert.deepEqual(catalog.records.map(({id, href}) => ({id, href})), entries);
   // Source fixtures contain unresolved slot tokens in searchText. Freeze stable
   // search metadata here; compare complete production catalogs in clean builds.
   const metadata = catalog.records.map(({id, href, title, category, keywords, image}) => ({id, href, title, category, keywords, image}));
   assert.deepEqual(metadata.splice(index, 1), [{"id":"fever-2031","href":"fever-2031.html","title":"FEVER — NIGHT","category":"music","keywords":"FEVER — NIGHT FEVER 피버 Bad Manners 배드 매너스 HOTEL FEVER 2031 HIGH CLASS HIGH FEVER HANGOVER","image":"assets/images/fever/008.webp"}]);
+  const book=metadata.findIndex(record=>record.id==='wolhaya');
+  assert.deepEqual(metadata.splice(book,1),[{id:'wolhaya',href:'wolhaya.html',title:'月下夜 · 월하야 — NIGHT',category:'visual',keywords:'月下夜 · 월하야 — NIGHT WOLHAYA 월하야 月下夜 한복 화보 포토북 HANBOK PHOTO BOOK 월광 月光 화영 花影 풍류 風流 야연 夜宴 에필로그',image:'assets/images/wolhaya/01.webp'}]);
   const mirror = metadata.find(record => record.href === 'mirror-2024.html');
   assert.equal(mirror.category, 'music');
   // The original snapshot classified MIRROR under group. Check every other field against it.

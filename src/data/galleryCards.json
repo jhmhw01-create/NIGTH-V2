@@ -406,5 +406,13 @@
     "attributesHtml": " class=\"gallery-archive-entry\"",
     "bodyTemplateHtml": "<img src=\"assets/images/behind/full/01-agency.webp\" alt=\"NIGHT 비하인드 기록\" loading=\"lazy\" decoding=\"async\"><div><span>OFFICIAL BEHIND ARCHIVE</span><h2>{{title}}</h2><p>연습실과 스케줄 사이, 무대가 끝난 뒤에도 계속되는 NIGHT의 기록.</p><a href=\"behind.html\">VIEW BEHIND LOG ↗</a></div>",
     "href": "behind.html"
+  },
+  {
+    "id": "gallery-wolhaya",
+    "category": "visual",
+    "title": "月下夜 · 월하야",
+    "attributesHtml": " class=\"gallery-archive-entry\" id=\"wolhaya\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/wolhaya/01.webp\" alt=\"월하야 앞표지 · 등롱이 켜진 궁궐 앞의 NIGHT\" width=\"1800\" height=\"1200\" loading=\"lazy\"><div><span>SPECIAL PHOTO BOOK · 52 PAGES</span><h2>{{title}}</h2><p>달빛 아래 대청마루에서 밤의 연회까지, 한복을 입은 다섯 멤버의 화보를 한 쪽씩 넘겨 보세요.</p><a href=\"wolhaya.html\">월하야 펼쳐보기 ↗</a></div>",
+    "href": "wolhaya.html"
   }
 ]

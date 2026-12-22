@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2769,
-    "bytes": 296539170,
+    "images": 2821,
+    "bytes": 314969254,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2439,
+    "literalReferenceFound": 2491,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1999,6 +1999,10 @@
     "assets/images/vlog/woohyun/thumbs": {
       "files": 7,
       "bytes": 124368
+    },
+    "assets/images/wolhaya": {
+      "files": 52,
+      "bytes": 18430084
     },
     "assets/images/woohyun/radio": {
       "files": 9,

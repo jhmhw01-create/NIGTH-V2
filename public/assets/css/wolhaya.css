@@ -1,0 +1,77 @@
+/* The PDF is already laid out in 3:2 spreads. Never crop an edge. */
+body.wolhaya[data-night-subpage]{
+  --bg:#090f19;--text:#f2ede5;--muted:#b4becd;--line:#ffffff30;
+  background:radial-gradient(ellipse at 50% 35%,#1b283c 0%,#090f19 70%);
+}
+body.wolhaya .site-header{background:#090f19}
+.wy{--gold:#e2c796;--paper:#f6f0e6;--rule:#b9cbe038;color:var(--paper);padding:0 0 24px}
+.wy-inner{width:min(1120px,calc(100% - 72px),max(680px,101vh));margin:auto}
+.wy button{border:none;background:none;font:inherit;cursor:pointer;min-height:44px;padding:0;color:inherit;border-radius:0}
+.wy button:disabled{cursor:default;opacity:.4}
+.wy button:not(:disabled):hover,.wy a:hover{color:var(--gold)}
+.wy :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wy-heading{display:flex;align-items:center;gap:24px;padding:12px 0 18px}
+body.wolhaya main.wy .wy-heading h1{display:flex;align-items:center;gap:16px;margin:0;font:400 15px/1.4 "Noto Serif KR",Batang,serif;letter-spacing:.27em;color:var(--gold)}
+.wy-heading h1 span{font-size:clamp(26px,3vw,38px);letter-spacing:.14em;color:var(--paper)}
+.wy-heading small{font-size:10px;letter-spacing:.2em;color:#acb8cb}
+.wy .wy-expand{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:13px}
+.wy-frame{aspect-ratio:3/2;background:#090e17;position:relative;box-shadow:0 0 0 1px #c4b59642,0 3px 0 #8d877f,0 5px 0 #494b53,0 18px 50px #0008;isolation:isolate;user-select:none;touch-action:pan-y pinch-zoom}
+.wy .wy-page,.wy-half img{display:block;object-fit:contain;width:100%;height:100%;max-width:none}
+.wy-turn{position:absolute;inset:0;perspective:2200px;pointer-events:none}
+.wy-half,.wy-leaf{display:block;position:absolute;top:0;width:50%;height:100%}
+.wy-half{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wy-turn>.left{left:0}
+.wy-turn>.right{right:0}
+.wy .wy-half img{position:absolute;width:200%;max-width:none;top:0}
+.wy-half.left img{left:0}
+.wy-half.right img{right:0}
+.wy-leaf{transform-style:preserve-3d;animation:wy-turn 620ms cubic-bezier(.34,.04,.25,1) both}
+.wy-forward .wy-leaf{left:50%;transform-origin:left;--swing:-180deg}
+.wy-back .wy-leaf{left:0;transform-origin:right;--swing:180deg}
+.wy-leaf .wy-half{width:100%;inset:0;background:#090e17;box-shadow:0 6px 18px #0006}
+.wy-leaf .wy-half:last-child{transform:rotateY(180deg)}
+.wy-leaf .wy-half::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03091688,#ffffff17 54%,#0001);animation:wy-glint .62s both}
+.wy-leaf .left::after{transform:scaleX(-1)}
+@keyframes wy-turn{from{transform:rotateY(0deg)}to{transform:rotateY(var(--swing))}}
+@keyframes wy-glint{0%,100%{opacity:0}47%{opacity:1}}
+.wy-loading{position:absolute;bottom:10px;right:10px;padding:6px 12px;background:#080d19e6;color:white;font-size:12px}
+.wy-controls,.wy-dock{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+.wy-controls{margin:15px 0 6px}
+.wy .wy-arrow{width:44px;flex:none;display:grid;place-items:center}
+.wy-controls input{flex:1;min-width:0;width:100%;height:44px;appearance:none;background:transparent;cursor:pointer;accent-color:var(--gold)}
+.wy-controls input::-webkit-slider-runnable-track{height:2px;background:#778393}
+.wy-controls input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-5.5px;background:var(--gold);border-radius:50%}
+.wy-controls input::-moz-range-track{height:2px;background:#778393}
+.wy-controls input::-moz-range-thumb{height:13px;width:13px;background:var(--gold);border-radius:50%;border:0}
+.wy-number{white-space:nowrap;font:15px Georgia,serif;letter-spacing:.09em;color:#a7b4c7;font-variant-numeric:tabular-nums}
+.wy-number span{color:var(--paper)}
+.wy-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wy-index{display:flex;flex-wrap:wrap;justify-content:space-between;border-block:1px solid var(--rule);gap:0 10px}
+.wy .wy-index button{display:flex;align-items:baseline;justify-content:center;gap:7px;flex:auto;min-height:52px;line-height:52px;font-size:14px;color:#bdc9d9}
+.wy-index button small{font:11px Georgia,serif;letter-spacing:.06em}
+.wy-index button span{font:12px Georgia,serif;opacity:.84}
+.wy .wy-index button[aria-current]{color:var(--gold);box-shadow:inset 0 1px var(--gold)}
+.wy-notes{display:flex;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:#bac4d2}
+.wy noscript a{display:block;padding:8px}
+.wy [role=alert]{text-align:center}
+.wy [role=alert] button{text-decoration:underline}
+body:has(.wy-dialog[open]){overflow:hidden}
+.wy-dialog{padding:0;border:none;margin:0;max-height:none;max-width:none;width:100%;height:100%;background:#05080e;color:var(--paper)}
+.wy-dialog[open]{display:flex;flex-direction:column}
+.wy-dialog::backdrop{background:#05080e}
+.wy-view{overflow:auto;min-height:0;flex:1;touch-action:pan-y pinch-zoom}
+.wy .wy-view img{width:100%;height:100%;object-fit:contain;display:block;max-width:none}
+.wy .wy-view.zoomed{touch-action:auto}
+.wy .wy-view.zoomed img{height:auto;width:max(150%,min(1800px,140vh));max-width:none}
+.wy-dock{justify-content:center;padding:6px 6px max(6px,env(safe-area-inset-bottom));font-size:14px}
+.wy-dock button{min-width:44px}
+@media(max-width:950px){.wy-index button span{display:none}}
+@media(max-width:700px){
+  .wy-inner{width:calc(100% - 32px)}
+  .wy-heading small{display:none}
+  .wy .wy-index button{flex:1 1 21%;gap:4px;min-height:46px;line-height:46px;font-size:13px}
+  .wy-notes{justify-content:center}
+  .wy-controls,.wy-dock{gap:8px}
+  .wy-turn{perspective:1000px}
+}
+@media(prefers-reduced-motion:reduce){.wy-turn{display:none}}

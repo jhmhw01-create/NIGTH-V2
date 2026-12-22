@@ -11,6 +11,7 @@ export const searchLabels={
 };
 
 const routeKeywords={
+  'wolhaya.html':'WOLHAYA 월하야 月下夜 한복 화보 포토북 HANBOK PHOTO BOOK 월광 月光 화영 花影 풍류 風流 야연 夜宴 에필로그',
   'taehoon-camera-on-off.html':'TAEHOON 태훈 유태훈 태훈의 카메라 ON-OFF PERSONAL SCHEDULE',
   'doha-play-on.html':'DOHA 윤도하 PLAY ON PERSONAL SCHEDULE VARIETY SPORTS',
   'jiwoo-acting.html':'JIWOO 천지우 ACTING PERSONAL SCHEDULE DRAMA FILM FILMOGRAPHY',
@@ -47,7 +48,7 @@ const sets={
   stage:new Set(stageRoutes),
   luna:new Set(['fanclub.html','store.html','with-luna.html',...fanclubDetailRoutes,...eventRoutes.filter(route=>route!=='doha-play-on.html')]),
   stories:new Set(['contents.html','if-night.html','doha-play-on.html',...personalRoutes,...storyRoutes,...playerRoutes,...memberContentRoutes]),
-  visual:new Set(['gallery.html','five-voices.html',...visualRoutes]),
+  visual:new Set(['wolhaya.html','gallery.html','five-voices.html',...visualRoutes]),
   news:new Set(['notice.html','press.html'])
 };
 

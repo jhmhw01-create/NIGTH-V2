@@ -1,3 +1,4 @@
+import {wolhayaPages} from '../src/data/wolhaya.mjs';
 import {vlogEpisodes,expandVlog,vlogReaction} from '../src/react/photo-data.mjs';
 import {jiwooFilmography,jiwooDramaOsts} from '../src/data/jiwooFilmography.mjs';
 import {ihwanMusicalImages} from '../src/data/ihwanMusical.mjs';
@@ -19,6 +20,7 @@ function referencedImageDimensions(value,imageDimensions){
 }
 export function routeData(route,{trees,navigation,catalog,photos,products,imageDimensions={},updates=[]}){
   const data={navigation:navigation[route]??null};
+  if(route==='wolhaya.html')data.book=wolhayaPages;
   if(route==='index.html')data.updates=updates;
   if(trees[route])data.nodes=trees[route];
   if(route==='archive.html')data.catalog=catalog;

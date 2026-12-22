@@ -1,5 +1,19 @@
 import {useEffect} from 'react';
 
+function WolhayaFeature(){
+  return <section className="home-wolhaya container" aria-labelledby="home-wolhaya-title">
+    <a href="wolhaya.html">
+      <img src="assets/images/wolhaya/01.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async"/>
+      <div>
+        <span className="section-kicker">Special Photo Book · 52 Pages</span>
+        <h2 id="home-wolhaya-title">月下夜 <small>월하야</small></h2>
+        <p>달빛 아래 대청마루에서 밤의 연회까지.<br/>한복을 입은 NIGHT의 다섯 가지 빛깔.</p>
+        <strong>화보집 펼쳐보기 →</strong>
+      </div>
+    </a>
+  </section>;
+}
+
 function EditorialFeature(){return <section className="section home-editorial"><div className="container home-editorial-inner"><div><span className="section-kicker">NIGHT EDITORIAL</span><h2>FIVE VOICES</h2></div><div><p>다섯 멤버가 말하는 지금의 NIGHT. 무대 위의 모습과 무대 밖의 시간을 인터뷰에서 만나보세요.</p><a className="btn" href="five-voices.html">READ THE INTERVIEW →</a></div></div></section>;}
 
 function ReleaseLinks({update}) {
@@ -32,5 +46,5 @@ export function HomePage({updates=[]}) {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><About/><Members/><EditorialFeature/><ArchiveLinks/><HomeGuide updates={updates}/><Fanclub/></main>;
+  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><WolhayaFeature/><About/><Members/><EditorialFeature/><ArchiveLinks/><HomeGuide updates={updates}/><Fanclub/></main>;
 }

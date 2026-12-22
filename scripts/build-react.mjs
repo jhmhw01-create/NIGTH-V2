@@ -39,7 +39,7 @@ export async function buildReactPages() {
   for(const name of ['albums','notices','contentsEntries','memberships','galleryCards'])collections[name]=await readJson(join(root,'src/data',name+'.json'));
   const trees={};
   for(const route of routes.slice(1)) {
-    if(route==='store.html'||route==='archive.html'||playerRoutes.includes(route)||collectionRoutes.includes(route))continue;
+    if(route==='wolhaya.html'||route==='store.html'||route==='archive.html'||playerRoutes.includes(route)||collectionRoutes.includes(route))continue;
     const page=await readPage(route);
     trees[route]=pageTree(renderCollections(albumRoutes.includes(route)?albumMarkup(page):stageRoutes.includes(route)||fanclubDetailRoutes.includes(route)||storyRoutes.includes(route)||editorialRoutes.includes(route)||eventRoutes.includes(route)||visualRoutes.includes(route)?archiveMarkup(page):page.contentHtml,collections),imageDimensions);
   }

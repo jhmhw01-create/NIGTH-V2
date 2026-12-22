@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {albumRoutes,visualRoutes} from '../src/react/routes.mjs';
 import {renderCollections} from '../src/components/collections.mjs';
-test('51 gallery archives render across five categories',async()=>{
+test('52 gallery archives render across five categories',async()=>{
   const records=JSON.parse(await readFile(new URL('../src/data/galleryCards.json',import.meta.url),'utf8'));
   const page=JSON.parse(await readFile(new URL('../src/pages/gallery.json',import.meta.url),'utf8'));
-  assert.equal(records.length,51);
+  assert.equal(records.length,52);
   assert.equal(new Set(records.map(x=>x.category)).size,5);
   const result=renderCollections(page.contentHtml,{galleryCards:records});
   assert(!result.includes('{{galleryCards:'));
-  assert.equal((result.match(/class="gallery-archive-entry"/g)||[]).length,51);
-  assert.ok(result.includes('전체 · 51개 아카이브'));
+  assert.equal((result.match(/class="gallery-archive-entry"/g)||[]).length,52);
+  assert.ok(result.includes('전체 · 52개 아카이브'));
   assert.ok(result.includes('앨범 비주얼 · 13'));
   assert.equal(records.filter(record=>record.category==='music').length,13);
   assert.equal(records.find(record=>record.id==='gallery-fever')?.href,'fever-2031.html');
