@@ -50,6 +50,7 @@ if (movieHash.digest('hex') !== 'd55b63b0fcfe4d8967eb435f5340577628f9a99419a7f6e
   throw new Error('Bad Manners MP4 integrity check failed');
 }
 
+await cp(join(root,'media','medley','poster.jpg'),join(movieDir,'medley.jpg'));
 const medley = join(movieDir,'medley-1080p.mp4');
 const medleyHash = createHash('sha256');
 for(let i=0;i<27;i++){
