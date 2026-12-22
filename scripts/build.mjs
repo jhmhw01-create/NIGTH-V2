@@ -50,6 +50,16 @@ if (movieHash.digest('hex') !== 'd55b63b0fcfe4d8967eb435f5340577628f9a99419a7f6e
   throw new Error('Bad Manners MP4 integrity check failed');
 }
 
+const medley = join(movieDir,'medley-1080p.mp4');
+const medleyHash = createHash('sha256');
+for(let i=0;i<27;i++){
+  const chunk=await readFile(join(root,'media','medley',String(i).padStart(2,'0')+'.part'));
+  medleyHash.update(chunk);
+  await writeFile(medley,chunk,{flag:i===0?'w':'a'});
+}
+if(medleyHash.digest('hex')!=='383bc91bd5f21071ccbdde51001261fc8eb6c447080700c8efb0436db99d3f55'){
+  throw new Error('Medley MP4 integrity check failed');
+}
 const siteBase = 'https://jhmhw01-create.github.io/NIGTH-V2/';
 const sitemapUrls = [...routes].sort().map(route => route === 'index.html' ? siteBase : siteBase + route);
 await writeFile(join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`,'utf8');
@@ -65,3 +75,10 @@ if (hasOriginalAssets) {
   const legacy=await auditLegacyAssets(output,{write:process.env.UPDATE_LEGACY_ASSET_AUDIT==='1'});
   console.log(`Legacy asset audit passed: ${legacy.assets} public CSS/JS (${legacy.runtime} runtime, ${legacy.buildInput} build-input, ${legacy.unresolved} unresolved).`);
 }
+
+let publishedBytes=0;
+for(const entry of await readdir(output,{recursive:true,withFileTypes:true})){
+  if(entry.isFile()) publishedBytes+=(await stat(join(entry.parentPath,entry.name))).size;
+}
+console.log('Published bytes',publishedBytes);
+if(publishedBytes>=1_000_000_000) throw new Error('Pages size limit exceeded');
