@@ -24,8 +24,9 @@ export function FeverVideo() {
   }
   return <>
     <div className="mv-frame">
-      <video ref={player} controls={started} playsInline preload="none" poster="assets/images/fever/097.webp"
+      <video ref={player} controls={started} controlsList="nodownload" playsInline preload="none" poster="assets/images/fever/097.webp"
         aria-label="NIGHT – Bad Manners 공식 뮤직비디오" src="assets/video/bad-manners-1080p.mp4"
+        onContextMenu={event=>event.preventDefault()}
         onPlay={()=>{setStarted(true);setFailed(false);}} onError={()=>setFailed(true)}/>
       {!started && <button type="button" className="mv-start" aria-label="Bad Manners 뮤직비디오 재생" onClick={start}>
         <span><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 4L28 16L9 28Z"/></svg></span>
