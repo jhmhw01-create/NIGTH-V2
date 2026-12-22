@@ -75,3 +75,46 @@ body:has(.wy-dialog[open]){overflow:hidden}
   .wy-turn{perspective:1000px}
 }
 @media(prefers-reduced-motion:reduce){.wy-turn{display:none}}
+
+/* Behind the scenes */
+.wy .wy-behind-link,.wy-intro a,.wy-set-title a,.wy-return{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:13px;color:var(--gold)}
+.wy .wy-behind-link:hover,.wy-behind a:hover{color:#fff}
+.wy-finale{display:flex;align-items:center;gap:6%;border-top:1px solid var(--rule);padding:20px 0;color:var(--gold);font:clamp(16px,2vw,26px)/1.6 "Noto Serif KR",Batang,serif}
+.wy-finale img{display:block;width:35%;max-width:230px;height:auto}
+.wy-finale small{display:block;color:var(--paper);font:13px/2 sans-serif;margin-top:6px}
+.wy-behind{width:min(1120px,calc(100% - 80px));margin:auto}
+.wy-intro{text-align:center;padding:8px 0 clamp(32px,5vw,68px)}
+.wy-intro a{display:flex;width:fit-content}
+.wy-intro small{display:block;font:11px/2 Georgia,serif;letter-spacing:.22em;color:var(--gold);margin:18px 0}
+body.wolhaya .wy-intro h1{font:400 clamp(46px,6vw,80px)/1.2 "Noto Serif KR",Batang,serif;letter-spacing:.16em;margin:0}
+.wy-intro h1 span{display:block;font-size:18px;letter-spacing:.24em;margin-top:14px}
+.wy-intro p{color:#bdc9d9;font-size:14px;line-height:1.9;word-break:keep-all;margin:24px 0 0}
+.wy-set{border-top:1px solid var(--rule);margin:0 auto clamp(34px,6vw,90px)}
+.wy-set-title{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+body.wolhaya .wy-set-title h2{font:400 clamp(20px,3vw,32px)/1.2 "Noto Serif KR",Batang,serif;letter-spacing:.08em;margin:0}
+.wy-set-title span{font-size:14px;letter-spacing:.16em}
+.wy-set-title small,.wy-row small{font:13px Georgia,serif;letter-spacing:.08em;color:var(--gold);margin-right:14px}
+.wy-row{display:flex;gap:clamp(14px,1.8vw,28px)}
+.wy-row a{flex-basis:0;min-width:0;display:block;cursor:zoom-in}
+.wy-row img{display:block;width:100%;height:auto}
+.wy-row a:is(:hover,:focus-visible) img{outline:1px solid var(--gold);outline-offset:3px}
+.wy-row span{display:block;font-size:13px;color:#c5cdda;padding:14px 0 26px}
+.wy-caption{text-align:center;color:var(--paper);padding:10px 16px 0;font-size:14px;line-height:1.6;word-break:keep-all}
+.wy-caption .wy-number{margin-right:16px;color:var(--gold)}
+.wy-return{display:flex;justify-content:center;padding:22px 0;border-block:1px solid var(--rule);letter-spacing:.12em}
+@media(max-width:700px){
+  .wy-behind{width:calc(100% - 36px)}
+  .wy-row{display:block}
+  .wy-row span{padding:10px 0 22px}
+  .wy-set-title a{font-size:12px}
+  .wy-heading{gap:12px}
+  .wy .wy-expand{gap:5px}
+  .wy-behind .wy-dock{gap:20px}
+  .wy-behind .wy-view.zoomed img{width:180%}
+}
+@media(max-width:420px){
+  .wy-behind-link span{display:none}
+  body.wolhaya main.wy .wy-heading h1{gap:6px;letter-spacing:.1em;font-size:13px}
+  .wy-heading h1 span{font-size:23px;letter-spacing:.06em}
+  .wy-set-title small{margin-right:4px}
+}

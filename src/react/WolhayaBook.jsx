@@ -117,7 +117,7 @@ export function WolhayaBook({pages}){
     <div className="wy-inner">
       <header className="wy-heading">
         <h1 lang="ko"><span>月下夜</span> 월하야</h1>
-        <small>NIGHT · SPECIAL PHOTO BOOK</small>
+        <a className="wy-behind-link" href="wolhaya-behind.html">비하인드 <span>21컷</span> ↗</a>
         <button type="button" className="wy-expand" disabled={!ready||active} onClick={()=>dialog.current.showModal()}>
           <svg width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg> 크게 보기
         </button>
@@ -144,6 +144,10 @@ export function WolhayaBook({pages}){
         {number}{next}
       </div>
       {error}
+      {index===last&&<a className="wy-finale" href="wolhaya-behind.html">
+        <img src="assets/images/wolhaya-behind/19.webp" width="1536" height="1024" alt=""/>
+        <span>촬영이 끝난 뒤<small>월하야 비하인드 21컷 →</small></span>
+      </a>}
       <nav className="wy-index" aria-label="화보 목차">
         {chapters.map(([start,name,label])=><button type="button" key={start} aria-current={chapter[0]===start?'location':undefined}
           aria-label={name+' '+start+'쪽'} disabled={!ready||!!turn} onClick={()=>go(start-1)}>

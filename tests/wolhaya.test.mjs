@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {wolhayaPages} from '../src/data/wolhaya.mjs';
+import {wolhayaPages,wolhayaBehind} from '../src/data/wolhaya.mjs';
 import {reactRoutes} from '../src/react/routes.mjs';
 import {buildSearchCatalog} from '../scripts/search-catalog.mjs';
 import {searchRecords} from '../src/react/search.mjs';
@@ -32,6 +32,34 @@ test('WOLHAYA is a unique visual search result with links from gallery and conte
   assert.equal(reactRoutes.filter(name=>name===route).length,1);
   const catalog=buildSearchCatalog({routes:[route],documents:{[route]:{headHtml:page.headHtml,markup:page.contentHtml}},albums:[]});
   for(const query of ['월하야','月下夜','WOLHAYA','한복 화보','야연']){
+    assert.equal(searchRecords(catalog,{category:'visual',query})[0]?.href,route);
+  }
+  for(const collection of ['galleryCards','contentsEntries']){
+    assert.equal((await json('data/'+collection)).filter(card=>card.href===route).length,1);
+  }
+});
+
+test('WOLHAYA behind includes the three 05 takes, original proportions and final group shot',async()=>{
+  const folder='assets/images/wolhaya-behind/';
+  const sizes=await readImageDimensions(fileURLToPath(new URL('../public/'+folder,import.meta.url)));
+  const names=Array.from({length:19},(_,i)=>String(i+1).padStart(2,'0')+'.webp');
+  names.splice(5,0,'05-1.webp','05-2.webp');
+  assert.deepEqual(wolhayaBehind.map(p=>p.src),names.map(n=>folder+n));
+  assert.equal(Object.keys(sizes).length,21);
+  for(const {src,width,height,alt,members} of wolhayaBehind){
+    assert.deepEqual(sizes[src.slice(folder.length)],{width,height});
+    assert.ok(alt.trim()&&members.trim());
+  }
+  assert.equal(wolhayaBehind.filter(p=>p.width<p.height).length,6);
+  assert.equal(wolhayaBehind.at(-1).members,'NIGHT');
+});
+
+test('WOLHAYA behind is independently searchable and linked from both catalogs',async()=>{
+  const page=await json('pages/wolhaya-behind');
+  const route=page.route;
+  assert.equal(reactRoutes.filter(name=>name===route).length,1);
+  const catalog=buildSearchCatalog({routes:[route],documents:{[route]:{headHtml:page.headHtml,markup:page.contentHtml}},albums:[]});
+  for(const query of ['월하야비하인드','화보 비하인드','WOLHAYA BEHIND','이환 촬영']){
     assert.equal(searchRecords(catalog,{category:'visual',query})[0]?.href,route);
   }
   for(const collection of ['galleryCards','contentsEntries']){

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2821,
-    "bytes": 314969254,
+    "images": 2842,
+    "bytes": 322162490,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2491,
+    "literalReferenceFound": 2512,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -2003,6 +2003,10 @@
     "assets/images/wolhaya": {
       "files": 52,
       "bytes": 18430084
+    },
+    "assets/images/wolhaya-behind": {
+      "files": 21,
+      "bytes": 7193236
     },
     "assets/images/woohyun/radio": {
       "files": 9,

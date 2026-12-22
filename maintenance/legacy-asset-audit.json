@@ -402,6 +402,7 @@
         "vlog.html",
         "wings-2028.html",
         "with-luna.html",
+        "wolhaya-behind.html",
         "wolhaya.html",
         "woohyun-jiwoo-unit-2024.html",
         "woohyun-night-off.html",
@@ -523,6 +524,7 @@
         "vlog.html",
         "wings-2028.html",
         "with-luna.html",
+        "wolhaya-behind.html",
         "wolhaya.html",
         "woohyun-jiwoo-unit-2024.html",
         "woohyun-night-off.html",
@@ -981,6 +983,7 @@
         "vlog.html",
         "wings-2028.html",
         "with-luna.html",
+        "wolhaya-behind.html",
         "wolhaya.html",
         "woohyun-jiwoo-unit-2024.html",
         "woohyun-night-off.html",
@@ -1080,6 +1083,7 @@
         "vlog.html",
         "wings-2028.html",
         "with-luna.html",
+        "wolhaya-behind.html",
         "wolhaya.html",
         "woohyun-jiwoo-unit-2024.html",
         "woohyun-night-off.html",
@@ -1221,6 +1225,7 @@
         "vlog.html",
         "wings-2028.html",
         "with-luna.html",
+        "wolhaya-behind.html",
         "wolhaya.html",
         "woohyun-jiwoo-unit-2024.html",
         "woohyun-night-off.html",
@@ -1313,6 +1318,7 @@
         "src/pages/vlog.json",
         "src/pages/wings-2028.json",
         "src/pages/with-luna.json",
+        "src/pages/wolhaya-behind.json",
         "src/pages/wolhaya.json",
         "src/pages/woohyun-jiwoo-unit-2024.json",
         "src/pages/woohyun-night-off.json",
@@ -1400,6 +1406,7 @@
         "vlog.html",
         "wings-2028.html",
         "with-luna.html",
+        "wolhaya-behind.html",
         "wolhaya.html",
         "woohyun-jiwoo-unit-2024.html",
         "woohyun-night-off.html",
@@ -1449,9 +1456,11 @@
       "type": "css",
       "status": "runtime",
       "runtimeReferences": [
+        "wolhaya-behind.html",
         "wolhaya.html"
       ],
       "buildReferences": [
+        "src/pages/wolhaya-behind.json",
         "src/pages/wolhaya.json"
       ]
     },

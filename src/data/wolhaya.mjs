@@ -52,3 +52,27 @@ export const wolhayaPages = [
   {"src": "assets/images/wolhaya/51.webp", "alt": "밤하늘 아래 어깨를 맞대고 웃는 NIGHT"},
   {"src": "assets/images/wolhaya/52.webp", "alt": "월하야 뒤표지 · 달을 함께 바라보는 다섯 멤버"}
 ];
+
+export const wolhayaBehind = [
+  {"src": "assets/images/wolhaya-behind/01.webp", "width": 1122, "height": 1402, "members": "도하", "alt": "검은 한복 차림으로 마루에 앉아 아이스커피를 마시는 도하"},
+  {"src": "assets/images/wolhaya-behind/02.webp", "width": 1536, "height": 1024, "members": "우현", "alt": "촬영장 조명 아래서 검을 들고 자세를 잡는 우현"},
+  {"src": "assets/images/wolhaya-behind/03.webp", "width": 1536, "height": 1024, "members": "이환 · 지우", "alt": "지우의 머리에 꽃을 꽂아 주는 이환"},
+  {"src": "assets/images/wolhaya-behind/04.webp", "width": 1122, "height": 1402, "members": "태훈", "alt": "기둥에 기대어 부채로 얼굴을 가린 태훈"},
+  {"src": "assets/images/wolhaya-behind/05.webp", "width": 1536, "height": 1024, "members": "우현", "alt": "대나무 숲에서 피리를 부는 우현"},
+  {"src": "assets/images/wolhaya-behind/05-1.webp", "width": 1672, "height": 941, "members": "도하 · 우현 · 이환", "alt": "피리를 든 이환을 바라보며 웃는 도하와 우현"},
+  {"src": "assets/images/wolhaya-behind/05-2.webp", "width": 1536, "height": 1024, "members": "우현 · 이환", "alt": "우현이 피리를 불자 옆에서 웃음을 터뜨린 이환"},
+  {"src": "assets/images/wolhaya-behind/06.webp", "width": 1536, "height": 1024, "members": "도하 · 이환", "alt": "꽃바구니를 든 이환의 머리에 꽃을 꽂아 주는 도하"},
+  {"src": "assets/images/wolhaya-behind/07.webp", "width": 1122, "height": 1402, "members": "지우", "alt": "빈 책장을 카메라 쪽으로 펼쳐 보이는 지우"},
+  {"src": "assets/images/wolhaya-behind/08.webp", "width": 1536, "height": 1024, "members": "지우 · 태훈", "alt": "책을 펼친 지우의 어깨에 기댄 태훈"},
+  {"src": "assets/images/wolhaya-behind/09.webp", "width": 1536, "height": 1024, "members": "이환", "alt": "마루에 앉아 커다란 수박 한 조각을 베어 무는 이환"},
+  {"src": "assets/images/wolhaya-behind/10.webp", "width": 1536, "height": 1024, "members": "도하 · 우현", "alt": "연못에 발을 담그고 물장난하는 도하와 우현"},
+  {"src": "assets/images/wolhaya-behind/11.webp", "width": 1536, "height": 1024, "members": "태훈", "alt": "마루에 누워 휴대폰을 들여다보는 태훈"},
+  {"src": "assets/images/wolhaya-behind/12.webp", "width": 1536, "height": 1024, "members": "이환 · 지우", "alt": "수박을 든 이환과 그 옆에서 볼을 건드리는 지우"},
+  {"src": "assets/images/wolhaya-behind/13.webp", "width": 1122, "height": 1402, "members": "도하", "alt": "어좌에 앉아 양손에 휴대용 선풍기를 든 도하"},
+  {"src": "assets/images/wolhaya-behind/14.webp", "width": 1536, "height": 1024, "members": "우현 · 태훈", "alt": "연회상 앞에서 간식을 먹는 우현과 태훈"},
+  {"src": "assets/images/wolhaya-behind/15.webp", "width": 1122, "height": 1402, "members": "지우", "alt": "남색 한복을 입고 휴대폰을 들여다보는 지우"},
+  {"src": "assets/images/wolhaya-behind/16.webp", "width": 1086, "height": 1448, "members": "이환", "alt": "붉은 한복을 입고 거울 셀카를 찍는 이환"},
+  {"src": "assets/images/wolhaya-behind/17.webp", "width": 1536, "height": 1024, "members": "도하 · 지우", "alt": "촬영 장비 옆에서 어깨를 맞대고 웃는 도하와 지우"},
+  {"src": "assets/images/wolhaya-behind/18.webp", "width": 1536, "height": 1024, "members": "우현 · 이환 · 태훈", "alt": "한복 아래 운동화를 내보이며 걷는 우현과 이환, 태훈"},
+  {"src": "assets/images/wolhaya-behind/19.webp", "width": 1536, "height": 1024, "members": "NIGHT", "alt": "궁궐 앞에서 어깨동무를 하고 웃는 다섯 멤버"}
+];

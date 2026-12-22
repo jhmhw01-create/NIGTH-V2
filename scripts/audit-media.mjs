@@ -54,7 +54,7 @@ function createWebManifest(files){
   for(const file of files){
     if(file.path.startsWith('assets/audio/listen/'))listen.push(file);
     else if(file.path.startsWith('assets/images/fever/'))fever.push(file);
-    else if(file.path.startsWith('assets/images/wolhaya/'))wolhaya.push(file);
+    else if(file.path.startsWith('assets/images/wolhaya/')||file.path.startsWith('assets/images/wolhaya-behind/'))wolhaya.push(file);
     else base.push(file);
   }
   const partitions=[mediaSummary(base),mediaSummary(fever),mediaSummary(listen),mediaSummary(wolhaya)];

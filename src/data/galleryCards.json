@@ -414,5 +414,13 @@
     "attributesHtml": " class=\"gallery-archive-entry\" id=\"wolhaya\"",
     "bodyTemplateHtml": "<img src=\"assets/images/wolhaya/01.webp\" alt=\"월하야 앞표지 · 등롱이 켜진 궁궐 앞의 NIGHT\" width=\"1800\" height=\"1200\" loading=\"lazy\"><div><span>SPECIAL PHOTO BOOK · 52 PAGES</span><h2>{{title}}</h2><p>달빛 아래 대청마루에서 밤의 연회까지, 한복을 입은 다섯 멤버의 화보를 한 쪽씩 넘겨 보세요.</p><a href=\"wolhaya.html\">월하야 펼쳐보기 ↗</a></div>",
     "href": "wolhaya.html"
+  },
+  {
+    "id": "gallery-wolhaya-behind",
+    "category": "visual",
+    "title": "月下夜 · 월하야 비하인드",
+    "attributesHtml": " class=\"gallery-archive-entry\" id=\"wolhaya-behind\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/wolhaya-behind/19.webp\" alt=\"궁궐 앞에서 어깨동무를 하고 웃는 다섯 멤버\" width=\"1536\" height=\"1024\" loading=\"lazy\"><div><span>BEHIND THE SCENES · 21 CUTS</span><h2>{{title}}</h2><p>지우의 머리에 꽃을 꽂아 주는 이환부터 곤룡포 아래 운동화를 신은 멤버들까지. 월하야 촬영장의 스물한 순간.</p><a href=\"wolhaya-behind.html\">비하인드 보기 ↗</a></div>",
+    "href": "wolhaya-behind.html"
   }
 ]

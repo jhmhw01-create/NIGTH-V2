@@ -2,15 +2,20 @@ import {useEffect} from 'react';
 
 function WolhayaFeature(){
   return <section className="home-wolhaya container" aria-labelledby="home-wolhaya-title">
-    <a href="wolhaya.html">
-      <img src="assets/images/wolhaya/01.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async"/>
+    <div className="home-wolhaya-feature">
+      <a href="wolhaya.html" aria-label="월하야 화보집 펼쳐보기">
+        <img src="assets/images/wolhaya/01.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async"/>
+      </a>
       <div>
         <span className="section-kicker">Special Photo Book · 52 Pages</span>
         <h2 id="home-wolhaya-title">月下夜 <small>월하야</small></h2>
         <p>달빛 아래 대청마루에서 밤의 연회까지.<br/>한복을 입은 NIGHT의 다섯 가지 빛깔.</p>
-        <strong>화보집 펼쳐보기 →</strong>
+        <div className="home-wolhaya-links">
+          <a href="wolhaya.html"><strong>화보집 펼쳐보기 →</strong></a>
+          <a href="wolhaya-behind.html"><strong>비하인드 21컷 →</strong></a>
+        </div>
       </div>
-    </a>
+    </div>
   </section>;
 }
 
