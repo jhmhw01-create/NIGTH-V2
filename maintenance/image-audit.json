@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2842,
-    "bytes": 322162490,
+    "images": 2884,
+    "bytes": 333418516,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2512,
+    "literalReferenceFound": 2554,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1699,6 +1699,10 @@
     "assets/images/behind/thumbs": {
       "files": 30,
       "bytes": 1049626
+    },
+    "assets/images/code-night": {
+      "files": 42,
+      "bytes": 11256026
     },
     "assets/images/collections/flowers": {
       "files": 6,

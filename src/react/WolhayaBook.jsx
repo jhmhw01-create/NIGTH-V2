@@ -1,7 +1,8 @@
+import {codeNightChapters} from './codeNightChapters.mjs';
 import {useEffect,useRef,useState} from 'react';
 
 const pad=n=>String(n).padStart(2,'0');
-const chapters=[
+const wolhayaChapters=[
   [1,'표지','Cover'],[2,'목차','Index'],[3,'월광','月光'],
   [14,'화영','花影'],[25,'풍류','風流'],[37,'야연','夜宴'],[48,'월하야','Epilogue']
 ];
@@ -12,12 +13,43 @@ function Arrow({next=false}){
   </svg>;
 }
 
-// Each source page is already a spread. Only the turning half rotates.
-function Leaf({src,side}){
-  return <span className={'wy-half '+side}><img src={src} alt="" draggable={false}/></span>;
+const codeChapters=[
+  [1,'표지'],...codeNightChapters.map(({page,title})=>[page,title]),[34,'뒤표지']
+];
+
+function CodeSpread({page}){
+  const portrait=page.width<page.height;
+  return <div className={'wy-page cn-sheet'+(portrait?' cn-portrait':'')+(page.chapter?'':' cn-cover')}>
+    {portrait&&page.chapter&&<div className="cn-inscription" aria-hidden="true">
+      <small>CHAPTER {page.chapter} / {page.title}</small>
+      <span>✦</span><strong>{page.members}</strong>
+      <em>CODE : NIGHT</em>
+    </div>}
+    <img width={page.width} height={page.height} src={page.src} alt={page.alt} draggable={false} fetchPriority="high"/>
+  </div>;
+}
+
+// Render exactly the same spread on each side of the moving leaf.
+function Spread({page}){
+  return page.title?<CodeSpread page={page}/>:
+    <img className="wy-page" width="1800" height="1200" src={page.src} alt={page.alt} draggable={false} fetchPriority="high"/>;
+}
+
+function Leaf({page,side}){
+  return <div className={'wy-half '+side}><Spread page={page}/></div>;
 }
 
 export function WolhayaBook({pages}){
+  return <PhotoBook pages={pages} chapters={wolhayaChapters} title="월하야" heading={<><span>月下夜</span> 월하야</>}
+    behind="wolhaya-behind.html" count={21} finale="assets/images/wolhaya-behind/19.webp"/>;
+}
+
+export function CodeNightBook({pages}){
+  return <PhotoBook pages={pages} chapters={codeChapters} title="CODE : NIGHT" heading={<span>CODE : NIGHT</span>}
+    behind="code-night-behind.html" count={8} finale="assets/images/code-night/behind-08.webp"/>;
+}
+
+function PhotoBook({pages,chapters,title,heading,behind,count,finale}){
   const [index,setIndex]=useState(0);
   const [turn,setTurn]=useState(null);
   const [loading,setLoading]=useState(false);
@@ -77,7 +109,7 @@ export function WolhayaBook({pages}){
     if(token!==request.current)return;
     setLoading(false);
     if(!dialog.current?.open&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      setTurn({old:page.src,forward:to>index});
+      setTurn({old:page,forward:to>index});
     }
     setIndex(to);
     const url=new URL(location.href);
@@ -113,26 +145,29 @@ export function WolhayaBook({pages}){
   const next=<button type="button" className="wy-arrow" aria-label="다음 쪽" disabled={!ready||index===last||active} onClick={()=>go(index+1)}><Arrow next/></button>;
   const number=<span className="wy-number" role="status" aria-live="polite" aria-atomic="true"><span>{pad(selected+1)}</span> / {pages.length}<span className="wy-sr">쪽 · {pages[selected].alt}</span></span>;
   const error=failed!==null&&<p role="alert">사진을 불러오지 못했어요. <button type="button" onClick={()=>go(failed)}>다시 시도</button></p>;
-  return <main className="wy" aria-label="월하야 디지털 화보집">
+  return <main className="wy" aria-label={title+' 디지털 화보집'}>
     <div className="wy-inner">
       <header className="wy-heading">
-        <h1 lang="ko"><span>月下夜</span> 월하야</h1>
-        <a className="wy-behind-link" href="wolhaya-behind.html">비하인드 <span>21컷</span> ↗</a>
+        <h1>{heading}</h1>
+        <a className="wy-behind-link" href={behind}>비하인드 <span>{count}컷</span> ↗</a>
         <button type="button" className="wy-expand" disabled={!ready||active} onClick={()=>dialog.current.showModal()}>
           <svg width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg> 크게 보기
         </button>
       </header>
       <div className="wy-frame" {...gestures} aria-busy={loading}>
-        <img className="wy-page" width="1800" height="1200" src={page.src} alt={page.alt} draggable={false} fetchPriority="high"/>
+        <Spread page={page}/>
         {turn&&<div className={'wy-turn '+(turn.forward?'wy-forward':'wy-back')} aria-hidden="true">
-          <Leaf src={turn.old} side={turn.forward?'left':'right'}/>
+          <Leaf page={turn.old} side={turn.forward?'left':'right'}/>
           <div className="wy-leaf" onAnimationEnd={e=>{if(e.target===e.currentTarget)setTurn(null);}}>
-            <Leaf src={turn.old} side={turn.forward?'right':'left'}/>
-            <Leaf src={page.src} side={turn.forward?'left':'right'}/>
+            <Leaf page={turn.old} side={turn.forward?'right':'left'}/>
+            <Leaf page={page} side={turn.forward?'left':'right'}/>
           </div>
         </div>}
         {loading&&<span className="wy-loading" role="status">불러오는 중…</span>}
       </div>
+      {page.members&&<div className="cn-credit">
+        <span>{page.title}</span><strong>{page.members}</strong>
+      </div>}
       <div className="wy-controls">
         {previous}
         <input type="range" aria-label="쪽 이동" min="1" max={pages.length} value={selected+1} disabled={!ready||!!turn}
@@ -144,9 +179,9 @@ export function WolhayaBook({pages}){
         {number}{next}
       </div>
       {error}
-      {index===last&&<a className="wy-finale" href="wolhaya-behind.html">
-        <img src="assets/images/wolhaya-behind/19.webp" width="1536" height="1024" alt=""/>
-        <span>촬영이 끝난 뒤<small>월하야 비하인드 21컷 →</small></span>
+      {index===last&&<a className="wy-finale" href={behind}>
+        <img src={finale} width="1536" height="1024" alt=""/>
+        <span>촬영이 끝난 뒤<small>{title} 비하인드 {count}컷 →</small></span>
       </a>}
       <nav className="wy-index" aria-label="화보 목차">
         {chapters.map(([start,name,label])=><button type="button" key={start} aria-current={chapter[0]===start?'location':undefined}
@@ -157,9 +192,9 @@ export function WolhayaBook({pages}){
       <div className="wy-notes"><span>화면을 좌우로 밀거나 방향키로 넘겨 보세요.</span><a href={page.src} target="_blank" rel="noopener noreferrer">현재 쪽 새 창에서 보기 ↗</a></div>
       <noscript><p>페이지별 사진 보기</p>{pages.map((p,i)=><a key={p.src} href={p.src}>{pad(i+1)} · {p.alt}</a>)}</noscript>
     </div>
-    <dialog ref={dialog} className="wy-dialog" aria-label="월하야 크게 보기" onClose={()=>setZoom(false)}>
+    <dialog ref={dialog} className="wy-dialog" aria-label={title+' 크게 보기'} onClose={()=>setZoom(false)}>
       <div ref={scroll} className={'wy-view'+(zoom?' zoomed':'')} {...(zoom?{}:gestures)}>
-        <img src={page.src} alt={page.alt} width="1800" height="1200" draggable={false}/>
+        <img src={page.src} alt={page.alt} width={page.width??1800} height={page.height??1200} draggable={false}/>
       </div>
       <div className="wy-dock">
         {previous}{number}{next}

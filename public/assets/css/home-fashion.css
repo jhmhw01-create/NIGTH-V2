@@ -162,3 +162,12 @@ body[data-night-surface="home"] .home-wolhaya strong{display:inline-block;font-s
 body[data-night-surface="home"] .home-wolhaya-links{display:flex;flex-wrap:wrap;gap:0 24px}
 body[data-night-surface="home"] .home-wolhaya a:hover strong{border-color:currentColor}
 @media(max-width:700px){body[data-night-surface="home"] .home-wolhaya-feature{grid-template-columns:1fr}}
+
+body[data-night-surface="home"] .home-code{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(28px,6vw,96px);padding:clamp(36px,6vw,80px) 0;border-bottom:1px solid var(--line)}
+body[data-night-surface="home"] .home-code-photo img{display:block;width:100%;height:auto}
+body[data-night-surface="home"] .home-code h2{color:#e6c187;font:400 clamp(32px,4vw,70px)/1.16 Georgia,serif;letter-spacing:.015em;margin:20px 0 14px}
+body[data-night-surface="home"] .home-code p{font:13px/1.6 Georgia,serif;color:var(--muted);letter-spacing:.18em}
+body[data-night-surface="home"] .home-code-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:22px}
+body[data-night-surface="home"] .home-code-links a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;border-bottom:1px solid var(--line)}
+body[data-night-surface="home"] .home-code-links a:hover{border-color:#e6c187}
+@media(max-width:700px){body[data-night-surface="home"] .home-code{grid-template-columns:1fr}}

@@ -422,5 +422,21 @@
     "attributesHtml": " class=\"gallery-archive-entry\" id=\"wolhaya-behind\"",
     "bodyTemplateHtml": "<img src=\"assets/images/wolhaya-behind/19.webp\" alt=\"궁궐 앞에서 어깨동무를 하고 웃는 다섯 멤버\" width=\"1536\" height=\"1024\" loading=\"lazy\"><div><span>BEHIND THE SCENES · 21 CUTS</span><h2>{{title}}</h2><p>지우의 머리에 꽃을 꽂아 주는 이환부터 곤룡포 아래 운동화를 신은 멤버들까지. 월하야 촬영장의 스물한 순간.</p><a href=\"wolhaya-behind.html\">비하인드 보기 ↗</a></div>",
     "href": "wolhaya-behind.html"
+  },
+  {
+    "id": "gallery-code-night",
+    "category": "visual",
+    "title": "CODE : NIGHT",
+    "attributesHtml": " class=\"gallery-archive-entry\" id=\"code-night\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/code-night/ch01-08.webp\" alt=\"대형 휘장 아래 계단에 나란히 선 다섯 멤버\" width=\"1536\" height=\"1024\" loading=\"lazy\"><div><span>SPECIAL PHOTO BOOK · 34 PAGES</span><h2>{{title}}</h2><p>다섯 벌의 정복에서 시작해 격납고와 해 질 녘의 라운지를 지나 샹들리에 아래 연회장까지. NIGHT의 밀리터리 화보집을 한 쪽씩 넘겨 보세요.</p><a href=\"code-night.html\">화보집 펼쳐보기 ↗</a></div>",
+    "href": "code-night.html"
+  },
+  {
+    "id": "gallery-code-night-behind",
+    "category": "visual",
+    "title": "CODE : NIGHT 비하인드",
+    "attributesHtml": " class=\"gallery-archive-entry\" id=\"code-night-behind\"",
+    "bodyTemplateHtml": "<img src=\"assets/images/code-night/behind-08.webp\" alt=\"촬영을 마치고 서로 어깨를 감싸며 포즈를 취한 다섯 멤버\" width=\"1536\" height=\"1024\" loading=\"lazy\"><div><span>BEHIND THE SCENES · 8 CUTS</span><h2>{{title}}</h2><p>서류철 속 점심 메뉴부터 태블릿 속 치킨과 피자까지. 네 챕터의 촬영 현장을 여덟 장의 사진으로 만나보세요.</p><a href=\"code-night-behind.html\">비하인드 보기 ↗</a></div>",
+    "href": "code-night-behind.html"
   }
 ]

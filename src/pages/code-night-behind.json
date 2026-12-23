@@ -1,0 +1,10 @@
+{
+  "route": "code-night-behind.html",
+  "activeNav": "GALLERY",
+  "htmlAttributes": "lang=\"ko\"",
+  "bodyAttributes": "class=\"wolhaya code-night\"",
+  "headHtml": "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>CODE : NIGHT 비하인드 — NIGHT</title><meta name=\"description\" content=\"서류철 속 점심 메뉴부터 태블릿 속 치킨과 피자까지. 네 챕터의 촬영 현장을 여덟 장의 사진으로 만나보세요.\"><meta property=\"og:image\" content=\"https://jhmhw01-create.github.io/NIGTH-V2/assets/images/code-night/behind-08.webp\"><meta property=\"og:image:width\" content=\"1536\"><meta property=\"og:image:height\" content=\"1024\"><meta name=\"twitter:image\" content=\"https://jhmhw01-create.github.io/NIGTH-V2/assets/images/code-night/behind-08.webp\"><meta property=\"og:image:alt\" content=\"촬영을 마치고 서로 어깨를 감싸며 포즈를 취한 다섯 멤버\"><link rel=\"stylesheet\" href=\"assets/css/style.css\"><link rel=\"stylesheet\" href=\"assets/css/wolhaya.css\">",
+  "beforeHeaderHtml": "",
+  "contentHtml": "<main><h1>CODE : NIGHT 비하인드</h1><img src=\"assets/images/code-night/behind-01.webp\" alt=\"기밀 서류철 속 점심 메뉴를 펼쳐 보이며 웃는 도하와 우현\" width=\"1536\" height=\"1024\" loading=\"lazy\"><p>서류철 속 점심 메뉴부터 태블릿 속 치킨과 피자까지. 네 챕터의 촬영 현장을 여덟 장의 사진으로 만나보세요.</p></main>",
+  "afterFooterHtml": ""
+}

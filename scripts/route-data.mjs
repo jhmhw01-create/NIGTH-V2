@@ -1,3 +1,4 @@
+import {codeNightPages,codeNightBehind} from '../src/data/codeNight.mjs';
 import {wolhayaPages,wolhayaBehind} from '../src/data/wolhaya.mjs';
 import {vlogEpisodes,expandVlog,vlogReaction} from '../src/react/photo-data.mjs';
 import {jiwooFilmography,jiwooDramaOsts} from '../src/data/jiwooFilmography.mjs';
@@ -22,6 +23,8 @@ export function routeData(route,{trees,navigation,catalog,photos,products,imageD
   const data={navigation:navigation[route]??null};
   if(route==='wolhaya.html')data.book=wolhayaPages;
   if(route==='wolhaya-behind.html')data.behind=wolhayaBehind;
+  if(route==='code-night.html')data.book=codeNightPages;
+  if(route==='code-night-behind.html')data.behind=codeNightBehind;
   if(route==='index.html')data.updates=updates;
   if(trees[route])data.nodes=trees[route];
   if(route==='archive.html')data.catalog=catalog;

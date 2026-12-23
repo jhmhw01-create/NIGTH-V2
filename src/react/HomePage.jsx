@@ -1,5 +1,22 @@
 import {useEffect} from 'react';
 
+function CodeNightFeature(){
+  return <section className="home-code container" aria-labelledby="home-code-title">
+    <a className="home-code-photo" href="code-night.html" aria-label="CODE : NIGHT 화보집 펼쳐보기">
+      <img src="assets/images/code-night/ch01-08.webp" width="1536" height="1024" alt="휘장 아래 계단에 선 다섯 멤버" loading="lazy" decoding="async"/>
+    </a>
+    <div>
+      <span className="section-kicker">NIGHT SPECIAL PHOTO BOOK</span>
+      <h2 id="home-code-title">CODE : NIGHT</h2>
+      <p>FIVE MEN. ONE MISSION.</p>
+      <div className="home-code-links">
+        <a href="code-night.html">화보집 펼쳐보기 →</a>
+        <a href="code-night-behind.html">비하인드 8컷 →</a>
+      </div>
+    </div>
+  </section>;
+}
+
 function WolhayaFeature(){
   return <section className="home-wolhaya container" aria-labelledby="home-wolhaya-title">
     <div className="home-wolhaya-feature">
@@ -51,5 +68,5 @@ export function HomePage({updates=[]}) {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><WolhayaFeature/><About/><Members/><EditorialFeature/><ArchiveLinks/><HomeGuide updates={updates}/><Fanclub/></main>;
+  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><CodeNightFeature/><WolhayaFeature/><About/><Members/><EditorialFeature/><ArchiveLinks/><HomeGuide updates={updates}/><Fanclub/></main>;
 }

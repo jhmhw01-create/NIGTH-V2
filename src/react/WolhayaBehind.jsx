@@ -1,8 +1,9 @@
+import {codeNightChapters} from './codeNightChapters.mjs';
 import {useEffect,useRef,useState} from 'react';
 
 const pad=n=>String(n).padStart(2,'0');
 // Indexes in the contact sheet follow the source sequence, including 05-1 and 05-2.
-const chapters=[
+const wolhayaChapters=[
   {title:'月光',name:'월광',page:3,rows:[[0,1],[2,3]]},
   {title:'花影',name:'화영',page:14,rows:[[4,5,6],[7,8,9]]},
   {title:'風流',name:'풍류',page:25,rows:[[10,11],[12,13]]},
@@ -11,6 +12,16 @@ const chapters=[
 ];
 
 export function WolhayaBehind({photos}){
+  return <BehindGallery photos={photos} chapters={wolhayaChapters} title="月下夜" name="월하야" book="wolhaya.html"
+    intro={<>왕의 손에는 선풍기 두 대, 곤룡포 아래에는 운동화.<br/>카메라가 잠시 쉬어 가던 순간들.</>}/>;
+}
+
+export function CodeNightBehind({photos}){
+  return <BehindGallery photos={photos} chapters={codeNightChapters} title="CODE : NIGHT" name="코드 나이트" book="code-night.html"
+    intro={<>기밀 서류에는 점심 메뉴, 작전용 태블릿에는 치킨과 피자.<br/>제복을 입은 다섯 멤버가 웃음을 터뜨린 순간들.</>}/>;
+}
+
+function BehindGallery({photos,chapters,title,name,book,intro}){
   const [index,setIndex]=useState(null);
   const [zoom,setZoom]=useState(false);
   const dialog=useRef(null);
@@ -57,16 +68,16 @@ export function WolhayaBehind({photos}){
   }
   return <main className="wy wy-behind">
     <header className="wy-intro">
-      <a href="wolhaya.html">← 월하야 화보집</a>
+      <a href={book}>← {name} 화보집</a>
       <small>BEHIND THE SCENES · {photos.length} CUTS</small>
-      <h1>月下夜 <span>월하야 비하인드</span></h1>
-      <p>왕의 손에는 선풍기 두 대, 곤룡포 아래에는 운동화.<br/>카메라가 잠시 쉬어 가던 순간들.</p>
+      <h1>{title} <span>{name} 비하인드</span></h1>
+      <p>{intro}</p>
     </header>
     {chapters.map(({title,name,page,rows},chapter)=>
-      <section key={page} className="wy-set" aria-label={name}>
+      <section key={page} className="wy-set" aria-label={name||title}>
         <div className="wy-set-title">
           <h2><small>{pad(chapter+1)}</small> {title} <span>{name}</span></h2>
-          <a href={'wolhaya.html?page='+page}>{name} 화보 보기 ↗</a>
+          <a href={book+'?page='+page} aria-label={(name||title)+' 화보 보기'}>{name} 화보 보기 ↗</a>
         </div>
         {rows.map(row=><div className="wy-row" key={row[0]}>
           {row.map(i=>{
@@ -85,8 +96,8 @@ export function WolhayaBehind({photos}){
         </div>)}
       </section>
     )}
-    <a className="wy-return" href="wolhaya.html">月下夜 · 화보집 다시 펼치기 →</a>
-    <dialog className="wy-dialog" ref={dialog} aria-label="월하야 비하인드 크게 보기"
+    <a className="wy-return" href={book}>{title} · 화보집 다시 펼치기 →</a>
+    <dialog className="wy-dialog" ref={dialog} aria-label={name+' 비하인드 크게 보기'}
       onKeyDown={keys} onClose={()=>{if(!dialog.current.open&&photo)select(null);}}>
       {photo&&<>
         <div key={photo.src} className={'wy-view'+(zoom?' zoomed':'')}

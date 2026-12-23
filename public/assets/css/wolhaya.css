@@ -16,15 +16,15 @@ body.wolhaya main.wy .wy-heading h1{display:flex;align-items:center;gap:16px;mar
 .wy-heading small{font-size:10px;letter-spacing:.2em;color:#acb8cb}
 .wy .wy-expand{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:13px}
 .wy-frame{aspect-ratio:3/2;background:#090e17;position:relative;box-shadow:0 0 0 1px #c4b59642,0 3px 0 #8d877f,0 5px 0 #494b53,0 18px 50px #0008;isolation:isolate;user-select:none;touch-action:pan-y pinch-zoom}
-.wy .wy-page,.wy-half img{display:block;object-fit:contain;width:100%;height:100%;max-width:none}
+.wy .wy-page,.wy-half>.wy-page{display:block;object-fit:contain;width:100%;height:100%;max-width:none}
 .wy-turn{position:absolute;inset:0;perspective:2200px;pointer-events:none}
 .wy-half,.wy-leaf{display:block;position:absolute;top:0;width:50%;height:100%}
 .wy-half{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .wy-turn>.left{left:0}
 .wy-turn>.right{right:0}
-.wy .wy-half img{position:absolute;width:200%;max-width:none;top:0}
-.wy-half.left img{left:0}
-.wy-half.right img{right:0}
+.wy .wy-half>.wy-page{position:absolute;width:200%;max-width:none;top:0}
+.wy-half.left>.wy-page{left:0}
+.wy-half.right>.wy-page{right:0}
 .wy-leaf{transform-style:preserve-3d;animation:wy-turn 620ms cubic-bezier(.34,.04,.25,1) both}
 .wy-forward .wy-leaf{left:50%;transform-origin:left;--swing:-180deg}
 .wy-back .wy-leaf{left:0;transform-origin:right;--swing:180deg}
@@ -117,4 +117,41 @@ body.wolhaya .wy-set-title h2{font:400 clamp(20px,3vw,32px)/1.2 "Noto Serif KR",
   body.wolhaya main.wy .wy-heading h1{gap:6px;letter-spacing:.1em;font-size:13px}
   .wy-heading h1 span{font-size:23px;letter-spacing:.06em}
   .wy-set-title small{margin-right:4px}
+}
+
+/* CODE : NIGHT — alternate between portrait plates and full-width photographs. */
+body.code-night[data-night-subpage]{background:#070f1d;--text:#f8efda}
+body.code-night .wy{--gold:#e3bb75;--rule:#c5a46952}
+body.code-night .wy-heading h1 span{white-space:nowrap;font:400 clamp(22px,3vw,34px)/1.2 Georgia,serif;letter-spacing:.07em;color:var(--gold)}
+.code-night .wy-frame{container-type:inline-size}
+.code-night .wy .cn-sheet{display:flex;align-items:center;justify-content:center;background:#081325;overflow:hidden}
+.code-night .cn-sheet img{display:block;max-width:none;width:100%;height:100%;object-fit:contain}
+.code-night .cn-portrait img{width:52%}
+.code-night .cn-cover img{width:100%}
+.cn-inscription{width:48%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;background:radial-gradient(ellipse at center,#152942,#081325 75%);color:var(--gold);font-family:Georgia,serif}
+.cn-inscription::before{content:"";position:absolute;inset:4% 6%;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px}
+.cn-inscription strong{font-size:4.5cqw;line-height:1.3;letter-spacing:.07em;font-weight:400}
+.cn-inscription span{font-size:2.4cqw;margin-bottom:1.8cqw}
+.cn-inscription small,.cn-inscription em{position:absolute;font-size:1.25cqw;letter-spacing:.2em;font-style:normal}
+.cn-inscription small{top:12%}
+.cn-inscription em{bottom:12%}
+.cn-credit{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--gold);margin-top:20px;font:13px/1.45 Georgia,serif;letter-spacing:.12em}
+.cn-credit strong{color:var(--paper);font-weight:400;text-align:right}
+.code-night .wy-controls{margin-top:2px}
+.code-night .wy .wy-index button{font:13px/1.5 Georgia,serif;align-items:center;letter-spacing:.04em;white-space:nowrap}
+.code-night .wy-index button span,.code-night .wy-set-title span:empty{display:none}
+body.code-night .wy-intro h1{font-family:Georgia,serif;color:var(--gold);letter-spacing:.07em;font-size:clamp(31px,7vw,80px)}
+body.code-night .wy-intro h1 span{color:var(--paper)}
+body.code-night .wy-set-title h2{font-family:Georgia,serif;letter-spacing:.05em}
+@media(max-width:700px){
+  .code-night .wy-frame{aspect-ratio:4/5;max-height:66svh}
+  .code-night .cn-portrait img{width:100%}
+  .code-night .cn-inscription{display:none}
+  .cn-credit{font-size:11px;letter-spacing:.04em}
+  .code-night .wy .wy-index{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .code-night .wy .wy-index button{font-size:clamp(10px,2.65vw,13px);gap:4px}
+  .code-night .wy-heading{gap:10px;flex-wrap:wrap}
+  body.code-night .wy-heading h1 span{font-size:clamp(16px,4.6vw,22px);letter-spacing:.03em}
+  .code-night .wy-behind-link,.code-night .wy-expand{font-size:12px}
+  .code-night .wy .wy-view.zoomed img{width:180%}
 }

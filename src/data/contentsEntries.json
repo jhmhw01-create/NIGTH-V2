@@ -13,6 +13,32 @@
     "type": "daily"
   },
   {
+    "title": "CODE : NIGHT",
+    "summary": "다섯 벌의 정복에서 시작해 격납고와 해 질 녘의 라운지를 지나 샹들리에 아래 연회장까지. NIGHT의 밀리터리 화보집을 한 쪽씩 넘겨 보세요.",
+    "label": "SPECIAL PHOTO BOOK · 34 PAGES",
+    "action": "화보집 펼쳐보기 →",
+    "href": "code-night.html",
+    "category": "editorial",
+    "anchor": null,
+    "date": null,
+    "endDate": null,
+    "year": null,
+    "type": "editorial"
+  },
+  {
+    "title": "CODE : NIGHT 비하인드",
+    "summary": "서류철 속 점심 메뉴부터 태블릿 속 치킨과 피자까지. 네 챕터의 촬영 현장을 여덟 장의 사진으로 만나보세요.",
+    "label": "BEHIND THE SCENES · 8 CUTS",
+    "action": "비하인드 보기 →",
+    "href": "code-night-behind.html",
+    "category": "editorial",
+    "anchor": null,
+    "date": null,
+    "endDate": null,
+    "year": null,
+    "type": "editorial"
+  },
+  {
     "title": "月下夜 · 월하야",
     "summary": "달빛 아래 대청마루에서 밤의 연회까지, 한복을 입은 다섯 멤버의 화보를 한 쪽씩 넘겨 보세요.",
     "label": "SPECIAL PHOTO BOOK · 52 PAGES",

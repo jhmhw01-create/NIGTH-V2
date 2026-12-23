@@ -20,7 +20,7 @@ test('all 62 expandable photo buttons, captions and sources stay exactly unchang
 test('FEVER leads album visuals while preserving previous destinations and order',async()=>{
  const cards=JSON.parse(await readFile(new URL('../src/data/galleryCards.json',import.meta.url),'utf8'));
  const slots=[...html.matchAll(/\{\{galleryCards:(\d+)\}\}/g)].map(match=>Number(match[1]));
- assert.equal(cards.length,53);
+ assert.equal(cards.length,55);
  assert.deepEqual([...slots].sort((a,b)=>a-b),cards.map((_,index)=>index));
  assert.deepEqual(slots.filter(i=>i<24),[0,1,4,23,22,6,7,9,11,12,15,18,2,5,8,16,17,3,21,10,13,19,14,20]);
  assert.deepEqual(slots.map(i=>cards[i]).filter(card=>card.category==='music').map(card=>card.title),
