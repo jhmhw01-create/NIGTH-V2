@@ -14,14 +14,16 @@ test('notice fashion is page-scoped, readable, responsive and preserves native d
  const notices=JSON.parse(await readFile(new URL('../src/data/notices.json',import.meta.url),'utf8'));
  assert.equal(notices.length,35);
  const html=renderCollections(page.contentHtml,{notices});
- assert.ok(html.includes('전체 공지 35건'));
- assert.equal((html.match(/class="notice-item reveal"/g)||[]).length,35);
+ assert.ok(html.includes('전체 공지 36건'));
+ assert.equal((html.match(/class="notice-item reveal"/g)||[]).length,36);
  assert.equal((html.match(/class="notice-year-group"/g)||[]).length,6);
  const years=[...html.matchAll(/<option value="(\d{4})">/g)].map(match=>match[1]);
  assert.deepEqual(years,['2031','2030','2029','2028','2027','2026']);
  assert.deepEqual(years,[...html.matchAll(/id="notice-year-(\d{4})"/g)].map(match=>match[1]));
  assert.ok(html.includes('href="listen.html#bad-manners"'));
  const renderedIds=[...html.matchAll(/<details\b[^>]*\bid="([^"]+)"/g)].map(match=>match[1]);
+ assert.equal(renderedIds.shift(),"luna8-membership");
+ assert.match(html, /id="luna8-membership"[^>]+data-notice-category="fanclub"[^>]*>[\s\S]*?href="luna8.html"[\s\S]*?href="#luna7-membership"/);
  assert.deepEqual(renderedIds,notices.toSorted((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).map(notice=>notice.id));
  assert.ok(html.indexOf('notice-year-2030')<html.indexOf('notice-year-2029'));
  assert.ok(html.indexOf('return-2030-release')<html.indexOf('night-in-the-house-2030'));

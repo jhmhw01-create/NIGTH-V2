@@ -111,7 +111,7 @@ export function ArchivePage({route,nodes}) {
   const collectionCount=collectionGroups.filter(n=>collectionFilter==='all'||n.props['data-collection-group']===collectionFilter).reduce((sum,n)=>sum+descendants(n,item=>classes(item).has('gallery-archive-entry')&&matchesCard(item)).length,0);
   const contentCards=contents ? nodes.flatMap(n=>descendants(n,n=>classes(n).has('content-card'))) : [];
   const notices=notice ? nodes.flatMap(n=>descendants(n,n=>classes(n).has('notice-item'))) : [];
-  const noticeRecord=node => ({category:node.props['data-notice-category'],year:nodeText(descendants(node,n=>n.tag==='time')[0]).slice(0,4)});
+  const noticeRecord=node => ({category:node.props['data-notice-category'],year:nodeText(descendants(node,n=>n.tag==='time')[0]??'').slice(0,4)});
   const visibleNotice=node => matchesNotice(noticeRecord(node),category,year);
   const count=contents ? contentCards.filter(n=>matchesCard(n)&&matchesContents({category:n.props['data-category']},category)).length : notices.filter(visibleNotice).length;
   const filterKey=contents ? 'data-content-filter' : 'data-notice-filter';
