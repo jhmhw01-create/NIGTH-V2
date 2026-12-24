@@ -435,5 +435,77 @@
     "href": "luna8.html",
     "attributesHtml": " data-notice-category=\"fanclub\" class=\"notice-item reveal\"",
     "bodyTemplateHtml": "<summary><time datetime=\"2030-11-20\">2030.11.20</time><span class=\"notice-category\">FANCLUB</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>NIGHT 공식 팬클럽 LUNA 8기 멤버십 키트 〈SHINE &amp; DAWN〉을 공개합니다. 전체 패키지부터 키트 구성품과 멤버별 사진까지 만나보세요.</p><a class=\"notice-feature-image\" href=\"luna8.html\"><img src=\"assets/images/LUNA_8TH/luna 8th fanclub shine&amp;dawn full package.webp\" alt=\"LUNA 8기 SHINE &amp; DAWN 전체 패키지\" loading=\"lazy\" style=\"object-fit:contain\"></a><a class=\"notice-link-btn\" href=\"luna8.html\">8기 키트 보기 →</a><p><a href=\"#luna7-membership\">이전 공지 · LUNA 7기 MIDNIGHT OBSERVATORY →</a></p></div>"
+  },
+  {
+    "id": "overseas-tour-2026",
+    "title": "NIGHT 2ND OVERSEAS TOUR 일정 안내",
+    "date": "2026-06-13",
+    "endDate": "2026-09-12",
+    "year": 2026,
+    "type": "event",
+    "dateDisplay": "2026.06.13–2026.09.12",
+    "href": "concert-archive.html",
+    "attributesHtml": " data-notice-category=\"event\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2026.06.13–2026.09.12</time><span class=\"notice-category\">TOUR</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>도쿄와 오사카를 시작으로 방콕, 마닐라, 로스앤젤레스, 뉴욕, 파리, 런던까지 8개 도시에서 LUNA를 만납니다.</p><a class=\"notice-feature-image\" href=\"concert-archive.html\"><img src=\"assets/images/visual-archive/NIGHT — 2ND OVERSEAS TOUR.webp\" alt=\"NIGHT 2ND OVERSEAS TOUR 포스터\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"concert-archive.html\">투어 기록 보기 →</a></div>"
+  },
+  {
+    "id": "overseas-tour-2027",
+    "title": "NIGHT 3RD OVERSEAS TOUR 일정 안내",
+    "date": "2027-03-13",
+    "endDate": "2027-07-17",
+    "year": 2027,
+    "type": "event",
+    "dateDisplay": "2027.03.13–2027.07.17",
+    "href": "concert-archive.html",
+    "attributesHtml": " data-notice-category=\"event\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2027.03.13–2027.07.17</time><span class=\"notice-category\">TOUR</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>홍콩, 싱가포르, 멕시코시티를 포함한 11개 도시에서 총 13회 공연을 펼칩니다.</p><a class=\"notice-feature-image\" href=\"concert-archive.html\"><img src=\"assets/images/visual-archive/NIGHT — 3RD OVERSEAS TOUR.webp\" alt=\"NIGHT 3RD OVERSEAS TOUR 포스터\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"concert-archive.html\">투어 기록 보기 →</a></div>"
+  },
+  {
+    "id": "overseas-tour-2028",
+    "title": "NIGHT 4TH OVERSEAS TOUR 일정 안내",
+    "date": "2028-06-10",
+    "endDate": "2028-10-29",
+    "year": 2028,
+    "type": "event",
+    "dateDisplay": "2028.06.10–2028.10.29",
+    "href": "concert-archive.html",
+    "attributesHtml": " data-notice-category=\"event\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2028.06.10–2028.10.29</time><span class=\"notice-category\">TOUR</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>도쿄부터 두바이, 런던까지 12개 도시에서 총 24회 공연으로 LUNA를 찾아갑니다.</p><a class=\"notice-feature-image\" href=\"concert-archive.html\"><img src=\"assets/images/visual-archive/NIGHT — 4TH OVERSEAS TOUR.webp\" alt=\"NIGHT 4TH OVERSEAS TOUR 포스터\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"concert-archive.html\">투어 기록 보기 →</a></div>"
+  },
+  {
+    "id": "doha-taehoon-mariners-2030",
+    "title": "도하 × 태훈 인천 마리너스 홈경기 시구·시타",
+    "date": "2030-05-18",
+    "endDate": null,
+    "year": 2030,
+    "type": "event",
+    "dateDisplay": "2030.05.18",
+    "href": "doha-taehoon-mariners-2030.html",
+    "attributesHtml": " data-notice-category=\"event\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2030.05.18</time><span class=\"notice-category\">EVENT</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>인천 마리너스 홈경기에서 도하가 시구를, 태훈이 시타를 맡았습니다.</p><a class=\"notice-feature-image\" href=\"doha-taehoon-mariners-2030.html\"><img src=\"assets/images/night-baseball/01-doha-taehoon-pre-game-practice.webp\" alt=\"DOHA와 TAEHOON의 경기 전 시구·시타 연습\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"doha-taehoon-mariners-2030.html\">경기 현장 보기 →</a></div>"
+  },
+  {
+    "id": "ihwan-mariners-2030",
+    "title": "이환 인천 마리너스 홈경기 애국가 제창",
+    "date": "2030-07-20",
+    "endDate": null,
+    "year": 2030,
+    "type": "event",
+    "dateDisplay": "2030.07.20",
+    "href": "ihwan-mariners-2030.html",
+    "attributesHtml": " data-notice-category=\"event\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2030.07.20</time><span class=\"notice-category\">EVENT</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>인천 마리너스 홈경기에서 이환이 경기 시작 전 애국가를 제창했습니다.</p><a class=\"notice-feature-image\" href=\"ihwan-mariners-2030.html\"><img src=\"assets/images/night-baseball/ihwan-before-national-anthem.webp\" alt=\"IHWAN의 애국가 제창 직전\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"ihwan-mariners-2030.html\">경기 현장 보기 →</a></div>"
+  },
+  {
+    "id": "jiwoo-woohyun-mariners-2030",
+    "title": "지우 × 우현 인천 마리너스 홈경기 시구·시타",
+    "date": "2030-09-07",
+    "endDate": null,
+    "year": 2030,
+    "type": "event",
+    "dateDisplay": "2030.09.07",
+    "href": "jiwoo-woohyun-mariners-2030.html",
+    "attributesHtml": " data-notice-category=\"event\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2030.09.07</time><span class=\"notice-category\">EVENT</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>인천 마리너스 홈경기에서 지우가 시구를, 우현이 시타를 맡았습니다.</p><a class=\"notice-feature-image\" href=\"jiwoo-woohyun-mariners-2030.html\"><img src=\"assets/images/night-baseball/05-jiwoo-woohyun-pre-game-practice.webp\" alt=\"JIWOO와 WOOHYUN의 경기 전 연습\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"jiwoo-woohyun-mariners-2030.html\">경기 현장 보기 →</a></div>"
   }
 ]
