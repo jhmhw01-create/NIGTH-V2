@@ -6,7 +6,7 @@ body:has(.notice-section) .nav-links{font-size:11px;letter-spacing:.13em}
 body:has(.notice-section) .nav-links a{min-height:44px;display:inline-flex;align-items:center}
 body:has(.notice-section) .nav-links a:hover,body:has(.notice-section) .nav-links a.active{color:var(--text);text-shadow:none}
 body:has(.notice-section) .container{width:calc(100% - 96px);max-width:1440px}
-body:has(.notice-section) .notice-hero{padding:100px 0 64px;background:none}
+body:has(.notice-section) .notice-hero{padding:52px 0 32px;background:none}
 body:has(.notice-section) .notice-hero .section-title{font:400 clamp(48px,7vw,100px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:18px 0 26px}
 body:has(.notice-section) .section-kicker{font-size:10px;letter-spacing:.2em;color:var(--muted)}
 body:has(.notice-section) .section-desc{font-size:14px;line-height:1.9;color:var(--muted);max-width:720px}
@@ -42,3 +42,24 @@ body:has(.notice-section) .site-footer{background:none;border-top:1px solid var(
 @media(max-width:1000px){body:has(.notice-section) .notice-item summary{grid-template-columns:100px 90px minmax(0,1fr) 44px 24px;gap:20px}body:has(.notice-section) .notice-head{grid-template-columns:100px 90px minmax(0,1fr);gap:20px}body:has(.notice-section) .notice-body{padding-left:230px}}
 @media(max-width:860px){body:has(.notice-section) .container{width:calc(100% - 40px)}body:has(.notice-section) .notice-hero{padding:60px 0 50px}body:has(.notice-section) .notice-head{display:none}body:has(.notice-section) .notice-item summary{grid-template-columns:minmax(0,1fr) auto 24px;gap:10px 16px;padding:24px 0}body:has(.notice-section) .notice-item summary time{grid-column:1;grid-row:1}body:has(.notice-section) .notice-item summary .notice-category{grid-column:2;grid-row:1}body:has(.notice-section) .notice-item summary strong{grid-column:1/span 2;grid-row:2;font-size:20px}body:has(.notice-section) .notice-item summary em{grid-column:1;grid-row:3}body:has(.notice-section) .notice-item summary::after{grid-column:3;grid-row:1/span 3;align-self:center}body:has(.notice-section) .notice-body{padding:0 0 30px;font-size:13px}body:has(.notice-section) .nav-links{max-height:calc(100dvh - 76px);overflow-y:auto;background:#151412}}
 @media(max-width:600px){body:has(.notice-section) .notice-filter-buttons{gap:4px 20px}body:has(.notice-section) .notice-tools{align-items:start}body:has(.notice-section) .notice-year-label{width:100%}}
+
+body:has(.notice-section) .year-folder{border-top:1px solid var(--line);scroll-margin-top:108px}
+body:has(.notice-section) .year-folder[hidden]{display:none!important}
+body:has(.notice-section) .year-folder>summary{display:grid;grid-template-columns:100px minmax(0,1fr) auto 24px;align-items:center;gap:22px;min-height:72px;padding:18px 10px;list-style:none;color:var(--text);cursor:pointer}
+body:has(.notice-section) .year-folder>summary::-webkit-details-marker{display:none}
+body:has(.notice-section) .year-folder>summary strong{font:400 29px/1.25 Georgia,serif}
+body:has(.notice-section) .year-folder>summary span{font-size:13px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere}
+body:has(.notice-section) .year-folder>summary small{white-space:nowrap;font-size:12px}
+body:has(.notice-section) .year-folder>summary::after{content:"+";font:24px Georgia,serif}
+body:has(.notice-section) .year-folder[open]>summary::after{content:"−"}
+body:has(.notice-section) .year-folder[open]>summary{background:#24211d;color:#edce9d}
+body:has(.notice-section) .year-folder>summary:hover{color:#edce9d}
+body:has(.notice-section) .year-folder>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+body:has(.notice-section) .year-folder [id]{scroll-margin-top:108px}
+@media(max-width:700px){
+body:has(.notice-section) .year-folder>summary{grid-template-columns:1fr auto 18px;gap:8px 10px;padding:16px 4px}
+body:has(.notice-section) .year-folder>summary span{grid-row:2;grid-column:1/-1;font-size:12px}
+body:has(.notice-section) .year-folder>summary strong{font-size:20px}
+}
+body:has(.notice-section) .notice-head{display:none}
+body:has(.notice-section) .year-folder .notice-year-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}

@@ -17,16 +17,17 @@ function descendants(node,predicate) {
 }
 function nodeText(node) {return typeof node==='string' ? node : node.children.map(nodeText).join('');}
 
-function YearFolder({label,count,preview,children,kind}){
-  return <details className="year-folder" name="night-years" onToggle={event=>{
+export function YearFolder({label,count,preview,children,kind,unit="개",hidden=false}){
+  return <details hidden={hidden} className="year-folder" name="night-years" onToggle={event=>{
     const folder=event.currentTarget;
     if(event.target!==folder)return;
+    if(!folder.open)folder.querySelectorAll('audio').forEach(player=>{if(!player.paused)player.pause();});
     let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
     const linked=id&&folder.contains(document.getElementById(id));
     if(folder.open&&!linked&&folder.getBoundingClientRect().top<80)folder.scrollIntoView({block:'start'});
     if(!folder.open&&linked)window.history.replaceState(window.history.state,'',location.pathname+location.search);
   }}>
-    <summary><strong>{label}</strong><span>{preview}</span><small>{kind} {count}개</small></summary>
+    <summary><strong>{label}</strong><span>{preview}</span><small>{count===undefined?kind:kind+' '+count+unit}</small></summary>
     {children}
   </details>;
 }
@@ -104,8 +105,13 @@ export function ArchivePage({route,nodes}) {
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
       const target=document.getElementById(id);
       if(!target)return;
+      if(notice&&target.matches('.notice-item')){
+        setCategory('all');setYear('all');
+        target.open=true;
+      }
       const folder=target.closest('.year-folder');
       if(folder){
+        if(notice&&folder.hidden){setCategory('all');setYear('all');}
         folder.open=true;
         requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
         return;
@@ -117,7 +123,7 @@ export function ArchivePage({route,nodes}) {
     };
     reveal();window.addEventListener('hashchange',reveal);
     return ()=>window.removeEventListener('hashchange',reveal);
-  },[contents,gallery]);
+  },[contents,gallery,notice]);
   function render(node,key) {
     if(typeof node==='string')return node;
     if(route==='fever-2031.html' && node.props.id==='fever-player') return <FeverVideo key={key}/>;
@@ -135,6 +141,36 @@ export function ArchivePage({route,nodes}) {
       return <div key={key} className="year-guide"><span>연도를 선택해 주요 활동을 펼쳐 보세요.</span><a href="discography.html">발매 앨범 보기 →</a></div>;
     }
     let children=node.children.map((child,i)=>render(child,i));
+    if(route==='listen.html'&&cls.has('listen-list')){
+      const grouped=new Map();
+      node.children.forEach((card,i)=>{
+        if(typeof card==='string'||!classes(card).has('listen-card'))return;
+        const meta=descendants(card,n=>classes(n).has('listen-meta'))[0];
+        const [album,date]=descendants(meta,n=>n.tag==='span').map(nodeText);
+        const slug=album.toLowerCase().replaceAll(' ','-');
+        const year=slug==='after-midnight'?'2022':releaseOrder(slug,date).year;
+        if(!grouped.has(year))grouped.set(year,[]);
+        grouped.get(year).push({title:nodeText(descendants(card,n=>n.tag==='h2')[0]),card:children[i]});
+      });
+      children=[...grouped].map(([year,tracks])=>
+        <YearFolder key={year} label={year} kind="타이틀" count={tracks.length} unit="곡" preview={tracks.map(t=>t.title).join(' / ')}>
+          {tracks.map(t=>t.card)}
+        </YearFolder>);
+    }
+    if(route==='fanclub.html'&&node.tag==='section'){
+      const sections={
+        membership:['MEMBERSHIP','역대 LUNA 멤버십 키트'],
+        'season-greetings':['SEASON’S GREETINGS','SUNDAY CLUB · OFF DUTY · LUNA ACADEMY'],
+        'with-luna-archive':['WITH LUNA','사진 · 공식 MD · 팬미팅']
+      };
+      const group=sections[props.id]||
+        (cls.has('lightstick-v2-feature')?['MOONLIGHT VER.2','공식 응원봉 소개']:
+        cls.has('lightstick-evolution')?['LIGHT STICK','응원봉 디자인 변천사']:
+        cls.has('section-tight')&&descendants(node,n=>classes(n).has('bio-card')).length?['ABOUT LUNA','팬덤명 · 응원봉 모드 · 공식 색상']:null);
+      if(group)return <div className="container luna-fold" key={key}>
+        <YearFolder label={group[0]} preview={group[1]} kind="LUNA">{createElement(node.tag,props,...children)}</YearFolder>
+      </div>;
+    }
     if(route==='history.html'&&cls.has('history-year')){
       const label=nodeText(descendants(node,n=>n.tag==='h2')[0]);
       const preview=nodeText(descendants(node,n=>n.tag==='small')[0]);
@@ -199,9 +235,26 @@ export function ArchivePage({route,nodes}) {
       if(cls.has('contents-filter-status'))children=!expanded?'분류를 선택하면 콘텐츠가 열립니다.':`${label} · ${count}개 기록`;
     }
     if(notice) {
-      if(props.id==='notice-year-filter') {props.value=year;props.disabled=!ready;props.onChange=event=>setYear(event.target.value);}
+      if(props.id==='notice-year-filter') {props.value=year;props.disabled=!ready;props.onChange=event=>{
+        const value=event.target.value;
+        setYear(value);
+        requestAnimationFrame(()=>{
+          document.querySelectorAll('.notice-section .year-folder').forEach(folder=>{
+            folder.open=value!=='all'&&!folder.hidden;
+          });
+        });
+      };}
       if(cls.has('notice-item'))props.hidden=!visibleNotice(node);
-      if(cls.has('notice-year-group'))props.hidden=!descendants(node,n=>classes(n).has('notice-item')).some(visibleNotice);
+      if(cls.has('notice-year-group')){
+        const records=descendants(node,n=>classes(n).has('notice-item'));
+        const matches=records.filter(visibleNotice);
+        const first=matches[0]||records[0];
+        const heading=descendants(first,n=>n.tag==='strong')[0];
+        return <YearFolder key={key} label={noticeRecord(first).year} count={matches.length} kind="공지" unit="건"
+          preview={heading?nodeText(heading):''} hidden={!matches.length}>
+          {createElement(node.tag,props,...children)}
+        </YearFolder>;
+      }
       if(cls.has('notice-results'))children=`${label} · ${year==='all'?'전체 연도':year} · 공지 ${count}건`;
       if(cls.has('notice-empty'))props.hidden=count!==0;
     }
