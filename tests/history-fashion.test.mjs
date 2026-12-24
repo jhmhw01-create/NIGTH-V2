@@ -32,14 +32,14 @@ test('history preserves every existing event and adds the current requested reco
   assert.ok(html.includes('SEASON’S GREETINGS · 2029.01.02'));
   assert.ok(html.includes('ALBUM · 2029.08.27'));
   assert.ok(html.includes('EXHIBITION · 2029.05.18–2029.06.03'));
-  assert.ok(html.includes('<h3>COACHELLA</h3>'));
+  assert.ok(html.includes('<small>FESTIVAL · 2029.04.14</small><h3>COACHELLA</h3>'));
   assert.ok(html.includes('href="coachella-2029.html"'));
   assert.ok(!html.includes('<img'));
 });
 
 test('2029 current records are connected in newest-first order',()=>{
   const section=html.slice(html.indexOf('id="history-2029"'),html.indexOf('id="history-2028"'));
-  const ordered=['MOMENTS OF THE NIGHT','LUNA 7th Generation — MIDNIGHT OBSERVATORY','REST','NIGHT 1ST FAN-CON — MOONLIGHT CLUB','PARADOX','OUT OF FRAME','NIGHTMARE','SUNDAY CLUB'];
+  const ordered=['MOMENTS OF THE NIGHT','LUNA 7th Generation — MIDNIGHT OBSERVATORY','REST','NIGHT 1ST FAN-CON — MOONLIGHT CLUB','PARADOX','OUT OF FRAME','COACHELLA','NIGHTMARE','SUNDAY CLUB'];
   const positions=ordered.map(title=>section.indexOf('<h3>'+title+'</h3>'));
   assert.ok(positions.every(position=>position>=0));
   assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
