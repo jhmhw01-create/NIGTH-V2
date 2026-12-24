@@ -169,11 +169,13 @@ export function ArchivePage({route,nodes}) {
     let children=node.children.map((child,i)=>render(child,i));
     if(node.tag==='section'){
       const profile=profileSection(route,node);
-      if(profile)return <div key={key} className="container profile-fold">
+      if(profile)return <section key={key} className={'profile-fold'+(cls.has('member-highlights-section')?' member-highlights-section':'')} aria-labelledby={props['aria-labelledby']}>
+        <div className="container">
         <YearFolder label={profile.label} preview={profile.title===profile.label?'':profile.title} kind="">
-          {createElement(node.tag,props,...children)}
+          {createElement('section',{...props,'aria-labelledby':undefined},...children)}
         </YearFolder>
-      </div>;
+        </div>
+      </section>;
     }
     if(route==='listen.html'&&cls.has('listen-list')){
       const grouped=new Map();
