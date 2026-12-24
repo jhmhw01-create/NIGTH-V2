@@ -15,7 +15,7 @@ test('home updates reuse the three latest dated notices with authored valid dest
   assert.equal(updates[0].date,'2031.05.19');
   assert.equal(updates[0].href,'fever-2031.html');
   assert.deepEqual(updates[0].release,{album:'FEVER',track:'Bad Manners',listenHref:'listen.html#bad-manners'});
-  assert.equal(updates[1].href,'return-2030.html');
-  assert.deepEqual(updates.map(update=>update.date),['2031.05.19','2030.11.15','2030.07.06']);
-  assert.equal(updates[2].href,'night-in-the-house-2030.html');
+  assert.equal(updates[1].href,'luna8.html');
+  assert.deepEqual(updates.map(update=>update.date),['2031.05.19','2030.11.20','2030.11.15']);
+  assert.equal(updates[2].href,'return-2030.html');
 });
