@@ -167,3 +167,11 @@ body[data-night-surface="home"] .home-books a:hover,body[data-night-surface="hom
 body[data-night-surface="home"] .home-guide{padding:clamp(32px,4vw,56px) 0}
 body[data-night-surface="home"] .hero .cta-row{flex-wrap:wrap}
 @media(max-width:680px){body[data-night-surface="home"] .book-grid{grid-template-columns:1fr;gap:36px}}
+
+body[data-night-surface="home"] .home-about-more{margin-top:16px;border-block:1px solid var(--line)}
+body[data-night-surface="home"] .home-about-more summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:14px;cursor:pointer;list-style:none}
+body[data-night-surface="home"] .home-about-more summary::-webkit-details-marker{display:none}
+body[data-night-surface="home"] .home-about-more summary::after{content:"+";font:20px Georgia,serif}
+body[data-night-surface="home"] .home-about-more[open] summary::after{content:"−"}
+body[data-night-surface="home"] .home-about-more p{margin:0 0 16px}
+body[data-night-surface="home"] .member-card .member-name::after{content:" ↗";font-size:14px;color:var(--muted)}

@@ -32,6 +32,32 @@ export function YearFolder({label,count,preview,children,kind,unit="개",hidden=
   </details>;
 }
 
+const profileLabels={
+  'IDENTITY':'그룹 소개','MUSIC & PERFORMANCE':'음악과 퍼포먼스','CURRENT LINE-UP':'멤버 프로필',
+  'EVOLUTION':'멤버 구성의 변화','KEY MILESTONES':'주요 활동','NIGHT × LUNA':'공식 팬클럽','EXPLORE NIGHT':'관련 아카이브',
+  'PHYSICAL PROFILE':'전신 사진과 신체 프로필','ABOUT':'멤버 소개','BEFORE NIGHT':'데뷔 전 이야기',
+  'LEADER & PERSONALITY':'리더십과 성격','WITH NIGHT':'멤버들과의 관계','KEYWORDS':'세 가지 키워드',
+  'DANCE & PERFORMANCE':'춤과 퍼포먼스','ON STAGE':'무대 위 모습','PERSONALITY':'성격',
+  'VOICE & RAP':'보컬과 랩','CENTER & STAGE':'센터와 무대','PERSONALITY & BOUNDARIES':'성격과 가치관',
+  'VOICE & MUSIC':'목소리와 음악','JOIN NIGHT':'합류 이야기','VOICE & STAGE':'보컬과 무대',
+  'PERSONALITY & FANS':'성격과 팬 이야기','PLAY ON':'예능 활동','ACTING':'연기 활동','MUSICAL':'뮤지컬',
+  'GRADUATION':'졸업','RADIO':'라디오','태훈의 카메라 ON-OFF':'개인 콘텐츠','오늘의 풍경':'솔로 싱글',
+  'LUXURY BRAND AMBASSADOR':'브랜드 활동'
+};
+
+function profileSection(route,node){
+  const group=route==='about-night.html';
+  if(!group&&!/^member-(doha|woohyun|jiwoo|ihwan|taehoon)\.html$/.test(route))return;
+  const cls=classes(node);
+  if(cls.has('about-night-hero')||cls.has('member-profile-hero')||cls.has('member-switch-section'))return;
+  const heading=descendants(node,n=>group?classes(n).has('section-kicker'):
+    cls.has('member-about-section')||cls.has('member-highlights-section')?classes(n).has('section-label'):n.tag==='h2')[0];
+  if(!heading)return;
+  const title=nodeText(heading).trim();
+  if(title==='GROUP PROFILE')return;
+  return {title,label:profileLabels[title]||title};
+}
+
 export function ArchivePage({route,nodes}) {
   const [category,setCategory]=useState('all');
   const [year,setYear]=useState('all');
@@ -141,6 +167,14 @@ export function ArchivePage({route,nodes}) {
       return <div key={key} className="year-guide"><span>연도를 선택해 주요 활동을 펼쳐 보세요.</span><a href="discography.html">발매 앨범 보기 →</a></div>;
     }
     let children=node.children.map((child,i)=>render(child,i));
+    if(node.tag==='section'){
+      const profile=profileSection(route,node);
+      if(profile)return <div key={key} className="container profile-fold">
+        <YearFolder label={profile.label} preview={profile.title===profile.label?'':profile.title} kind="">
+          {createElement(node.tag,props,...children)}
+        </YearFolder>
+      </div>;
+    }
     if(route==='listen.html'&&cls.has('listen-list')){
       const grouped=new Map();
       node.children.forEach((card,i)=>{
