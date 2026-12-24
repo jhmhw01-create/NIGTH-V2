@@ -30,3 +30,14 @@ test('current home photographs and functional destinations remain present',async
  assert(home.includes('Billboard Global Excl. U.S.에 처음 진입하며 빠르게 주목받았다.'));
  assert(!home.includes('데뷔 초반 다크 섹시를 기반으로 한 음악과 키 비주얼'));
 });
+
+test('home leads with search and keeps both books and behind galleries together',async()=>{
+ const home=await readFile(new URL('../src/react/HomePage.jsx',import.meta.url),'utf8');
+ assert.ok(home.includes('<Hero/><HomeGuide updates={updates}/><PhotoBooks/>'));
+ assert.ok(home.includes('href="#photobooks"')&&home.includes('id="photobooks"'));
+ const books=home.split('function PhotoBooks()')[1].split('function EditorialFeature')[0];
+ for(const slug of ['code-night','wolhaya']){
+   assert.ok(books.includes('href="'+slug+'.html"'));
+   assert.ok(books.includes('href="'+slug+'-behind.html"'));
+ }
+});
