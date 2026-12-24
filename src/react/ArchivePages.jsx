@@ -17,6 +17,20 @@ function descendants(node,predicate) {
 }
 function nodeText(node) {return typeof node==='string' ? node : node.children.map(nodeText).join('');}
 
+function YearFolder({label,count,preview,children,kind}){
+  return <details className="year-folder" name="night-years" onToggle={event=>{
+    const folder=event.currentTarget;
+    if(event.target!==folder)return;
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+    const linked=id&&folder.contains(document.getElementById(id));
+    if(folder.open&&!linked&&folder.getBoundingClientRect().top<80)folder.scrollIntoView({block:'start'});
+    if(!folder.open&&linked)window.history.replaceState(window.history.state,'',location.pathname+location.search);
+  }}>
+    <summary><strong>{label}</strong><span>{preview}</span><small>{kind} {count}개</small></summary>
+    {children}
+  </details>;
+}
+
 export function ArchivePage({route,nodes}) {
   const [category,setCategory]=useState('all');
   const [year,setYear]=useState('all');
@@ -90,6 +104,12 @@ export function ArchivePage({route,nodes}) {
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
       const target=document.getElementById(id);
       if(!target)return;
+      const folder=target.closest('.year-folder');
+      if(folder){
+        folder.open=true;
+        requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+        return;
+      }
       if(contents && target.matches('.content-card')){setListing(true);setCategory(target.dataset.category||'all');setTerm('');}
       if(gallery && target.closest('.gallery-collection-group')){setListing(true);setCollectionFilter(target.closest('.gallery-collection-group').dataset.collectionGroup);setTerm('');}
       if(gallery&&target.closest('#gallery-photo-grid'))setPhotosOpen(true);
@@ -111,7 +131,18 @@ export function ArchivePage({route,nodes}) {
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
     }
     const cls=classes(node);
+    if(route==='history.html'&&cls.has('history-year-nav')){
+      return <div key={key} className="year-guide"><span>연도를 선택해 주요 활동을 펼쳐 보세요.</span><a href="discography.html">발매 앨범 보기 →</a></div>;
+    }
     let children=node.children.map((child,i)=>render(child,i));
+    if(route==='history.html'&&cls.has('history-year')){
+      const label=nodeText(descendants(node,n=>n.tag==='h2')[0]);
+      const preview=nodeText(descendants(node,n=>n.tag==='small')[0]);
+      const count=descendants(node,n=>classes(n).has('history-event')).length;
+      return <YearFolder key={key} label={label} preview={preview} count={count} kind="기록">
+        {createElement(node.tag,props,...children)}
+      </YearFolder>;
+    }
     if(route==='discography.html'&&cls.has('discography-list')){
       const cards=node.children.filter(n=>typeof n!=='string'&&(classes(n).has('discography-card')||classes(n).has('album-card')));
       const releaseDate=card=>{const date=descendants(card,n=>classes(n).has('discography-year'))[0];if(date)return nodeText(date);const release=descendants(card,n=>n.tag==='div'&&n.children.some(c=>typeof c!=='string'&&nodeText(c)==='RELEASE'))[0];return nodeText(descendants(release,n=>n.tag==='strong')[0]);};
@@ -122,7 +153,19 @@ export function ArchivePage({route,nodes}) {
         if(!groups.has(year))groups.set(year,[]);
         groups.get(year).push(card);
       });
-      children=[...groups].map(([year,items])=><section className="discography-year-section" key={year} aria-labelledby={'releases-'+year}><h2 className="collection-year" id={'releases-'+year}>{year}</h2><div className="collection-releases">{items.map((item,i)=>render(item,i))}</div></section>);
+      children=[<div key="guide" className="year-guide"><span>연도를 선택해 앨범과 타이틀곡을 확인하세요.</span><a href="history.html">활동 연혁 보기 →</a></div>,
+        ...[...groups].map(([year,items])=>{
+          const titles=items.map(item=>{
+            const heading=descendants(item,n=>n.tag==='h2'||n.tag==='h3')[0];
+            return heading?nodeText(heading):item.props.id.replaceAll('-',' ').toUpperCase();
+          });
+          return <YearFolder key={year} label={year} count={items.length} kind="음반" preview={titles.join(' / ')}>
+            <section className="discography-year-section" aria-labelledby={'releases-'+year}>
+              <h2 className="collection-year" id={'releases-'+year}>{year}</h2>
+              <div className="collection-releases">{items.map((item,i)=>render(item,i))}</div>
+            </section>
+          </YearFolder>;
+        })];
     }
     if(route==='discography.html'&&cls.has('discography-meta')){
       const title=node.children.find(n=>typeof n!=='string'&&nodeText(n).includes('TITLE TRACK'));

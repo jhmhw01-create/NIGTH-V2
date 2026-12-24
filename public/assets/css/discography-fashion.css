@@ -5,7 +5,7 @@ body:has(.discography-section) .brand{color:var(--text);text-shadow:none}
 body:has(.discography-section) .nav-links a{min-height:44px;display:inline-flex;align-items:center}
 body:has(.discography-section) .nav-links a:hover,body:has(.discography-section) .nav-links a.active{color:var(--text);text-shadow:none}
 body:has(.discography-section) .container{width:calc(100% - 96px);max-width:1440px}
-body:has(.discography-section) .discography-hero{padding:100px 0 72px;background:linear-gradient(135deg,#24221f 0%,#1b1a18 58%,#151412 100%);border-bottom:1px solid rgba(238,234,225,.08)}
+body:has(.discography-section) .discography-hero{padding:52px 0 32px;background:linear-gradient(135deg,#24221f 0%,#1b1a18 58%,#151412 100%);border-bottom:1px solid rgba(238,234,225,.08)}
 body:has(.discography-section) .section-kicker{color:var(--muted);letter-spacing:.2em}
 body:has(.discography-section) .discography-hero .section-title{font:400 clamp(48px,7vw,100px)/1.1 Georgia,serif;letter-spacing:-.035em}
 body:has(.discography-section) .section-desc{color:var(--muted);font-size:14px;line-height:1.9;max-width:650px}
@@ -50,3 +50,23 @@ body:has(.discography-section) .album-meta strong{color:var(--text);font-size:13
 body:has(.discography-section) .track-list{color:var(--text);font-size:13px}
 @media(max-width:860px){body:has(.discography-section) .container{width:calc(100% - 40px)}body:has(.discography-section) .discography-year-section{grid-template-columns:1fr;gap:28px}body:has(.discography-section) .discography-hero{padding:60px 0 50px}body:has(.discography-section) .nav-links{max-height:calc(100dvh - 76px);overflow-y:auto;background:#151412}}
 @media(max-width:600px){body:has(.discography-section) .discography-head{flex-direction:column;gap:12px}body:has(.discography-section) .collection-track-body{grid-template-columns:1fr}body:has(.discography-section) .discography-year-section{padding:30px 0 50px}}
+
+body:has(.discography-section) .year-guide{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:18px 0;font-size:13px;color:var(--muted)}
+body:has(.discography-section) .year-guide a{display:inline-flex;align-items:center;min-height:44px;color:var(--text)}
+body:has(.discography-section) .year-folder{scroll-margin-top:108px;border-top:1px solid var(--line)}
+body:has(.discography-section) .year-folder:last-child{border-bottom:1px solid var(--line)}
+body:has(.discography-section) .year-folder>summary{display:grid;grid-template-columns:clamp(154px,16vw,218px) 1fr auto 22px;gap:20px;align-items:center;cursor:pointer;list-style:none;padding:22px 8px;color:var(--text)}
+body:has(.discography-section) .year-folder>summary::-webkit-details-marker{display:none}
+body:has(.discography-section) .year-folder>summary strong{font:400 clamp(25px,2.5vw,36px)/1.2 Georgia,serif}
+body:has(.discography-section) .year-folder>summary span{font-size:12px;letter-spacing:.07em;line-height:1.7;overflow-wrap:anywhere;color:var(--muted)}
+body:has(.discography-section) .year-folder>summary small{font-size:12px;white-space:nowrap}
+body:has(.discography-section) .year-folder>summary::after{content:"+";font:24px Georgia,serif;text-align:center}
+body:has(.discography-section) .year-folder[open]>summary::after{content:"−"}
+body:has(.discography-section) .year-folder[open]>summary{color:#edce9d;background:#24211d}
+body:has(.discography-section) .year-folder>summary:hover{color:#edce9d}
+body:has(.discography-section) .year-folder>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+body:has(.discography-section) .year-folder [id]{scroll-margin-top:110px}
+@media(max-width:680px){
+  body:has(.discography-section) .year-folder>summary{grid-template-columns:1fr auto 22px;gap:8px 12px;padding:16px 6px}
+  body:has(.discography-section) .year-folder>summary span{grid-row:2;grid-column:1/-1;font-size:11px}
+}
