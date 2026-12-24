@@ -519,5 +519,17 @@
     "href": "coachella-2029.html",
     "attributesHtml": " data-notice-category=\"event\" class=\"notice-item reveal\"",
     "bodyTemplateHtml": "<summary><time>2029.04.14</time><span class=\"notice-category\">FESTIVAL</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>4월 14일, NIGHT가 COACHELLA 무대에 올랐습니다. 공연 전 백스테이지부터 메인 무대와 공연 후 인터뷰까지, 그날의 여덟 장면을 만나보세요.</p><a class=\"notice-feature-image\" href=\"coachella-2029.html\"><img src=\"assets/images/NIGHT_coachella/coachella-main-stage.webp\" alt=\"COACHELLA 본무대의 NIGHT\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"coachella-2029.html\">무대와 비하인드 보기 →</a></div>"
+  },
+  {
+    "id": "taehoon-todays-scenery",
+    "title": "태훈 첫 솔로 싱글 앨범 《오늘의 풍경》 발매",
+    "date": "2030-09-16",
+    "endDate": null,
+    "year": 2030,
+    "type": "music",
+    "dateDisplay": "2030.09.16",
+    "href": "taehoon-todays-scenery.html",
+    "attributesHtml": " data-notice-category=\"music\" class=\"notice-item reveal\"",
+    "bodyTemplateHtml": "<summary><time>2030.09.16</time><span class=\"notice-category\">RELEASE</span><strong>{{title}}</strong></summary><div class=\"notice-body\"><p>9월 16일, 태훈의 첫 솔로 싱글 앨범 《오늘의 풍경》이 발매되었습니다. 타이틀곡 〈오늘의 풍경〉을 비롯해 〈아무 데도〉, 〈다녀왔어〉까지 총 세 곡을 담았습니다.</p><a class=\"notice-feature-image\" href=\"taehoon-todays-scenery.html\"><img src=\"assets/images/TAEHOON_solo_single/taehoon solo single album cover.webp\" alt=\"TAEHOON 첫 번째 솔로 싱글 오늘의 풍경 앨범 커버\" loading=\"lazy\"></a><a class=\"notice-link-btn\" href=\"taehoon-todays-scenery.html\">앨범 커버와 트랙리스트 보기 →</a></div>"
   }
 ]
