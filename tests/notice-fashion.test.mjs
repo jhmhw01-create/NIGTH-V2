@@ -22,7 +22,7 @@ test('notice fashion is page-scoped, readable, responsive and preserves native d
  assert.deepEqual(years,[...html.matchAll(/id="notice-year-(\d{4})"/g)].map(match=>match[1]));
  assert.ok(html.includes('href="listen.html#bad-manners"'));
  const renderedIds=[...html.matchAll(/<details\b[^>]*\bid="([^"]+)"/g)].map(match=>match[1]);
- assert.ok(html.includes('<time datetime="2030-11">2030.11</time>'));
+ assert.ok(html.includes('<time datetime="2030-11-20">2030.11.20</time>'));
  assert.equal(renderedIds.shift(),"luna8-membership");
  assert.match(html, /id="luna8-membership"[^>]+data-notice-category="fanclub"[^>]*>[\s\S]*?href="luna8.html"[\s\S]*?href="#luna7-membership"/);
  assert.deepEqual(renderedIds,notices.toSorted((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)).map(notice=>notice.id));
