@@ -6,7 +6,7 @@ body.archive-explorer .nav-links{font-size:11px;letter-spacing:.13em}
 body.archive-explorer .nav-links a{min-height:44px;display:inline-flex;align-items:center}
 body.archive-explorer .nav-links a:hover,body.archive-explorer .nav-links a.active{color:var(--text);text-shadow:none}
 body.archive-explorer .container{width:calc(100% - 96px);max-width:1440px}
-body.archive-explorer .archive-intro{padding:100px 0 56px;background:none}
+body.archive-explorer .archive-intro{padding:52px 0 32px;background:none}
 body.archive-explorer .archive-intro .section-title{font:400 clamp(48px,7vw,100px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:18px 0 26px}
 body.archive-explorer .section-kicker{font-size:10px;letter-spacing:.2em;color:var(--muted)}
 body.archive-explorer .section-desc,body.archive-explorer .search-scope{font-size:14px;line-height:1.9;color:var(--muted);max-width:740px}
@@ -50,5 +50,5 @@ body.archive-explorer .search-empty-actions button{margin:0;color:var(--text);bo
 body.archive-explorer a:focus-visible,body.archive-explorer button:focus-visible,body.archive-explorer input:focus-visible,body.archive-explorer select:focus-visible{outline:2px solid var(--text);outline-offset:5px}
 body.archive-explorer .site-footer{background:none;border-top:1px solid var(--line);color:var(--muted)}
 @media(max-width:1000px){body.archive-explorer #archive-grid{grid-template-columns:1fr;gap:28px}}
-@media(max-width:860px){body.archive-explorer .container{width:calc(100% - 40px)}body.archive-explorer .archive-intro{padding:60px 0 44px}body.archive-explorer .nav-links{max-height:calc(100dvh - 76px);overflow-y:auto;background:#151412}}
+@media(max-width:860px){body.archive-explorer .container{width:calc(100% - 40px)}body.archive-explorer .archive-intro{padding:36px 0 24px}body.archive-explorer .nav-links{max-height:calc(100dvh - 76px);overflow-y:auto;background:#151412}}
 @media(max-width:600px){body.archive-explorer .archive-result-card{grid-template-columns:88px minmax(0,1fr);gap:18px}body.archive-explorer .archive-result-copy h2{font-size:24px}body.archive-explorer .archive-search-row{gap:18px}body.archive-explorer #archive-filters{gap:4px 20px}body.archive-explorer .archive-results-head{align-items:start;flex-direction:column}body.archive-explorer .search-suggestions{gap:4px 18px}}

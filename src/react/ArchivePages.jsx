@@ -1,3 +1,4 @@
+import {catalogQuery} from './catalogQuery.mjs';
 import {createElement,useEffect,useRef,useState} from 'react';
 import {medleyClassName} from './medley.mjs';
 import {FeverVideo} from './FeverVideo.jsx';
@@ -20,6 +21,9 @@ export function ArchivePage({route,nodes}) {
   const [category,setCategory]=useState('all');
   const [year,setYear]=useState('all');
   const [ready,setReady]=useState(false);
+  const [term,setTerm]=useState('');
+  const match=catalogQuery(term);
+  const matchesCard=node=>!term||match(nodeText(node)+' '+(node.props.href||''));
   const [collectionFilter,setCollectionFilter]=useState('all');
   const [photoFilter,setPhotoFilter]=useState('all');
   const [galleryMember,setGalleryMember]=useState('all');
@@ -60,12 +64,12 @@ export function ArchivePage({route,nodes}) {
   const photo=activeItem ? {full:activeItem.props['data-full'],thumb:descendants(activeItem,n=>n.tag==='img')[0]?.props.src,alt:activeItem.props['aria-label'],title:activeItem.props['data-title']} : null;
   const movePhoto=step=>{const next=nextPhotoIndex(photoIndex,step,lightboxItems.length);if(next>=0)setActivePhoto(lightboxItems[next].props['data-full']);};
   const collectionGroups=gallery ? nodes.flatMap(n=>descendants(n,n=>n.props['data-collection-group'])) : [];
-  const collectionCount=collectionGroups.filter(n=>collectionFilter==='all'||n.props['data-collection-group']===collectionFilter).reduce((sum,n)=>sum+descendants(n,item=>classes(item).has('gallery-archive-entry')).length,0);
+  const collectionCount=collectionGroups.filter(n=>collectionFilter==='all'||n.props['data-collection-group']===collectionFilter).reduce((sum,n)=>sum+descendants(n,item=>classes(item).has('gallery-archive-entry')&&matchesCard(item)).length,0);
   const contentCards=contents ? nodes.flatMap(n=>descendants(n,n=>classes(n).has('content-card'))) : [];
   const notices=notice ? nodes.flatMap(n=>descendants(n,n=>classes(n).has('notice-item'))) : [];
   const noticeRecord=node => ({category:node.props['data-notice-category'],year:nodeText(descendants(node,n=>n.tag==='time')[0]).slice(0,4)});
   const visibleNotice=node => matchesNotice(noticeRecord(node),category,year);
-  const count=contents ? contentCards.filter(n=>matchesContents({category:n.props['data-category']},category)).length : notices.filter(visibleNotice).length;
+  const count=contents ? contentCards.filter(n=>matchesCard(n)&&matchesContents({category:n.props['data-category']},category)).length : notices.filter(visibleNotice).length;
   const filterKey=contents ? 'data-content-filter' : 'data-notice-filter';
   const buttons=nodes.flatMap(n=>descendants(n,n=>n.props[filterKey]!==undefined));
   const selected=buttons.find(n=>n.props[filterKey]===category);
@@ -77,18 +81,19 @@ export function ArchivePage({route,nodes}) {
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:0.12});
     elements.forEach(el=>observer.observe(el));
     return ()=>observer.disconnect();
-  },[category,year,collectionFilter,photoFilter,galleryMember]);
+  },[category,year,collectionFilter,photoFilter,galleryMember,term]);
   useEffect(()=>{
     const reveal=()=>{
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
       const target=document.getElementById(id);
       if(!target)return;
-      if(contents && target.matches('.content-card'))setCategory('all');
+      if(contents && target.matches('.content-card')){setCategory('all');setTerm('');}
+      if(gallery && target.closest('.gallery-collection-group')){setCollectionFilter('all');setTerm('');}
       requestAnimationFrame(()=>target.scrollIntoView({block:'center'}));
     };
     reveal();window.addEventListener('hashchange',reveal);
     return ()=>window.removeEventListener('hashchange',reveal);
-  },[contents]);
+  },[contents,gallery]);
   function render(node,key) {
     if(typeof node==='string')return node;
     if(route==='fever-2031.html' && node.props.id==='fever-player') return <FeverVideo key={key}/>;
@@ -141,7 +146,7 @@ export function ArchivePage({route,nodes}) {
     }
     if(contents) {
       if(cls.has('contents-filter-panel'))props.hidden=!ready;
-      if(cls.has('content-card'))props.hidden=!matchesContents({category:props['data-category']},category);
+      if(cls.has('content-card'))props.hidden=!matchesCard(node)||!matchesContents({category:props['data-category']},category);
       if(cls.has('contents-grid'))props.className='contents-grid'+(category==='all'?'':' is-filtered');
       if(cls.has('contents-filter-status'))children=`${label} · ${count}개 기록`;
     }
@@ -157,11 +162,31 @@ export function ArchivePage({route,nodes}) {
       if(props['data-gallery-reset']!==undefined){props.disabled=!ready;props.onClick=()=>{setActivePhoto(null);setPhotoFilter('all');setGalleryMember('all');};}
       if(cls.has('gallery-empty'))props.hidden=filteredItems.length!==0;
       if(props['data-collection-filter']!==undefined){props.disabled=!ready;props['aria-pressed']=props['data-collection-filter']===collectionFilter;props.onClick=()=>setCollectionFilter(props['data-collection-filter']);}
-      if(props['data-collection-group'])props.hidden=collectionFilter!=='all'&&props['data-collection-group']!==collectionFilter;
+      if(cls.has('gallery-archive-entry'))props.hidden=!matchesCard(node);
+      if(props['data-collection-group'])props.hidden=(collectionFilter!=='all'&&props['data-collection-group']!==collectionFilter)||
+        (!!term&&!descendants(node,n=>classes(n).has('gallery-archive-entry')&&matchesCard(n)).length);
       if(cls.has('gallery-collection-status'))children=`${collectionFilter==='all'?'전체':nodeText(descendants(collectionGroups.find(n=>n.props['data-collection-group']===collectionFilter),n=>n.tag==='h2')[0])} · ${collectionCount}개 아카이브`;
       if(cls.has('gallery-filter')){props.disabled=!ready;props['aria-pressed']=props['data-filter']===photoFilter;props.className='gallery-filter'+(props['data-filter']===photoFilter?' is-active':'');props.onClick=()=>{setActivePhoto(null);setPhotoFilter(props['data-filter']);};}
       if(cls.has('gallery-item')){props.hidden=!matchesGalleryPhoto(props['data-category'] ?? '',photoFilter,galleryMember);if(props['data-full'])props.onClick=()=>setActivePhoto(props['data-full']);}
       if(cls.has('gallery-count'))children=`${filteredItems.length} PHOTOS`;
+    }
+    if((contents&&cls.has('contents-filter-panel'))||(gallery&&cls.has('gallery-collection-filters'))){
+      const total=gallery?collectionCount:count;
+      const label=gallery?'컬렉션 검색':'콘텐츠 검색';
+      const clear=()=>{setTerm('');if(gallery)setCollectionFilter('all');else setCategory('all');};
+      return <div key={key} className="catalog-tools">
+        <nav className="catalog-switch" aria-label="다른 기록 찾기">
+          <a href="archive.html">통합 검색 ↗</a>
+          {gallery?<a href="contents.html">콘텐츠 ↗</a>:<a href="gallery.html">갤러리 ↗</a>}
+        </nav>
+        {ready&&<div className="catalog-query">
+          <label htmlFor="catalog-query">{label}</label>
+          <input id="catalog-query" type="search" placeholder="제목 또는 설명으로 찾기" value={term} onChange={event=>setTerm(event.target.value)}/>
+          <button type="button" onClick={clear}>초기화</button>
+        </div>}
+        {createElement(node.tag,props,...children)}
+        {ready&&total===0&&<p role="status">일치하는 기록이 없어요. <button type="button" onClick={clear}>전체 보기</button></p>}
+      </div>;
     }
     return createElement(node.tag==='audio'?NativeAudio:node.tag,props,...(Array.isArray(children)?children:[children]));
   }
