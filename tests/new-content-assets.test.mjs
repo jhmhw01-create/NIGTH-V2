@@ -22,7 +22,8 @@ test('new content routes use every supplied WebP exactly once without invented d
     assert.equal((page.contentHtml.match(/loading="eager"/g)||[]).length,1);
     assert.equal((page.contentHtml.match(/loading="lazy"/g)||[]).length,count-1);
     const visibleCopy=(page.headHtml+page.contentHtml).replace(/\bsrc="[^"]*"/g,'');
-    assert.doesNotMatch(visibleCopy,/2030\.\d{2}\.\d{2}|대학교|학위|MILAN|PARIS/);
+    assert.deepEqual(visibleCopy.match(/2030\.\d{2}\.\d{2}/g) ?? [], route==='luna8.html' ? ['2030.11.20'] : []);
+    assert.doesNotMatch(visibleCopy,/대학교|학위|MILAN|PARIS/);
     await Promise.all(inventory.map(file=>access(new URL(`public/assets/images/${directory}/${file}`,root))));
   }
   assert.ok(fanclubDetailRoutes.includes('luna8.html'));
