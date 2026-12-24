@@ -4,12 +4,14 @@ import {imageProps} from './image-props.mjs';
 
 export function SearchArchive({catalog,dimensions={}}) {
   const [state,setState]=useState({query:'',category:'all',sort:'category'});
+  const [opened,setOpened]=useState(false);
+  const expanded=opened||!!state.query.trim()||state.category!=='all';
   const [limit,setLimit]=useState(18);
   const [ready,setReady]=useState(false);
   const grid=useRef(null);
   const focusIndex=useRef(null);
   useEffect(()=>{
-    const restore=()=>{setState(archiveState(window.location.search,catalog.labels));setLimit(18);};
+    const restore=()=>{setOpened(false);setState(archiveState(window.location.search,catalog.labels));setLimit(18);};
     restore();setReady(true);
     window.addEventListener('popstate',restore);
     return ()=>window.removeEventListener('popstate',restore);
@@ -32,7 +34,7 @@ export function SearchArchive({catalog,dimensions={}}) {
     totals[record.category]=(totals[record.category]||0)+1;
   }
   const visible=results.slice(0,limit);
-  const change=patch=>{focusIndex.current=null;setState(previous=>({...previous,...patch}));setLimit(18);};
+  const change=patch=>{if(patch.category!==undefined)setOpened(patch.category==='all'&&patch.sort===undefined);focusIndex.current=null;setState(previous=>({...previous,...patch}));setLimit(18);};
   return <main>
     <section className="section archive-intro"><div className="container">
       <span className="section-kicker">The Complete NIGHT Archive</span>
@@ -48,12 +50,14 @@ export function SearchArchive({catalog,dimensions={}}) {
       </form>
       <div className="search-suggestions" role="group" aria-label="바로 검색"><span>바로 검색</span>{[...(catalog.suggestions??[]),'CODE NIGHT','월하야','LUNA','BEHIND','DOHA','WOOHYUN','JIWOO','IHWAN','TAEHOON'].map(query=><button key={query} type="button" disabled={!ready} onClick={()=>change({query,category:'all'})}>{query}</button>)}</div>
       {(state.query.trim()||state.category!=='all')&&<div className="search-conditions" aria-label="선택한 검색 조건"><span>검색어: {state.query.trim()||'없음'}</span><span>분류: {state.category==='all'?'전체':catalog.labels[state.category]}</span><button type="button" onClick={()=>change({query:'',category:'all',sort:'category'})}>조건 모두 해제</button></div>}
-      <div id="archive-filters" role="group" aria-label="아카이브 분류">{['all',...Object.keys(catalog.labels)].map(category=><button key={category} type="button" data-category={category} aria-pressed={state.category===category} disabled={!ready} onClick={()=>change({category})}>{category==='all'?'전체':catalog.labels[category]} · {totals[category]??0}</button>)}</div>
-      <div className="archive-results-head"><p id="archive-status" role="status" aria-live="polite">{state.category==='all'?'전체':catalog.labels[state.category]} · {results.length}개 기록 · {visible.length}개 표시</p><label>정렬<select id="archive-sort" value={state.sort} disabled={!ready} onChange={event=>change({sort:event.target.value})}><option value="category">분류순</option><option value="title">이름순</option></select></label></div>
-      <div id="archive-grid" ref={grid}>{visible.map(record=><a key={record.id} className="archive-result-card" href={record.href}><div className="archive-result-image">{record.image?<img src={record.image} alt={record.title} loading="lazy" decoding="async" {...imageProps(dimensions,record.image)}/>:<span className="archive-result-placeholder">NIGHT</span>}</div><div className="archive-result-copy"><small>{catalog.labels[record.category]}</small><h2>{record.title}</h2><p>{record.summary}</p><span>OPEN ARCHIVE →</span></div></a>)}</div>
-      <button id="archive-more" type="button" hidden={visible.length===results.length} disabled={!ready} onClick={()=>{focusIndex.current=visible.length;setLimit(previous=>previous+18);}}>더 보기 · 남은 {results.length-visible.length}개</button>
+      <div id="archive-filters" role="group" aria-label="아카이브 분류">{['all',...Object.keys(catalog.labels)].map(category=><button key={category} type="button" data-category={category} aria-pressed={expanded&&state.category===category} disabled={!ready} onClick={()=>change({category})}>{category==='all'?'전체':catalog.labels[category]} · {totals[category]??0}</button>)}</div>
+      {!expanded&&<p role="status">분류를 선택하거나 검색어를 입력해 주세요.</p>}
+      {expanded&&<button className="archive-close" type="button" onClick={()=>change({query:'',category:'all',sort:'category'})}>목록 닫기 ↑</button>}
+      <div data-folded={expanded?'false':ready?'true':'pending'} className="archive-results-head"><p id="archive-status" role="status" aria-live="polite">{state.category==='all'?'전체':catalog.labels[state.category]} · {results.length}개 기록 · {visible.length}개 표시</p><label>정렬<select id="archive-sort" value={state.sort} disabled={!ready} onChange={event=>change({sort:event.target.value})}><option value="category">분류순</option><option value="title">이름순</option></select></label></div>
+      <div data-folded={expanded?'false':ready?'true':'pending'} id="archive-grid" ref={grid}>{visible.map(record=><a key={record.id} className="archive-result-card" href={record.href}><div className="archive-result-image">{record.image?<img src={record.image} alt={record.title} loading="lazy" decoding="async" {...imageProps(dimensions,record.image)}/>:<span className="archive-result-placeholder">NIGHT</span>}</div><div className="archive-result-copy"><small>{catalog.labels[record.category]}</small><h2>{record.title}</h2><p>{record.summary}</p><span>OPEN ARCHIVE →</span></div></a>)}</div>
+      <button id="archive-more" type="button" hidden={!expanded||visible.length===results.length} disabled={!ready} onClick={()=>{focusIndex.current=visible.length;setLimit(previous=>previous+18);}}>더 보기 · 남은 {results.length-visible.length}개</button>
       <p id="archive-empty" hidden={results.length!==0}>검색 결과가 없습니다. 다른 검색어나 분류를 선택해 주세요.</p>
-      {results.length===0&&<div className="search-empty-actions">{state.category!=='all'&&<button type="button" onClick={()=>change({category:'all'})}>전체 분류에서 검색</button>}<button type="button" onClick={()=>change({query:'',category:'all',sort:'category'})}>전체 기록 보기</button></div>}
+      {results.length===0&&<div className="search-empty-actions">{state.category!=='all'&&<button type="button" onClick={()=>change({category:'all'})}>전체 분류에서 검색</button>}<button type="button" onClick={()=>change({query:'',category:'all'})}>전체 기록 보기</button></div>}
     </div></section>
   </main>;
 }

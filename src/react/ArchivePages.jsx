@@ -21,7 +21,10 @@ export function ArchivePage({route,nodes}) {
   const [category,setCategory]=useState('all');
   const [year,setYear]=useState('all');
   const [ready,setReady]=useState(false);
+  const [listing,setListing]=useState(false);
+  const [photosOpen,setPhotosOpen]=useState(false);
   const [term,setTerm]=useState('');
+  const expanded=listing||!!term.trim();
   const match=catalogQuery(term);
   const matchesCard=node=>!term||match(nodeText(node)+' '+(node.props.href||''));
   const [collectionFilter,setCollectionFilter]=useState('all');
@@ -81,14 +84,15 @@ export function ArchivePage({route,nodes}) {
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:0.12});
     elements.forEach(el=>observer.observe(el));
     return ()=>observer.disconnect();
-  },[category,year,collectionFilter,photoFilter,galleryMember,term]);
+  },[category,year,collectionFilter,photoFilter,galleryMember,term,expanded,photosOpen]);
   useEffect(()=>{
     const reveal=()=>{
       let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
       const target=document.getElementById(id);
       if(!target)return;
-      if(contents && target.matches('.content-card')){setCategory('all');setTerm('');}
-      if(gallery && target.closest('.gallery-collection-group')){setCollectionFilter('all');setTerm('');}
+      if(contents && target.matches('.content-card')){setListing(true);setCategory(target.dataset.category||'all');setTerm('');}
+      if(gallery && target.closest('.gallery-collection-group')){setListing(true);setCollectionFilter(target.closest('.gallery-collection-group').dataset.collectionGroup);setTerm('');}
+      if(gallery&&target.closest('#gallery-photo-grid'))setPhotosOpen(true);
       requestAnimationFrame(()=>target.scrollIntoView({block:'center'}));
     };
     reveal();window.addEventListener('hashchange',reveal);
@@ -140,15 +144,16 @@ export function ArchivePage({route,nodes}) {
     if(album && cls.has('archive26-photo') && props['data-full']){props.type='button';props.onClick=()=>setActivePhoto(props['data-full']);}
     if(imageArchive&&isStoryPhoto(node)&&props['data-full']){props.type='button';props.onClick=()=>setActivePhoto(props['data-full']);}
     if(props[filterKey]!==undefined) {
-      props['aria-pressed']=props[filterKey]===category;
+      props['aria-pressed']=(!contents||expanded)&&props[filterKey]===category;
       props.disabled=!ready;
-      props.onClick=()=>setCategory(props[filterKey]);
+      props.onClick=()=>{if(contents)setListing(true);setCategory(props[filterKey]);};
     }
     if(contents) {
       if(cls.has('contents-filter-panel'))props.hidden=!ready;
       if(cls.has('content-card'))props.hidden=!matchesCard(node)||!matchesContents({category:props['data-category']},category);
+      if(cls.has('contents-grid'))props['data-folded']=expanded?'false':ready?'true':'pending';
       if(cls.has('contents-grid'))props.className='contents-grid'+(category==='all'?'':' is-filtered');
-      if(cls.has('contents-filter-status'))children=`${label} · ${count}개 기록`;
+      if(cls.has('contents-filter-status'))children=!expanded?'분류를 선택하면 콘텐츠가 열립니다.':`${label} · ${count}개 기록`;
     }
     if(notice) {
       if(props.id==='notice-year-filter') {props.value=year;props.disabled=!ready;props.onChange=event=>setYear(event.target.value);}
@@ -158,22 +163,24 @@ export function ArchivePage({route,nodes}) {
       if(cls.has('notice-empty'))props.hidden=count!==0;
     }
     if(gallery) {
-      if(props['data-member-filter']!==undefined){props.disabled=!ready;props['aria-pressed']=props['data-member-filter']===galleryMember;props.onClick=()=>{setActivePhoto(null);setGalleryMember(props['data-member-filter']);};}
-      if(props['data-gallery-reset']!==undefined){props.disabled=!ready;props.onClick=()=>{setActivePhoto(null);setPhotoFilter('all');setGalleryMember('all');};}
+      if(props.id==='gallery-photo-grid')props['data-folded']=photosOpen?'false':ready?'true':'pending';
+      if(props['data-member-filter']!==undefined){props.disabled=!ready;props['aria-pressed']=photosOpen&&props['data-member-filter']===galleryMember;props.onClick=()=>{setPhotosOpen(true);setActivePhoto(null);setGalleryMember(props['data-member-filter']);};}
+      if(props['data-gallery-reset']!==undefined){props.disabled=!ready;props.onClick=()=>{setPhotosOpen(false);setActivePhoto(null);setPhotoFilter('all');setGalleryMember('all');};}
       if(cls.has('gallery-empty'))props.hidden=filteredItems.length!==0;
-      if(props['data-collection-filter']!==undefined){props.disabled=!ready;props['aria-pressed']=props['data-collection-filter']===collectionFilter;props.onClick=()=>setCollectionFilter(props['data-collection-filter']);}
+      if(props['data-collection-filter']!==undefined){props.disabled=!ready;props['aria-pressed']=expanded&&props['data-collection-filter']===collectionFilter;props.onClick=()=>{setListing(true);setCollectionFilter(props['data-collection-filter']);};}
       if(cls.has('gallery-archive-entry'))props.hidden=!matchesCard(node);
+      if(props['data-collection-group'])props['data-folded']=expanded?'false':ready?'true':'pending';
       if(props['data-collection-group'])props.hidden=(collectionFilter!=='all'&&props['data-collection-group']!==collectionFilter)||
         (!!term&&!descendants(node,n=>classes(n).has('gallery-archive-entry')&&matchesCard(n)).length);
-      if(cls.has('gallery-collection-status'))children=`${collectionFilter==='all'?'전체':nodeText(descendants(collectionGroups.find(n=>n.props['data-collection-group']===collectionFilter),n=>n.tag==='h2')[0])} · ${collectionCount}개 아카이브`;
-      if(cls.has('gallery-filter')){props.disabled=!ready;props['aria-pressed']=props['data-filter']===photoFilter;props.className='gallery-filter'+(props['data-filter']===photoFilter?' is-active':'');props.onClick=()=>{setActivePhoto(null);setPhotoFilter(props['data-filter']);};}
+      if(cls.has('gallery-collection-status'))children=!expanded?'분류를 선택하면 컬렉션이 열립니다.':`${collectionFilter==='all'?'전체':nodeText(descendants(collectionGroups.find(n=>n.props['data-collection-group']===collectionFilter),n=>n.tag==='h2')[0])} · ${collectionCount}개 아카이브`;
+      if(cls.has('gallery-filter')){props.disabled=!ready;props['aria-pressed']=photosOpen&&props['data-filter']===photoFilter;props.className='gallery-filter'+(photosOpen&&props['data-filter']===photoFilter?' is-active':'');props.onClick=()=>{setPhotosOpen(true);setActivePhoto(null);setPhotoFilter(props['data-filter']);};}
       if(cls.has('gallery-item')){props.hidden=!matchesGalleryPhoto(props['data-category'] ?? '',photoFilter,galleryMember);if(props['data-full'])props.onClick=()=>setActivePhoto(props['data-full']);}
-      if(cls.has('gallery-count'))children=`${filteredItems.length} PHOTOS`;
+      if(cls.has('gallery-count'))children=!photosOpen?'분류 또는 멤버 선택':`${filteredItems.length} PHOTOS`;
     }
     if((contents&&cls.has('contents-filter-panel'))||(gallery&&cls.has('gallery-collection-filters'))){
       const total=gallery?collectionCount:count;
       const label=gallery?'컬렉션 검색':'콘텐츠 검색';
-      const clear=()=>{setTerm('');if(gallery)setCollectionFilter('all');else setCategory('all');};
+      const clear=(open=false)=>{setListing(open);setTerm('');if(gallery)setCollectionFilter('all');else setCategory('all');};
       return <div key={key} className="catalog-tools">
         <nav className="catalog-switch" aria-label="다른 기록 찾기">
           <a href="archive.html">통합 검색 ↗</a>
@@ -182,10 +189,10 @@ export function ArchivePage({route,nodes}) {
         {ready&&<div className="catalog-query">
           <label htmlFor="catalog-query">{label}</label>
           <input id="catalog-query" type="search" placeholder="제목 또는 설명으로 찾기" value={term} onChange={event=>setTerm(event.target.value)}/>
-          <button type="button" onClick={clear}>초기화</button>
+          <button type="button" onClick={()=>clear()}>{expanded?"목록 닫기":"초기화"}</button>
         </div>}
         {createElement(node.tag,props,...children)}
-        {ready&&total===0&&<p role="status">일치하는 기록이 없어요. <button type="button" onClick={clear}>전체 보기</button></p>}
+        {ready&&total===0&&<p role="status">일치하는 기록이 없어요. <button type="button" onClick={()=>clear(true)}>전체 보기</button></p>}
       </div>;
     }
     return createElement(node.tag==='audio'?NativeAudio:node.tag,props,...(Array.isArray(children)?children:[children]));
