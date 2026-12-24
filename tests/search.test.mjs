@@ -144,3 +144,9 @@ test('quick searches follow the latest release even when a newer event is announ
   const release={date:'2032-01-01',release:{album:'Sample',track:'Track'}};
   assert.deepEqual(buildSearchCatalog({...data,notices:[{date:'2032-02-01'},release,...notices]}).suggestions,['Sample','Track']);
 });
+
+test('joined and punctuated titles find the corresponding archive',()=>{
+  for(const [query,href] of [['code-night','code-night.html'],['CODE:NIGHT','code-night.html'],['OFF_DUTY','code-night.html'],['배드매너스','fever-2031.html']]){
+    assert.ok(searchRecords(catalog,{query}).some(row=>row.href===href),query);
+  }
+});

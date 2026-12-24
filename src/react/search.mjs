@@ -11,7 +11,11 @@ export function searchRecords(catalog,{query='',category='all',sort='category'})
     if(!terms.length)return true;
     const text=normalize([record.title,record.summary,record.keywords,record.searchText].join(' '));
     // Support joined names like 배드매너스 without merging body text across sentences.
-    const names=normalize(record.keywords||record.title).replace(/\s+/g,'');
-    return terms.every(term=>text.includes(term)||names.includes(term));
+    const compact=value=>value.replace(/[\s:·_-]+/g,'');
+    const names=compact(normalize(record.keywords||record.title));
+    return terms.every(term=>{
+      const key=compact(term);
+      return text.includes(term)||(key.length>0&&names.includes(key));
+    });
   }).sort((a,b)=>(sort==='category'?categories.indexOf(a.category)-categories.indexOf(b.category):0)||a.title.localeCompare(b.title,'ko'));
 }

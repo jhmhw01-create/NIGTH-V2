@@ -11,7 +11,12 @@ export function SearchArchive({catalog,dimensions={}}) {
   const grid=useRef(null);
   const focusIndex=useRef(null);
   useEffect(()=>{
-    const restore=()=>{setOpened(false);setState(archiveState(window.location.search,catalog.labels));setLimit(18);};
+    const restore=()=>{
+      const params=new URLSearchParams(window.location.search);
+      setOpened(params.get('category')==='all');
+      setState(archiveState(window.location.search,catalog.labels));
+      setLimit(18);
+    };
     restore();setReady(true);
     window.addEventListener('popstate',restore);
     return ()=>window.removeEventListener('popstate',restore);
@@ -19,11 +24,11 @@ export function SearchArchive({catalog,dimensions={}}) {
   useEffect(()=>{
     if(!ready)return;
     const params=new URLSearchParams();
-    if(state.category!=='all')params.set('category',state.category);
+    if(state.category!=='all'||opened)params.set('category',state.category);
     if(state.query.trim())params.set('q',state.query.trim());
     if(state.sort==='title')params.set('sort','title');
-    window.history.replaceState(null,'',window.location.pathname+(params.size?'?'+params.toString():'')+window.location.hash);
-  },[state,ready]);
+    window.history.replaceState(window.history.state,'',window.location.pathname+(params.size?'?'+params.toString():'')+window.location.hash);
+  },[state,ready,opened]);
   useEffect(()=>{
     if(focusIndex.current!==null){grid.current?.children[focusIndex.current]?.focus();focusIndex.current=null;}
   },[limit]);

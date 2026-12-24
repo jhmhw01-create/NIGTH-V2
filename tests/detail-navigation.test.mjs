@@ -9,3 +9,14 @@ test('detail navigation preserves existing anchors and uses deterministic list d
   assert.ok(items.length>=58);assert.ok(items.some(item=>item.title==='RETURN'));
 });
 test('hub pages do not get duplicate detail navigation',()=>assert.equal(detailNavigation({route:'index.html'}),null));
+
+test('photobooks return to Gallery and fragrance is a collection, not a member profile',async()=>{
+  for(const [route,href] of [
+    ['wolhaya','gallery.html'],['wolhaya-behind','gallery.html'],
+    ['code-night','gallery.html'],['code-night-behind','gallery.html'],
+    ['member-fragrance-match','contents.html'],['member-jiwoo','index.html#members']
+  ]){
+    const page=JSON.parse(await readFile(new URL('../src/pages/'+route+'.json',import.meta.url),'utf8'));
+    assert.equal(detailNavigation(page).parent.href,href,route);
+  }
+});

@@ -41,6 +41,10 @@ let largeGalleryCount = 0;
 for (const route of reactRoutes) {
   const html = await readFile(join(output, route), 'utf8');
   const document = parse(html);
+  const menu=nodes(document,'div').find(node=>attrs(node).id==='night-navigation');
+  assert.ok(menu,route+' missing primary navigation');
+  const current=nodes(menu,'a').filter(node=>attrs(node)['aria-current']==='page');
+  assert.equal(current.length,1,route+' must have one current menu item');
   const titles = nodes(document, 'title');
   const metas = nodes(document, 'meta').map(attrs);
   const links = nodes(document, 'link').map(attrs);
