@@ -143,10 +143,6 @@ test('all 110 search records preserve IDs and order with MIRROR in music', async
         "image": "assets/images/code-night/behind-01.webp"
     }
 ]);
-  // The pinned kit adds the first image to the unexpanded Notice template.
-  const notice = metadata.find(record => record.id === 'notice');
-  assert.equal(notice.image, 'assets/images/LUNA_8TH/luna 8th fanclub shine&dawn full package.webp');
-  delete notice.image;
   const mirror = metadata.find(record => record.href === 'mirror-2024.html');
   assert.equal(mirror.category, 'music');
   // The original snapshot classified MIRROR under group. Check every other field against it.

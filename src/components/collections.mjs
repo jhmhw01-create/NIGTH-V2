@@ -43,7 +43,7 @@ export function renderCollections(content, collections) {
     .replace(/\{\{contentsCount:([a-z]+)\}\}/g,(_,category)=>String(contentsRecords.filter(record=>category==='all'||record.category===category).length))
     .replaceAll('{{contentsEntries:all}}',contentsRecords.map(ContentsEntry).join('\n'))
     .replaceAll('{{noticeYears}}',()=>noticeYears(collections.notices||[]).map(year=>`<option value="${year}">${year}</option>`).join(''))
-    .replaceAll('{{noticeCount}}',String((collections.notices?.length||0)+(content.match(/data-pinned-notice="true"/g)||[]).length))
+    .replaceAll('{{noticeCount}}',String(collections.notices?.length||0))
     .replaceAll('{{noticesByDate}}',NoticeArchive(collections.notices||[]));
   const albumsById=new Map();
   for(const album of collections.albums||[]){
