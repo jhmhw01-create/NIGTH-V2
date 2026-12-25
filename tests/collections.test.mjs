@@ -7,8 +7,8 @@ test('all eighteen releases are text only',async()=>{
   assert.equal(data.length,18);
   for(const record of data){const output=AlbumCard(record);assert(!/<img\b/.test(output));assert(output.includes('id="'+record.id+'"'));}
 });
-test('44 notices and eight membership cards render',async()=>{
-  for(const [name,count,renderer] of [['notices',44,NoticeItem],['memberships',8,MembershipCard]]){
+test('45 notices and eight membership cards render',async()=>{
+  for(const [name,count,renderer] of [['notices',45,NoticeItem],['memberships',8,MembershipCard]]){
     const data=JSON.parse(await readFile(new URL('../src/data/'+name+'.json',import.meta.url),'utf8'));
     assert.equal(data.length,count);
     for(const record of data)assert(!renderer(record).includes('{{title}}'));

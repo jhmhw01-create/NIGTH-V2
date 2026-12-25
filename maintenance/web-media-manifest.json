@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "root": "public",
   "summary": {
-    "files": 2903,
-    "bytes": 433097784,
-    "sha256": "21e502e7856972cd65f6d8807436361b2a621f70851ea8c717ec29f1cebf71d1",
+    "files": 2904,
+    "bytes": 433281562,
+    "sha256": "0a66e7d5550bcabd6db2d568a0819ed392195839368d79e6a51a04bd25844e6e",
     "extensions": {
       ".mp3": 19,
-      ".webp": 2884
+      ".webp": 2885
     }
   },
   "partitions": [
@@ -50,6 +50,14 @@
       "sha256": "5542f0e15216738f319a4fb74ab403bb1e1bfd96c4053ff391ee009a2794388e",
       "extensions": {
         ".webp": 42
+      }
+    },
+    {
+      "files": 1,
+      "bytes": 183778,
+      "sha256": "83d7df937d9a46c377aa5e5505d08f4f87a9c1e1d2bebe6168c1ed13b101375a",
+      "extensions": {
+        ".webp": 1
       }
     }
   ]

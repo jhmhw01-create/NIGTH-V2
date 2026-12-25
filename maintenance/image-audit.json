@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2884,
-    "bytes": 333418516,
+    "images": 2885,
+    "bytes": 333602294,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2554,
+    "literalReferenceFound": 2555,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0

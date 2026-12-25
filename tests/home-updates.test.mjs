@@ -12,10 +12,10 @@ test('home updates reuse the three latest dated notices with authored valid dest
     assert.equal(update.href,original.href);
   }
   assert.ok(updates.every((item,index)=>index===0||updates[index-1].date>=item.date));
-  assert.equal(updates[0].date,'2031.05.19');
-  assert.equal(updates[0].href,'fever-2031.html');
-  assert.deepEqual(updates[0].release,{album:'FEVER',track:'Bad Manners',listenHref:'listen.html#bad-manners'});
-  assert.equal(updates[1].href,'luna8.html');
-  assert.deepEqual(updates.map(update=>update.date),['2031.05.19','2030.11.20','2030.11.15']);
-  assert.equal(updates[2].href,'return-2030.html');
+  assert.equal(updates[1].date,'2031.05.19');
+  assert.equal(updates[1].href,'fever-2031.html');
+  assert.deepEqual(updates[1].release,{album:'FEVER',track:'Bad Manners',listenHref:'listen.html#bad-manners'});
+  assert.equal(updates[0].href,'notice.html#luna9-recruitment');
+  assert.deepEqual(updates.map(update=>update.date),['2031.11.20','2031.05.19','2030.11.20']);
+  assert.equal(updates[2].href,'luna8.html');
 });

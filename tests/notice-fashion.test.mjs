@@ -12,14 +12,18 @@ test('notice fashion is page-scoped, readable, responsive and preserves native d
  assert.ok(!css.includes('object-fit:cover'));
  const page=JSON.parse(await readFile(new URL('../src/pages/notice.json',import.meta.url),'utf8'));
  const notices=JSON.parse(await readFile(new URL('../src/data/notices.json',import.meta.url),'utf8'));
- assert.equal(notices.length,44);
+ assert.equal(notices.length,45);
+ const recruitment=notices.find(item=>item.id==='luna9-recruitment');
+ assert.equal(recruitment.type,'fanclub');
+ assert.ok(recruitment.bodyTemplateHtml.includes('2031.11.20 (THU)'));
+ assert.ok(recruitment.bodyTemplateHtml.includes('19_OFFICIAL_RECRUITMENT_POSTER.webp'));
  assert.equal(notices.find(item=>item.date==='2030-09-16'&&item.type==='music')?.href,'taehoon-todays-scenery.html');
  for(const date of ['2029-04-14','2026-06-13','2027-03-13','2028-06-10','2030-05-18','2030-07-20','2030-09-07']){
    assert.equal(notices.filter(item=>item.date===date&&item.type==='event').length,1);
  }
  const html=renderCollections(page.contentHtml,{notices});
- assert.ok(html.includes('전체 공지 44건'));
- assert.equal((html.match(/class="notice-item reveal"/g)||[]).length,44);
+ assert.ok(html.includes('전체 공지 45건'));
+ assert.equal((html.match(/class="notice-item reveal"/g)||[]).length,45);
  assert.equal((html.match(/class="notice-year-group"/g)||[]).length,6);
  const years=[...html.matchAll(/<option value="(\d{4})">/g)].map(match=>match[1]);
  assert.deepEqual(years,['2031','2030','2029','2028','2027','2026']);
