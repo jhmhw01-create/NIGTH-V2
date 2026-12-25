@@ -107,9 +107,9 @@ test('PHANTOM keeps its canonical link correction without mutating authored data
   assert.deepEqual(phantom, original);
 });
 
-test('all 110 search records preserve IDs and order with MIRROR in music', async () => {
+test('all 111 search records preserve IDs and order with MIRROR in music', async () => {
   const catalog = await buildSourceSearchCatalog();
-  assert.equal(catalog.records.length, 110);
+  assert.equal(catalog.records.length, 111);
   const entries = [...baseline.catalogEntries];
   const index = entries.findIndex(entry => entry.id === 'era-archive');
   assert.ok(index > 0);
@@ -117,6 +117,7 @@ test('all 110 search records preserve IDs and order with MIRROR in music', async
   entries.splice(entries.findIndex(entry=>entry.id==='store')+1,0,{id:'wolhaya',href:'wolhaya.html'});
   entries.splice(entries.findIndex(entry=>entry.id==='wolhaya')+1,0,{id:'wolhaya-behind',href:'wolhaya-behind.html'});
   entries.splice(entries.findIndex(entry=>entry.id==='wolhaya-behind')+1,0,{id:'code-night',href:'code-night.html'},{id:'code-night-behind',href:'code-night-behind.html'});
+  entries.splice(entries.findIndex(entry=>entry.id==='luna8')+1,0,{id:'luna9',href:'luna9.html'});
   assert.deepEqual(catalog.records.map(({id, href}) => ({id, href})), entries);
   // Source fixtures contain unresolved slot tokens in searchText. Freeze stable
   // search metadata here; compare complete production catalogs in clean builds.
@@ -143,6 +144,12 @@ test('all 110 search records preserve IDs and order with MIRROR in music', async
         "image": "assets/images/code-night/behind-01.webp"
     }
 ]);
+  const ninth=metadata.findIndex(item=>item.id==='luna9');
+  assert.deepEqual(metadata.splice(ninth,1),[{id:'luna9',href:'luna9.html',title:'LUNA 9TH — NIGHT FLIGHT',category:'luna',keywords:'LUNA 9TH — NIGHT FLIGHT LUNA 9TH 루나 9기 NIGHT FLIGHT NA009 PASSPORT',image:'assets/images/luna9/36.webp'}]);
+  const fanclub=metadata.find(item=>item.id==='fanclub');
+  assert.equal(fanclub.image,'assets/images/luna9/LUNA_OFFICIAL_LOGO_PRIMARY_TRANSPARENT.png');
+  // Restore the previous thumbnail only for comparison with the archived baseline.
+  fanclub.image='assets/images/md/lightstick-v2/night-lightstick-v2-11-off-on.webp';
   const mirror = metadata.find(record => record.href === 'mirror-2024.html');
   assert.equal(mirror.category, 'music');
   // The original snapshot classified MIRROR under group. Check every other field against it.

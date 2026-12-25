@@ -24,6 +24,7 @@ const routeKeywords={
   'fever-2031.html':'FEVER 피버 Bad Manners 배드 매너스 HOTEL FEVER 2031 HIGH CLASS HIGH FEVER HANGOVER',
   'return-2030.html':'RETURN 5MM 2030',
   'sometime.html':'SOMETIME CINEMATIC 2030',
+  'luna9.html':'LUNA 9TH 루나 9기 NIGHT FLIGHT NA009 PASSPORT',
   'luna8.html':'LUNA 8TH SHINE AND DAWN MEMBERSHIP KIT',
   'taehoon-todays-scenery.html':'TAEHOON 유태훈 오늘의 풍경 SOLO SINGLE 아무 데도 다녀왔어',
   'ihwan-graduation.html':'IHWAN 박이환 GRADUATION 졸업 PERSONAL ARCHIVE',

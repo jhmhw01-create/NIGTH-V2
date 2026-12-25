@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2885,
-    "bytes": 333602294,
+    "images": 2918,
+    "bytes": 339462311,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2555,
+    "literalReferenceFound": 2588,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1825,8 +1825,8 @@
       "bytes": 1231888
     },
     "assets/images/luna9": {
-      "files": 1,
-      "bytes": 183778
+      "files": 34,
+      "bytes": 6043795
     },
     "assets/images/md/full": {
       "files": 49,
