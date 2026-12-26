@@ -271,3 +271,113 @@ body[data-night-surface="home"] .night-logo-text{position:absolute;width:1px;hei
     background:#292830;color:#f0edf5;border-color:#aba7b5;box-shadow:none;
   }
 }
+
+/* NIGHT V3 preview — stage-led official artist portal; all original photographs and routes retained. */
+body[data-night-surface="home"] .home-release-feature{background:#111116;border:1px solid #393742;padding:12px 18px;margin-top:18px;gap:18px}
+body[data-night-surface="home"] .home-release-feature .home-release-identity{padding-left:12px;border-left:2px solid #9a8aca}
+body[data-night-surface="home"] .home-release-feature .home-release-identity span:first-child{color:#c2b6e8;letter-spacing:.16em}
+body[data-night-surface="home"] .v3-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"photo copy" "switcher switcher";gap:0;padding:0;margin:16px auto 0;background:#0d0d12;border:1px solid #3b3945;isolation:isolate;overflow:hidden}
+body[data-night-surface="home"] .v3-hero-photo{grid-area:photo;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-width:0;margin:0;background:#09090d;position:relative}
+body[data-night-surface="home"] .v3-hero-photo .hero-image{display:block;width:100%;height:clamp(420px,37vw,585px);aspect-ratio:auto;object-fit:contain;object-position:center;opacity:1;filter:none}
+body[data-night-surface="home"] .v3-hero-photo figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 17px;color:#bcb8c5;font-size:10px;line-height:1.45;letter-spacing:.12em;border-top:1px solid #34323e}
+body[data-night-surface="home"] .v3-hero .hero-content{grid-area:copy;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;position:static;inset:auto;width:auto;min-width:0;padding:clamp(22px,3vw,46px);background:linear-gradient(155deg,#171620,#101015 42%,#0c0c10);border:0;border-left:1px solid #34323e;text-align:left}
+body[data-night-surface="home"] .v3-hero .hero-title{width:min(100%,340px);margin:0 0 22px}
+body[data-night-surface="home"] .v3-hero .hero-official-logo{width:100%;height:auto;max-width:340px;object-fit:contain}
+body[data-night-surface="home"] .v3-hero .eyebrow{font-size:10px;letter-spacing:.18em;color:#c1bbd0;margin:0 0 20px}
+body[data-night-surface="home"] .v3-hero-editorial{width:100%;border-top:1px solid #464352;padding-top:22px}
+body[data-night-surface="home"] .v3-campaign-eyebrow{margin:0 0 10px;color:#b9acd9;font-size:10px;letter-spacing:.15em;line-height:1.5}
+body[data-night-surface="home"] .v3-campaign-title{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#f0edf6;font-size:clamp(28px,3.3vw,49px);line-height:1.1;letter-spacing:-.035em;margin:0 0 16px;overflow-wrap:anywhere}
+body[data-night-surface="home"] .v3-hero .hero-copy{font-size:14px;color:#c6c1cf;line-height:1.85;word-break:keep-all;margin:0 0 12px}
+body[data-night-surface="home"] .v3-campaign-link{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:8px 0;border-bottom:1px solid #81749f;color:#e4dff3;font-size:11px;letter-spacing:.10em;text-decoration:none}
+body[data-night-surface="home"] .v3-campaign-link span{font-size:16px;color:#c0b1ef}
+body[data-night-surface="home"] .v3-campaign-link:hover{border-color:#e0d8f2;color:#fff}
+body[data-night-surface="home"] .v3-hero .hero-debut{color:#9e98aa;font-size:10px;letter-spacing:.12em;margin:24px 0 0}
+body[data-night-surface="home"] .v3-hero .cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+body[data-night-surface="home"] .v3-hero .cta-row .btn{font-size:10px;min-height:44px;padding:8px 11px}
+body[data-night-surface="home"] .v3-campaign-controls{grid-area:switcher;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #464352}
+body[data-night-surface="home"] .v3-campaign-controls button{font-family:inherit;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;text-align:left;gap:12px;min-width:0;min-height:82px;background:#111116;color:#d0cdd9;border:0;border-right:1px solid #3b3945;border-top:3px solid transparent;padding:12px 22px;cursor:pointer;transition:background-color .18s,border-color .18s}
+body[data-night-surface="home"] .v3-campaign-controls button:last-child{border-right:0}
+body[data-night-surface="home"] .v3-campaign-controls button[aria-pressed=true]{background:#23202f;border-top-color:#b6a5f1;color:#f4effc}
+body[data-night-surface="home"] .v3-campaign-controls button:hover{background:#24222d}
+body[data-night-surface="home"] .v3-campaign-controls button:focus-visible{outline:2px solid #c8baff;outline-offset:-4px}
+body[data-night-surface="home"] .v3-campaign-num{font:400 13px Georgia,serif;color:#b5a9ce}
+body[data-night-surface="home"] .v3-campaign-label{display:grid;gap:6px;min-width:0}
+body[data-night-surface="home"] .v3-campaign-label strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(18px,2vw,29px);line-height:1.15;letter-spacing:.02em}
+body[data-night-surface="home"] .v3-campaign-label small{color:#aaa4b7;font-size:10px;letter-spacing:.08em;overflow-wrap:anywhere}
+body[data-night-surface="home"] .v3-campaign-indicator{font-size:12px;color:#b8abe1}
+body[data-night-surface="home"] .home-guide{border-top:0;padding:26px 0 48px}
+body[data-night-surface="home"] .home-guide>.container{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:stretch}
+body[data-night-surface="home"] .home-guide-intro{min-width:0;background:#111116;border:1px solid #3b3945;padding:24px 26px}
+body[data-night-surface="home"] .home-updates{min-width:0;background:#111116;border:1px solid #3b3945;padding:24px 26px}
+body[data-night-surface="home"] .home-guide h2{font-family:Georgia,serif;font-size:clamp(24px,3vw,36px);margin:10px 0;color:#f0edf5}
+body[data-night-surface="home"] .home-guide form{margin-top:14px}
+body[data-night-surface="home"] .home-guide input{min-width:0;background:#15151d;border:1px solid #625e6d;padding:10px 12px;min-height:44px;border-radius:2px;color:#e8e3f0}
+body[data-night-surface="home"] .home-guide button{flex:none;min-height:44px;background:#24232c;border:1px solid #827a90;color:#e9e4f0;padding:10px 13px;cursor:pointer}
+body[data-night-surface="home"] .home-updates .section-head{margin:0 0 14px;gap:14px}
+body[data-night-surface="home"] .home-updates .section-head::after{display:none}
+body[data-night-surface="home"] .home-updates ul{margin:0}
+body[data-night-surface="home"] .home-books{padding:45px 0 64px}
+body[data-night-surface="home"] .home-books header{margin-bottom:28px}
+body[data-night-surface="home"] .book-grid{gap:18px}
+body[data-night-surface="home"] .book-grid article{min-width:0;background:#111116;border:1px solid #3b3945;padding:12px 12px 20px}
+body[data-night-surface="home"] .book-grid h3{margin:18px 8px 8px}
+body[data-night-surface="home"] .book-grid article>div{padding:0 8px}
+body[data-night-surface="home"] .v3-roster-intro{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+body[data-night-surface="home"] .member-grid{counter-reset:v3-members}
+body[data-night-surface="home"] .member-card{counter-increment:v3-members;border:1px solid #3b3945;background:#111116;overflow:hidden}
+body[data-night-surface="home"] .member-card .member-info{padding:16px;margin:0;border-top:1px solid #3b3945}
+body[data-night-surface="home"] .member-card .member-info::before{content:"0" counter(v3-members) " / NIGHT";display:block;color:#b3a7d5;font-size:9px;letter-spacing:.16em;margin-bottom:8px}
+body[data-night-surface="home"] .member-card img{width:100%;height:auto;filter:none;object-fit:contain;aspect-ratio:3/4}
+body[data-night-surface="home"] .member-card:hover{border-color:#a196bd}
+body[data-night-surface="home"] .home-archive-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body[data-night-surface="home"] .home-archive-card{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto;gap:8px 12px;padding:0 18px 22px;background:#111116;border:1px solid #3b3945;overflow:hidden}
+body[data-night-surface="home"] .home-archive-card .v3-archive-image{grid-column:1/-1;grid-row:1;width:calc(100% + 36px);max-width:none;margin:0 -18px 10px;height:auto;aspect-ratio:16/10;object-fit:contain;background:#09090d;border-bottom:1px solid #3b3945}
+body[data-night-surface="home"] .home-archive-card .archive-no{grid-row:2/span 4;color:#b3a7d5;margin-top:3px}
+body[data-night-surface="home"] .home-archive-card small{grid-row:2;color:#b6acd0}
+body[data-night-surface="home"] .home-archive-card h3{grid-row:3;font-size:clamp(27px,3vw,37px);margin:0 0 4px}
+body[data-night-surface="home"] .home-archive-card p{grid-row:4;margin:0}
+body[data-night-surface="home"] .home-archive-card strong{grid-row:6;margin-top:8px}
+body[data-night-surface="home"] .home-archive-card:hover{background:#17171f;border-color:#8e85a6}
+body[data-night-surface="home"] .fanclub-evolution .v3-luna-logo{width:min(220px,70%);height:auto;margin:-16px 0 -30px;display:block;background:transparent;object-fit:contain}
+body[data-night-surface="home"] .v3-luna-actions{display:flex;flex-wrap:wrap;gap:12px}
+body[data-night-surface="home"] .v3-luna-actions .btn{padding:10px 14px;border:1px solid #625e6d;background:#17141e;color:#e7def6;letter-spacing:.08em}
+body[data-night-surface="home"] .v3-luna-actions .btn:hover{background:#24232c;border-color:#917fbc}
+@media(max-width:1100px){
+body[data-night-surface="home"] .v3-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+body[data-night-surface="home"] .v3-hero .hero-content{padding:28px}
+body[data-night-surface="home"] .home-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+body[data-night-surface="home"] .v3-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "switcher" "copy"}
+body[data-night-surface="home"] .v3-hero-photo .hero-image{height:clamp(210px,53vw,470px)}
+body[data-night-surface="home"] .v3-hero .hero-content{border-left:0;border-top:1px solid #34323e;padding:24px}
+body[data-night-surface="home"] .v3-hero .hero-title{width:min(100%,280px);margin-bottom:16px}
+body[data-night-surface="home"] .v3-hero-editorial{padding-top:16px}
+body[data-night-surface="home"] .v3-campaign-title{font-size:clamp(30px,6vw,44px)}
+body[data-night-surface="home"] .home-guide>.container{grid-template-columns:minmax(0,1fr)}
+body[data-night-surface="home"] .v3-campaign-controls button{min-height:68px;gap:6px;padding:11px 12px}
+body[data-night-surface="home"] .v3-campaign-label small{font-size:8px;letter-spacing:.02em}
+}
+@media(max-width:560px){
+body[data-night-surface="home"] .home-release-feature{padding:12px;gap:8px}
+body[data-night-surface="home"] .v3-hero{margin-top:12px}
+body[data-night-surface="home"] .v3-hero-photo .hero-image{height:clamp(185px,53vw,290px)}
+body[data-night-surface="home"] .v3-hero[data-campaign="luna"] .hero-image{height:310px}
+body[data-night-surface="home"] .v3-hero-photo figcaption{padding:9px 10px;letter-spacing:.06em;font-size:8px}
+body[data-night-surface="home"] .v3-hero .hero-content{padding:20px 16px}
+body[data-night-surface="home"] .v3-hero .hero-title{width:min(100%,238px)}
+body[data-night-surface="home"] .v3-campaign-controls button{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px;min-height:74px;padding:8px}
+body[data-night-surface="home"] .v3-campaign-num{grid-column:1;grid-row:1;font-size:10px}
+body[data-night-surface="home"] .v3-campaign-indicator{grid-column:2;grid-row:1;font-size:9px}
+body[data-night-surface="home"] .v3-campaign-label{grid-column:1/-1;grid-row:2;gap:3px}
+body[data-night-surface="home"] .v3-campaign-label strong{font-size:18px}
+body[data-night-surface="home"] .home-guide-intro{padding:18px}
+body[data-night-surface="home"] .home-updates{padding:18px}
+body[data-night-surface="home"] .book-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+body[data-night-surface="home"] .home-archive-grid{grid-template-columns:minmax(0,1fr)}
+body[data-night-surface="home"] .member-grid{gap:14px}
+body[data-night-surface="home"] .member-card .member-info{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+body[data-night-surface="home"] .v3-campaign-controls button{transition:none}
+}

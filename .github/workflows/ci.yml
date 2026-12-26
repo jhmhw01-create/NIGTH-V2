@@ -151,3 +151,17 @@ jobs:
             /tmp/night-community-notice-mobile.png
             /tmp/night-community-fanclub-mobile.png
             /tmp/night-community-membership-mobile.png
+
+      - name: Upload V3 Home review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-home-review
+          path: |
+            /tmp/night-v3-artist-desktop.png
+            /tmp/night-v3-fever-desktop.png
+            /tmp/night-v3-luna-desktop.png
+            /tmp/night-v3-roster-desktop.png
+            /tmp/night-v3-archive-desktop.png
+            /tmp/night-v3-artist-mobile.png
+            /tmp/night-v3-luna-mobile.png
+            /tmp/night-v3-roster-mobile.png

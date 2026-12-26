@@ -44,6 +44,31 @@ try {
   await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:10,y:10});
   await delay(250);
   await screenshot('night-home-desktop');
+
+  // V3 preview: switch the existing official visual campaigns without changing route destinations.
+  await until(()=>evalPage('document.querySelector(".v3-campaign-controls button[aria-pressed=true] .v3-campaign-label strong").textContent==="NIGHT"'),'default artist feature');
+  await screenshot('night-v3-artist-desktop');
+  await click('.v3-campaign-controls button:nth-child(2)');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever" && document.querySelector(".hero-image").naturalWidth===1536'),'FEVER featured campaign');
+  assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'fever-2031.html');
+  await screenshot('night-v3-fever-desktop');
+  await click('.v3-campaign-controls button:nth-child(3)');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'LUNA campaign');
+  assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'luna9.html');
+  await screenshot('night-v3-luna-desktop');
+  await click('.v3-campaign-controls button:first-child');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night" && document.querySelector(".hero-image").naturalWidth===1672'),'return to original group visual');
+  await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && document.querySelector("#members .member-card img").naturalWidth===1122'),'V3 five original roster images');
+  await delay(800);
+  await screenshot('night-v3-roster-desktop');
+  await evalPage('document.querySelector(".home-archive").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('document.querySelectorAll(".v3-archive-image").length===6 && document.querySelector(".v3-archive-image").naturalWidth>0'),'V3 visual archive index');
+  await delay(800);
+  await screenshot('night-v3-archive-desktop');
+  await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
+  await delay(400);
+
   await click('#night-navigation details:nth-child(3) summary');
   await until(()=>evalPage('document.querySelector("#night-navigation details:nth-child(3)").open && document.querySelector("#night-navigation a[href=\\\"discography.html\\\"]").getBoundingClientRect().height>0'),'desktop music menu');
   assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-navigation details:nth-child(3) .night-nav-dropdown")).backgroundColor'),'rgb(13, 13, 18)');
@@ -67,6 +92,24 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
   await screenshot('night-home-mobile');
+
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1250,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1250});
+  await delay(250);
+  await screenshot('night-v3-artist-mobile');
+  await click('.v3-campaign-controls button:nth-child(3)');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'mobile LUNA campaign');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-v3-luna-mobile');
+  await click('.v3-campaign-controls button:first-child');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'mobile back to artist');
+  await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(700);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-v3-roster-mobile');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:844});
+  await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
+  console.log('NIGHT V3 Preview: three selectable original campaigns, five members, six archive photo links, desktop and mobile checked.');
+
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="true" && document.querySelector("#night-main-content").inert'),'mobile menu opening');
   await click('#night-navigation details:nth-child(4) summary');
