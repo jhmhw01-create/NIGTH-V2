@@ -42,7 +42,8 @@ jobs:
             curl --fail --silent http://127.0.0.1:4173/ihwan-musical.html > /dev/null && break
             sleep 1
           done
-          node scripts/check-home-browser.mjs
+          timeout 180s node scripts/check-home-browser.mjs first
+          timeout 180s node scripts/check-home-browser.mjs second
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=1440,1200 --dump-dom http://127.0.0.1:4173/ihwan-musical.html > /tmp/ihwan-musical-dom.html
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=1440,1200 --screenshot=/tmp/ihwan-musical-desktop.png http://127.0.0.1:4173/ihwan-musical.html
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=390,844 --screenshot=/tmp/ihwan-musical-mobile.png http://127.0.0.1:4173/ihwan-musical.html

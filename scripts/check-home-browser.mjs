@@ -9,6 +9,7 @@ const origin='http://127.0.0.1:4173';
 const profile=await mkdtemp(join(tmpdir(),'night-home-chrome-'));
 const chrome=spawn('google-chrome',['--headless','--no-sandbox','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 let ws;
+const phase=process.argv[2]||'all';
 async function until(probe, label, ms=12000) {
   const end=Date.now()+ms;
   while(Date.now()<end){try{const result=await probe();if(result)return result}catch{} await delay(150)}
@@ -21,13 +22,15 @@ try {
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
   let sequence=0;
   const pending=new Map();
-  ws.addEventListener('message',event=>{const message=JSON.parse(event.data),reply=pending.get(message.id);if(!reply)return;pending.delete(message.id);message.error?reply.reject(Error(message.error.message)):reply.resolve(message.result)});
-  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
+  ws.addEventListener('message',event=>{const message=JSON.parse(event.data),reply=pending.get(message.id);if(!reply)return;pending.delete(message.id);clearTimeout(reply.timer);message.error?reply.reject(Error(message.error.message)):reply.resolve(message.result)});
+  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;const timer=setTimeout(()=>{pending.delete(id);reject(Error('Chrome command timed out: '+method));},20000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}))});
   const evalPage=async expression=>{const e=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(e.exceptionDetails)throw Error(e.exceptionDetails.text);return e.result.value};
-  const navigate=async path=>{await cdp('Page.navigate',{url:origin+path});await until(()=>evalPage('document.readyState==="complete" && location.pathname+location.hash==='+JSON.stringify(path)),'navigation to '+path);await delay(1000)};
+  const navigate=async path=>{console.log('NIGHT browser opening '+path);await cdp('Page.navigate',{url:origin+path});await until(()=>evalPage('document.readyState==="complete" && location.pathname+location.hash==='+JSON.stringify(path)),'navigation to '+path);await delay(1000)};
   const screenshot=async name=>{const {data}=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile('/tmp/'+name+'.png',Buffer.from(data,'base64'))};
   const click=selector=>evalPage('document.querySelector('+JSON.stringify(selector)+').click()');
   await cdp('Page.enable');await cdp('Runtime.enable');
+  if(phase==='all'||phase==='first'){
+  console.log('NIGHT browser review phase: HOME, PROFILE, MUSIC');
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
   await navigate('/index.html');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'NIGHT');
@@ -274,6 +277,9 @@ try {
   await screenshot('night-music-listen-expanded-mobile');
   console.log('NIGHT V3 Music: three recent original artworks, release and title track quick search, year jumps, all 19 native user-provided players and canonical detail routes verified.');
   console.log('NIGHT Music: original title tracks and albums preserved, FEVER year and tracklist disclosures, cross-link, native dark players and mobile rendering verified.');
+  }
+  if(phase==='all'||phase==='second'){
+  console.log('NIGHT browser review phase: ARCHIVE, NOTICE, FANCLUB');
   // ARCHIVE hubs: preserve the original disclosure and search controls.
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
   await navigate('/history.html');
@@ -394,6 +400,7 @@ try {
   await screenshot('night-community-membership-mobile');
   console.log('NIGHT Community: 45 notices, six year groups, nine memberships, six fanclub sections, user original LUNA PNGs, deep links and mobile checked.');
 
+  }
 }finally{
   ws?.close();
   chrome.kill();
