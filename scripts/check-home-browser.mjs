@@ -126,6 +126,53 @@ try {
   await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'mobile original portrait');
   await screenshot('night-profile-ihwan-mobile');
   console.log('NIGHT Profile: group hub, all five canonical member pages, physical modal, personal archive links, and mobile layout verified.');
+  // MUSIC hubs retain the canonical album/track lists and deep-link behavior.
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1250,deviceScaleFactor:1,mobile:false});
+  await navigate('/discography.html');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Discography');
+  assert.equal(await evalPage('document.querySelector(".music-page-tabs [aria-current=page]").textContent'),'DISCOGRAPHY');
+  await until(()=>evalPage('document.querySelector(".music-feature-image img").naturalWidth===1536'),'FEVER original album feature');
+  assert.equal(await evalPage('document.querySelectorAll(".discography-list .year-folder").length>=9'),true);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-music-discography-desktop');
+  await click('.discography-list .year-folder > summary');
+  await until(()=>evalPage('document.getElementById("fever").getBoundingClientRect().height>0'),'2031 album disclosure');
+  await click('#fever .collection-track-details > summary');
+  await until(()=>evalPage('document.querySelector("#fever .collection-track-details").open && document.querySelectorAll("#fever .phantom-tracklist li").length===8'),'FEVER original eight-track information');
+  await evalPage('document.getElementById("fever").scrollIntoView({block:"start",behavior:"instant"}); true');
+  await delay(500);
+  await screenshot('night-music-discography-expanded-desktop');
+  await click('.music-feature-actions a[href="listen.html#bad-manners"]');
+  await until(()=>evalPage('location.pathname==="/listen.html" && location.hash==="#bad-manners" && !!document.querySelector("#bad-manners audio") && document.querySelector("#bad-manners").getBoundingClientRect().height>0'),'discography to current title track');
+  assert.equal(await evalPage('document.querySelectorAll(".listen-list audio").length'),19);
+  assert.equal(await evalPage('document.querySelector("#bad-manners audio source").getAttribute("src")'),'assets/audio/listen/bad-manners.mp3');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#bad-manners audio")).colorScheme'),'dark');
+  assert.equal(await evalPage('document.querySelector("#bad-manners audio").autoplay'),false);
+  await evalPage('document.getElementById("bad-manners").scrollIntoView({block:"start",behavior:"instant"}); true');
+  await delay(500);
+  await screenshot('night-music-listen-expanded-desktop');
+  await navigate('/listen.html');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Listen');
+  await until(()=>evalPage('document.querySelector(".music-feature-image img").naturalWidth===1600'),'original MV still');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-music-listen-desktop');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1240,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1240});
+  await navigate('/discography.html');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-music-discography-mobile');
+  await navigate('/listen.html');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-music-listen-mobile');
+  await click('.music-feature-actions a[href="#bad-manners"]');
+  await until(()=>evalPage('location.hash==="#bad-manners" && document.querySelector("#bad-manners audio").getBoundingClientRect().height>0'),'mobile title track disclosure');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#bad-manners audio")).colorScheme'),'dark');
+  await evalPage('document.getElementById("bad-manners").scrollIntoView({block:"start",behavior:"instant"}); true');
+  await delay(500);
+  await screenshot('night-music-listen-expanded-mobile');
+  console.log('NIGHT Music: original title tracks and albums preserved, FEVER year and tracklist disclosures, cross-link, native dark players and mobile rendering verified.');
+
 
 }finally{
   ws?.close();
