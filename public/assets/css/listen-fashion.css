@@ -201,3 +201,6 @@ body[data-night-listen] .v3-music-quick-years a{font-size:16px;padding:7px 10px}
 body[data-night-listen] .listen-card{background:linear-gradient(145deg,#191622,#111116 60%);border-color:#4a445a}
 body[data-night-listen] .listen-number{color:#c5b7e1}
 body[data-night-listen] .listen-info audio{color-scheme:dark}
+
+body[data-night-listen] .music-hero-copy .section-title{font-size:clamp(40px,4.35vw,64px);overflow-wrap:normal;word-break:normal}
+body[data-night-listen] .v3-music-quick,body[data-night-listen] .v3-music-shelf{scroll-margin-top:108px}
