@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2919,
-    "bytes": 339738168,
+    "images": 2921,
+    "bytes": 340393905,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2589,
+    "literalReferenceFound": 2591,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1701,8 +1701,8 @@
       "bytes": 1049626
     },
     "assets/images/branding": {
-      "files": 1,
-      "bytes": 275857
+      "files": 3,
+      "bytes": 931594
     },
     "assets/images/code-night": {
       "files": 42,

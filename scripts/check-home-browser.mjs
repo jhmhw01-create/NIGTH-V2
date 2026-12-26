@@ -231,6 +231,48 @@ try {
 
 
 
+  // Community hubs: original notices, memberships, new LUNA PNGs, and deep links.
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
+  await navigate('/notice.html');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('document.querySelectorAll(".notice-item").length'),45);
+  assert.equal(await evalPage('document.querySelectorAll(".notice-section .year-folder").length'),6);
+  await screenshot('night-community-notice-desktop');
+  await click('.community-update[href="#luna9-recruitment"]');
+  await until(()=>evalPage('document.getElementById("luna9-recruitment").open && document.getElementById("luna9-recruitment").closest(".year-folder").open'),'LUNA recruitment notice opens');
+  await until(()=>evalPage('document.querySelector("#luna9-recruitment img").naturalWidth>0'),'original recruitment poster');
+  await delay(500);
+  await screenshot('night-community-notice-expanded-desktop');
+  await navigate('/notice.html');
+  await until(()=>evalPage('!document.querySelector("[data-notice-filter=fanclub]").disabled'),'notice filters ready');
+  await click('[data-notice-filter="fanclub"]');
+  await until(()=>evalPage('document.querySelector("[data-notice-filter=fanclub]").getAttribute("aria-pressed")==="true" && [...document.querySelectorAll(".notice-item:not([hidden])")].every(x=>x.dataset.noticeCategory==="fanclub")'),'fanclub notice filter');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("[data-notice-filter=fanclub]")).backgroundColor'),'rgb(36, 35, 44)');
+  await navigate('/fanclub.html');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  await until(()=>evalPage('document.querySelector(".community-logo-heading img").naturalWidth===1254'),'new user-provided LUNA primary logo');
+  assert.equal(await evalPage('document.querySelectorAll("#membership .luna-archive-card").length'),9);
+  assert.equal(await evalPage('document.querySelectorAll(".luna-fold").length'),6);
+  await screenshot('night-community-fanclub-desktop');
+  await click('.community-hub-actions a[href="#membership"]');
+  await until(()=>evalPage('document.querySelector("#membership").closest(".year-folder").open && document.querySelector(".luna-official-symbol").naturalWidth===2048'),'membership disclosure and new LUNA symbol');
+  await delay(600);
+  await screenshot('night-community-membership-desktop');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1300,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1300});
+  await navigate('/notice.html');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-community-notice-mobile');
+  await navigate('/fanclub.html');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await until(()=>evalPage('document.querySelector(".community-logo-heading img").naturalWidth===1254'),'mobile LUNA logo');
+  await screenshot('night-community-fanclub-mobile');
+  await click('.community-hub-actions a[href="#membership"]');
+  await until(()=>evalPage('document.querySelector("#membership").closest(".year-folder").open'),'mobile membership link');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await delay(450);
+  await screenshot('night-community-membership-mobile');
+  console.log('NIGHT Community: 45 notices, six year groups, nine memberships, six fanclub sections, user original LUNA PNGs, deep links and mobile checked.');
+
 }finally{
   ws?.close();
   chrome.kill();

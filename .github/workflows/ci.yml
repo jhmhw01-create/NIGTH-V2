@@ -138,3 +138,16 @@ jobs:
             /tmp/night-archive-gallery-mobile.png
             /tmp/night-archive-contents-mobile.png
             /tmp/night-archive-search-mobile.png
+
+      - name: Upload NOTICE and FANCLUB review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-community-review
+          path: |
+            /tmp/night-community-notice-desktop.png
+            /tmp/night-community-notice-expanded-desktop.png
+            /tmp/night-community-fanclub-desktop.png
+            /tmp/night-community-membership-desktop.png
+            /tmp/night-community-notice-mobile.png
+            /tmp/night-community-fanclub-mobile.png
+            /tmp/night-community-membership-mobile.png
