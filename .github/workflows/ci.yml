@@ -42,7 +42,8 @@ jobs:
             curl --fail --silent http://127.0.0.1:4173/ihwan-musical.html > /dev/null && break
             sleep 1
           done
-          node scripts/check-home-browser.mjs
+          timeout 180s node scripts/check-home-browser.mjs first
+          timeout 180s node scripts/check-home-browser.mjs second
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=1440,1200 --dump-dom http://127.0.0.1:4173/ihwan-musical.html > /tmp/ihwan-musical-dom.html
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=1440,1200 --screenshot=/tmp/ihwan-musical-desktop.png http://127.0.0.1:4173/ihwan-musical.html
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=390,844 --screenshot=/tmp/ihwan-musical-mobile.png http://127.0.0.1:4173/ihwan-musical.html
@@ -151,3 +152,71 @@ jobs:
             /tmp/night-community-notice-mobile.png
             /tmp/night-community-fanclub-mobile.png
             /tmp/night-community-membership-mobile.png
+
+      - name: Upload V3 Home review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-home-review
+          path: |
+            /tmp/night-v3-artist-desktop.png
+            /tmp/night-v3-fever-desktop.png
+            /tmp/night-v3-luna-desktop.png
+            /tmp/night-v3-roster-desktop.png
+            /tmp/night-v3-archive-desktop.png
+            /tmp/night-v3-artist-mobile.png
+            /tmp/night-v3-luna-mobile.png
+            /tmp/night-v3-roster-mobile.png
+
+      - name: Upload V3 PROFILE review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-profile-review
+          path: |
+            /tmp/night-profile-about-desktop.png
+            /tmp/night-profile-roster-desktop.png
+            /tmp/night-profile-doha-desktop.png
+            /tmp/night-v3-profile-woohyun-desktop.png
+            /tmp/night-v3-profile-jiwoo-desktop.png
+            /tmp/night-v3-profile-ihwan-desktop.png
+            /tmp/night-v3-profile-taehoon-desktop.png
+            /tmp/night-v3-profile-doha-activities-desktop.png
+            /tmp/night-profile-about-mobile.png
+            /tmp/night-profile-roster-mobile.png
+            /tmp/night-profile-ihwan-mobile.png
+            /tmp/night-v3-profile-ihwan-activities-mobile.png
+
+      - name: Upload V3 MUSIC review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-music-review
+          path: |
+            /tmp/night-music-discography-desktop.png
+            /tmp/night-v3-music-recent-desktop.png
+            /tmp/night-v3-music-search-desktop.png
+            /tmp/night-music-discography-expanded-desktop.png
+            /tmp/night-music-listen-desktop.png
+            /tmp/night-v3-listen-search-desktop.png
+            /tmp/night-v3-listen-search-player-desktop.png
+            /tmp/night-music-discography-mobile.png
+            /tmp/night-v3-music-recent-mobile.png
+            /tmp/night-music-listen-mobile.png
+            /tmp/night-music-listen-expanded-mobile.png
+
+      - name: Upload V3 ARCHIVE review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-archive-review
+          path: |
+            /tmp/night-archive-history-desktop.png
+            /tmp/night-archive-history-expanded-desktop.png
+            /tmp/night-archive-gallery-desktop.png
+            /tmp/night-archive-gallery-filter-desktop.png
+            /tmp/night-v3-archive-contents-home-desktop.png
+            /tmp/night-archive-contents-desktop.png
+            /tmp/night-archive-search-desktop.png
+            /tmp/night-v3-archive-search-results-desktop.png
+            /tmp/night-archive-history-mobile.png
+            /tmp/night-archive-gallery-mobile.png
+            /tmp/night-archive-contents-mobile.png
+            /tmp/night-archive-search-mobile.png
+            /tmp/night-v3-archive-search-results-mobile.png

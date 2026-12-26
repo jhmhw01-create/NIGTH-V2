@@ -9,6 +9,7 @@ const origin='http://127.0.0.1:4173';
 const profile=await mkdtemp(join(tmpdir(),'night-home-chrome-'));
 const chrome=spawn('google-chrome',['--headless','--no-sandbox','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 let ws;
+const phase=process.argv[2]||'all';
 async function until(probe, label, ms=12000) {
   const end=Date.now()+ms;
   while(Date.now()<end){try{const result=await probe();if(result)return result}catch{} await delay(150)}
@@ -21,13 +22,15 @@ try {
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
   let sequence=0;
   const pending=new Map();
-  ws.addEventListener('message',event=>{const message=JSON.parse(event.data),reply=pending.get(message.id);if(!reply)return;pending.delete(message.id);message.error?reply.reject(Error(message.error.message)):reply.resolve(message.result)});
-  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
+  ws.addEventListener('message',event=>{const message=JSON.parse(event.data),reply=pending.get(message.id);if(!reply)return;pending.delete(message.id);clearTimeout(reply.timer);message.error?reply.reject(Error(message.error.message)):reply.resolve(message.result)});
+  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence;const timer=setTimeout(()=>{pending.delete(id);reject(Error('Chrome command timed out: '+method));},20000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}))});
   const evalPage=async expression=>{const e=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(e.exceptionDetails)throw Error(e.exceptionDetails.text);return e.result.value};
-  const navigate=async path=>{await cdp('Page.navigate',{url:origin+path});await until(()=>evalPage('document.readyState==="complete" && location.pathname+location.hash==='+JSON.stringify(path)),'navigation to '+path);await delay(1000)};
+  const navigate=async path=>{console.log('NIGHT browser opening '+path);await cdp('Page.navigate',{url:origin+path});await until(()=>evalPage('document.readyState==="complete" && location.pathname+location.hash==='+JSON.stringify(path)),'navigation to '+path);await delay(1000)};
   const screenshot=async name=>{const {data}=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile('/tmp/'+name+'.png',Buffer.from(data,'base64'))};
   const click=selector=>evalPage('document.querySelector('+JSON.stringify(selector)+').click()');
   await cdp('Page.enable');await cdp('Runtime.enable');
+  if(phase==='all'||phase==='first'){
+  console.log('NIGHT browser review phase: HOME, PROFILE, MUSIC');
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
   await navigate('/index.html');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'NIGHT');
@@ -44,6 +47,33 @@ try {
   await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:10,y:10});
   await delay(250);
   await screenshot('night-home-desktop');
+
+  // V3 preview: switch the existing official visual campaigns without changing route destinations.
+  await until(()=>evalPage('document.querySelector(".v3-campaign-controls button[aria-pressed=true] .v3-campaign-label strong").textContent==="NIGHT"'),'default artist feature');
+  await screenshot('night-v3-artist-desktop');
+  await click('.v3-campaign-controls button:nth-child(2)');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever" && document.querySelector(".hero-image").naturalWidth===1536'),'FEVER featured campaign');
+  assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'fever-2031.html');
+  await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
+  await screenshot('night-v3-fever-desktop');
+  await click('.v3-campaign-controls button:nth-child(3)');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'LUNA campaign');
+  assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'luna9.html');
+  await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
+  await screenshot('night-v3-luna-desktop');
+  await click('.v3-campaign-controls button:first-child');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night" && document.querySelector(".hero-image").naturalWidth===1672'),'return to original group visual');
+  await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('document.querySelectorAll("#members .member-card").length===5 && document.querySelector("#members .member-card img").naturalWidth===1122'),'V3 five original roster images');
+  await delay(800);
+  await screenshot('night-v3-roster-desktop');
+  await evalPage('document.querySelector(".home-archive").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('document.querySelectorAll(".v3-archive-image").length===6 && document.querySelector(".v3-archive-image").naturalWidth>0'),'V3 visual archive index');
+  await delay(800);
+  await screenshot('night-v3-archive-desktop');
+  await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
+  await delay(400);
+
   await click('#night-navigation details:nth-child(3) summary');
   await until(()=>evalPage('document.querySelector("#night-navigation details:nth-child(3)").open && document.querySelector("#night-navigation a[href=\\\"discography.html\\\"]").getBoundingClientRect().height>0'),'desktop music menu');
   assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-navigation details:nth-child(3) .night-nav-dropdown")).backgroundColor'),'rgb(13, 13, 18)');
@@ -67,6 +97,25 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
   await screenshot('night-home-mobile');
+
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1250,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1250});
+  await delay(250);
+  await screenshot('night-v3-artist-mobile');
+  await click('.v3-campaign-controls button:nth-child(3)');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'mobile LUNA campaign');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
+  await screenshot('night-v3-luna-mobile');
+  await click('.v3-campaign-controls button:first-child');
+  await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'mobile back to artist');
+  await evalPage('document.getElementById("members").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(700);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-v3-roster-mobile');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:844});
+  await evalPage('window.scrollTo({top:0,behavior:"instant"});true');
+  console.log('NIGHT V3 Preview: three selectable original campaigns, five members, six archive photo links, desktop and mobile checked.');
+
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="true" && document.querySelector("#night-main-content").inert'),'mobile menu opening');
   await click('#night-navigation details:nth-child(4) summary');
@@ -97,7 +146,14 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".member-profile-hero .portrait img")).objectFit'),'contain');
   assert.equal(await evalPage('document.querySelectorAll(".profile-member-tabs a").length'),6);
   await screenshot('night-profile-doha-desktop');
-  await evalPage('document.querySelector(".profile-fold details").open=true; true');
+  assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),'DOHA');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-profile-tabs img").length'),5);
+  await click('.v3-profile-quick a[href="#v3-personal-archive"]');
+  await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'DOHA original personal record shortcut');
+  assert.equal(await evalPage('document.querySelector(".v3-personal-card").getAttribute("href")'),'doha-play-on.html');
+  await delay(500);
+  await screenshot('night-v3-profile-doha-activities-desktop');
+  await click('.v3-profile-quick a[href="#physical-profile"]');
   await until(()=>evalPage('document.querySelector(".member-physical-photo").getBoundingClientRect().height>0'),'physical profile disclosure');
   await click('.member-physical-photo');
   await until(()=>evalPage('document.getElementById("memberPhysicalDialog").open && document.querySelector("#memberPhysicalDialog img").naturalWidth===1024'),'original physical profile modal');
@@ -112,6 +168,11 @@ try {
     assert.equal(await evalPage('!!document.querySelector("a[href=\\\"'+personal+'\\\"]")'),true);
     assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
     assert.equal(await evalPage('document.querySelector(".profile-member-tabs [aria-current=page]").textContent'),slug.toUpperCase());
+    assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),slug.toUpperCase());
+    assert.equal(await evalPage('Array.from(document.querySelectorAll(".v3-personal-card")).some(a=>a.getAttribute("href")==='+JSON.stringify(personal)+')'),true);
+    await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'V3 original profile portrait '+slug);
+    await delay(400);
+    await screenshot('night-v3-profile-'+slug+'-desktop');
   }
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1300,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1300});
   await navigate('/about-night.html');
@@ -125,6 +186,13 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'mobile original portrait');
   await screenshot('night-profile-ihwan-mobile');
+  await click('.v3-profile-quick a[href="#v3-personal-archive"]');
+  await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'mobile IHWAN activities');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-personal-card").length'),2);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await delay(500);
+  await screenshot('night-v3-profile-ihwan-activities-mobile');
+  console.log('NIGHT V3 Profile: artist directory, original five portraits, five personal-archive links, picture navigation, physical modal and mobile verified.');
   console.log('NIGHT Profile: group hub, all five canonical member pages, physical modal, personal archive links, and mobile layout verified.');
   // MUSIC hubs retain the canonical album/track lists and deep-link behavior.
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1250,deviceScaleFactor:1,mobile:false});
@@ -136,6 +204,20 @@ try {
   assert.equal(await evalPage('document.querySelectorAll(".discography-list .year-folder").length>=9'),true);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-music-discography-desktop');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-music-shelf-card").length'),3);
+  await evalPage('document.querySelector(".v3-music-shelf").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('[...document.querySelectorAll(".v3-music-shelf-card img")].every(img=>img.naturalWidth>0)'),'three original recent release artworks');
+  await delay(400);
+  await screenshot('night-v3-music-recent-desktop');
+  await evalPage('document.getElementById("v3-music-query").focus();true');
+  await cdp('Input.insertText',{text:'SOMETIME'});
+  await until(()=>evalPage('!!document.querySelector(".v3-music-results a[href=\\\"#sometime\\\"]")'),'album quick search');
+  await evalPage('document.querySelector(".v3-music-quick").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(350);
+  await screenshot('night-v3-music-search-desktop');
+  await click('.v3-music-results a[href="#sometime"]');
+  await until(()=>evalPage('location.hash==="#sometime" && document.getElementById("sometime").closest(".year-folder").open'),'quick search opens canonical album');
+  await navigate('/discography.html');
   await click('.discography-list .year-folder > summary');
   await until(()=>evalPage('document.getElementById("fever").getBoundingClientRect().height>0'),'2031 album disclosure');
   await click('#fever .collection-track-details > summary');
@@ -158,10 +240,32 @@ try {
   await until(()=>evalPage('document.querySelector(".music-feature-image img").naturalWidth===1600'),'original MV still');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-music-listen-desktop');
+  await evalPage('document.getElementById("v3-music-query").focus();true');
+  await cdp('Input.insertText',{text:'CINEMATIC'});
+  await until(()=>evalPage('!!document.querySelector(".v3-music-results a[href=\\\"#cinematic\\\"]")'),'track quick search');
+  await evalPage('document.querySelector(".v3-music-quick").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(350);
+  await screenshot('night-v3-listen-search-desktop');
+  await click('.v3-music-results a[href="#cinematic"]');
+  await until(()=>evalPage('location.hash==="#cinematic" && document.getElementById("cinematic").closest(".year-folder").open'),'track search opens player');
+  assert.equal(await evalPage('document.querySelector("#cinematic audio").autoplay'),false);
+  await delay(450);
+  await screenshot('night-v3-listen-search-player-desktop');
+  await navigate('/listen.html');
+  await evalPage('document.getElementById("v3-music-query").focus();true');
+  await cdp('Input.insertText',{text:'DREAMWALKER'});
+  await until(()=>evalPage('!!document.querySelector(".v3-music-results a[href=\\\"#dreamwalker\\\"]")'),'legacy track quick search');
+  await click('.v3-music-results a[href="#dreamwalker"]');
+  await until(()=>evalPage('location.hash==="#dreamwalker" && document.getElementById("dreamwalker").closest(".year-folder").open'),'legacy track anchor opens its existing player');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1240,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1240});
   await navigate('/discography.html');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-music-discography-mobile');
+  await evalPage('document.querySelector(".v3-music-shelf").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(600);
+  await screenshot('night-v3-music-recent-mobile');
+  await click('.v3-music-quick-years a[href="#return"]');
+  await until(()=>evalPage('location.hash==="#return" && document.getElementById("return").closest(".year-folder").open'),'mobile year shortcut opens 2030');
   await navigate('/listen.html');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await screenshot('night-music-listen-mobile');
@@ -171,7 +275,11 @@ try {
   await evalPage('document.getElementById("bad-manners").scrollIntoView({block:"start",behavior:"instant"}); true');
   await delay(500);
   await screenshot('night-music-listen-expanded-mobile');
+  console.log('NIGHT V3 Music: three recent original artworks, release and title track quick search, year jumps, all 19 native user-provided players and canonical detail routes verified.');
   console.log('NIGHT Music: original title tracks and albums preserved, FEVER year and tracklist disclosures, cross-link, native dark players and mobile rendering verified.');
+  }
+  if(phase==='all'||phase==='second'){
+  console.log('NIGHT browser review phase: ARCHIVE, NOTICE, FANCLUB');
   // ARCHIVE hubs: preserve the original disclosure and search controls.
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
   await navigate('/history.html');
@@ -180,7 +288,8 @@ try {
   assert.equal(await evalPage('document.querySelectorAll(".history-timeline .year-folder").length'),9);
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
   await screenshot('night-archive-history-desktop');
-  await click('.history-timeline .year-folder > summary');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-history-year-nav a").length'),9);
+  await click('.v3-history-year-nav a[href="#history-2031"]');
   await until(()=>evalPage('document.querySelector("#history-2031").getBoundingClientRect().height>0'),'2031 timeline opens');
   assert.equal(await evalPage('Boolean(document.querySelector("#history-2031 a[href=\\\"fever-2031.html\\\"]"))'),true);
   assert.equal(await evalPage('Boolean(document.querySelector("#history-2031 a[href=\\\"luna9.html\\\"]"))'),true);
@@ -192,6 +301,8 @@ try {
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Gallery');
   assert.equal(await evalPage('document.querySelectorAll("#gallery-photo-grid .gallery-item").length'),64);
   await until(()=>evalPage('document.querySelector(".archive-visual-pair img").naturalWidth===1536'),'original gallery visual');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-behind-link").length'),2);
+  await until(()=>evalPage('[...document.querySelectorAll(".archive-visual-pair img")].every(img=>img.naturalWidth>0)'),'both original photo books');
   await screenshot('night-archive-gallery-desktop');
   await click('[data-collection-filter="visual"]');
   await until(()=>evalPage('document.querySelector("[data-collection-filter=visual]").getAttribute("aria-pressed")==="true" && document.querySelector("[data-collection-group=visual]").getBoundingClientRect().height>0'),'gallery collection filter');
@@ -208,6 +319,8 @@ try {
   await navigate('/contents.html');
   assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Beyond the Stage.');
+  await until(()=>evalPage('[...document.querySelectorAll(".v3-archive-feature-list img")].every(img=>img.naturalWidth>0)'),'three official content feature images');
+  await screenshot('night-v3-archive-contents-home-desktop');
   await until(()=>evalPage('!document.querySelector("[data-content-filter=daily]").disabled'),'contents filter ready');
   await click('[data-content-filter="daily"]');
   await until(()=>evalPage('document.querySelector("[data-content-filter=daily]").getAttribute("aria-pressed")==="true" && document.querySelector("#contents-grid .content-card:not([hidden])").getBoundingClientRect().height>0'),'contents daily filter');
@@ -219,7 +332,12 @@ try {
   assert.equal(await evalPage('!!document.querySelector("#archive-grid a[href=\\\"fever-2031.html\\\"]")'),true);
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
   await delay(500);
+  assert.equal(await evalPage('!!document.querySelector(".v3-search-console #archive-query")'),true);
   await screenshot('night-archive-search-desktop');
+  await click('.v3-search-results-jump');
+  await until(()=>evalPage('location.hash==="#archive-results"'),'integrated archive search results shortcut');
+  await delay(500);
+  await screenshot('night-v3-archive-search-results-desktop');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1250,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1250});
   for(const [path,file] of [['/history.html','night-archive-history-mobile'],['/gallery.html','night-archive-gallery-mobile'],['/contents.html','night-archive-contents-mobile'],['/archive.html','night-archive-search-mobile']]){
     await navigate(path);
@@ -227,6 +345,15 @@ try {
     assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
     await screenshot(file);
   }
+  await navigate('/archive.html');
+  await until(()=>evalPage('!document.querySelector("#archive-query").disabled'),'mobile search console ready');
+  await evalPage('document.querySelector("#archive-query").focus();true');
+  await cdp('Input.insertText',{text:'FEVER'});
+  await until(()=>evalPage('document.querySelector("#archive-query").value==="FEVER" && !!document.querySelector("#archive-grid a[href=\\\"fever-2031.html\\\"]")'),'mobile live archive query');
+  await click('.v3-search-results-jump');
+  await delay(400);
+  await screenshot('night-v3-archive-search-results-mobile');
+  console.log('NIGHT V3 Archive: nine direct timeline jumps, two original photobooks and behind links, three original stories, integrated live search console on mobile and desktop verified.');
   console.log('NIGHT Archive: nine year-groups, 64 existing rendered photo buttons and collection filters, content filtering, FEVER search and four mobile layouts verified.');
 
 
@@ -273,6 +400,7 @@ try {
   await screenshot('night-community-membership-mobile');
   console.log('NIGHT Community: 45 notices, six year groups, nine memberships, six fanclub sections, user original LUNA PNGs, deep links and mobile checked.');
 
+  }
 }finally{
   ws?.close();
   chrome.kill();
