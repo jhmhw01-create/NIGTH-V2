@@ -29,21 +29,15 @@ function ReleaseLinks({update}) {
   const {album, track, listenHref} = update.release;
   const isFever = update.href === 'fever-2031.html';
   return (
-    <section className="container home-release-feature" aria-labelledby="home-release-heading">
-      <div className="home-release-copy">
-        <p className="section-kicker">LATEST RELEASE · {update.date}</p>
-        <h2 id="home-release-heading">{album}</h2>
-        <p className="home-release-track">{track.toUpperCase()}</p>
-        {isFever && <p className="home-release-subtitle">THE HOTEL SOUNDTRACK</p>}
-        <nav className="home-release-actions" aria-label="최신 앨범 바로가기">
-          <a className="btn" href={update.href}>ALBUM DETAILS</a>
-          {isFever && <a className="btn secondary" href={update.href+'#music-video'}>WATCH MV</a>}
-          <a className="btn secondary" href={listenHref}>LISTEN</a>
-          {isFever && <a className="btn secondary" href={update.href+'#highlight-medley'}>HIGHLIGHT MEDLEY</a>}
-        </nav>
+    <nav className="container home-release home-release-feature" aria-label="최신 앨범">
+      <a className="home-release-identity" href={update.href}><span>NEW ALBUM</span><strong>{album}</strong><span>{track}</span></a>
+      <div className="home-release-actions">
+        <a className="btn" href={update.href}>ALBUM DETAILS</a>
+        {isFever && <a className="btn secondary" href={update.href+'#music-video'}>WATCH MV</a>}
+        <a className="btn secondary" href={listenHref}>{track} 듣기</a>
+        {isFever && <a className="btn secondary" href={update.href+'#highlight-medley'}>HIGHLIGHT MEDLEY</a>}
       </div>
-      {isFever && <a className="home-release-image" href={update.href} aria-label="FEVER 앨범 아카이브"><img src="assets/images/fever/008.webp" alt="NIGHT FEVER · HIGH CLASS 단체 콘셉트 사진" width="1536" height="1024" loading="lazy" decoding="async"/></a>}
-    </section>
+    </nav>
   );
 }
 
@@ -66,5 +60,5 @@ export function HomePage({updates=[]}) {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <main><Hero/><ReleaseLinks update={updates.find(item=>item.release)}/><About/><Members/><HomeGuide updates={updates}/><ArchiveLinks/><PhotoBooks/><EditorialFeature/><Fanclub/></main>;
+  return <main><ReleaseLinks update={updates.find(item=>item.release)}/><Hero/><HomeGuide updates={updates}/><PhotoBooks/><About/><Members/><EditorialFeature/><ArchiveLinks/><Fanclub/></main>;
 }
