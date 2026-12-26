@@ -190,7 +190,7 @@ try {
   await navigate('/gallery.html');
   assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Gallery');
-  assert.equal(await evalPage('document.querySelectorAll("#gallery-photo-grid .gallery-item").length'),62);
+  assert.equal(await evalPage('document.querySelectorAll("#gallery-photo-grid .gallery-item").length'),64);
   await until(()=>evalPage('document.querySelector(".archive-visual-pair img").naturalWidth===1536'),'original gallery visual');
   await screenshot('night-archive-gallery-desktop');
   await click('[data-collection-filter="visual"]');
@@ -227,7 +227,7 @@ try {
     assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
     await screenshot(file);
   }
-  console.log('NIGHT Archive: nine year-groups, 62 original photo buttons and collection filters, content filtering, FEVER search and four mobile layouts verified.');
+  console.log('NIGHT Archive: nine year-groups, 64 existing rendered photo buttons and collection filters, content filtering, FEVER search and four mobile layouts verified.');
 
 
 
