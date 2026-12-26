@@ -34,6 +34,13 @@ try {
   await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on home and header');
   assert.equal(await evalPage('document.querySelectorAll("#night-navigation a").length'),11);
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(27, 26, 34)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).color'),'rgb(239, 237, 243)');
+  const heroAction=await evalPage('(()=>{const r=document.querySelector(".hero .cta-row .btn:not(.secondary)").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...heroAction});
+  await until(()=>evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor==="rgb(41, 40, 48)"'),'desktop hero dark hover');
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:10,y:10});
+  await delay(250);
   await screenshot('night-home-desktop');
   await click('#night-navigation details:nth-child(3) summary');
   await until(()=>evalPage('document.querySelector("#night-navigation details:nth-child(3)").open && document.querySelector("#night-navigation a[href=\\\"discography.html\\\"]").getBoundingClientRect().height>0'),'desktop music menu');
@@ -55,6 +62,7 @@ try {
   await navigate('/index.html');
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on mobile');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
   await screenshot('night-home-mobile');
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="true" && document.querySelector("#night-main-content").inert'),'mobile menu opening');

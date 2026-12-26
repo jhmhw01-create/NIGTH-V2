@@ -250,3 +250,19 @@ body[data-night-surface="home"] .night-logo-text{position:absolute;width:1px;hei
   body[data-night-surface="home"] .hero-title{margin:0 0 18px}
   body[data-night-surface="home"] .hero-official-logo{max-width:min(100%,410px)}
 }
+
+/* Desktop CTAs next to the original NIGHT wordmark: dark surfaces, silver typography.
+   Preserve the requested mobile treatment and the separate FEVER release bar. */
+@media(min-width:981px){
+  body[data-night-surface="home"] .hero .cta-row .btn {
+    background:#111116;color:#dbd8e3;border-color:#625e6d;box-shadow:none;
+  }
+  body[data-night-surface="home"] .hero .cta-row .btn:not(.secondary) {
+    background:#1b1a22;color:#efedf3;border-color:#a29eae;
+  }
+  body[data-night-surface="home"] .hero .cta-row .btn:hover,
+  body[data-night-surface="home"] .hero .cta-row .btn:focus-visible,
+  body[data-night-surface="home"] .hero .cta-row .btn:active {
+    background:#292830;color:#f0edf5;border-color:#aba7b5;box-shadow:none;
+  }
+}
