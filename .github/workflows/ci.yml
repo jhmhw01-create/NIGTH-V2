@@ -97,3 +97,15 @@ jobs:
             /tmp/night-home-mobile.png
             /tmp/night-home-menu-desktop.png
             /tmp/night-home-menu-mobile.png
+
+      - name: Upload PROFILE review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-profile-review
+          path: |
+            /tmp/night-profile-about-desktop.png
+            /tmp/night-profile-roster-desktop.png
+            /tmp/night-profile-doha-desktop.png
+            /tmp/night-profile-about-mobile.png
+            /tmp/night-profile-roster-mobile.png
+            /tmp/night-profile-ihwan-mobile.png

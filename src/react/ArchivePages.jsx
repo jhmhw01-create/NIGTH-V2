@@ -54,7 +54,7 @@ function profileSection(route,node){
     cls.has('member-about-section')||cls.has('member-highlights-section')?classes(n).has('section-label'):n.tag==='h2')[0];
   if(!heading)return;
   const title=nodeText(heading).trim();
-  if(title==='GROUP PROFILE')return;
+  if(title==='GROUP PROFILE'||title==='CURRENT LINE-UP')return;
   return {title,label:profileLabels[title]||title};
 }
 

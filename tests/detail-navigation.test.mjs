@@ -14,7 +14,7 @@ test('photobooks return to Gallery and fragrance is a collection, not a member p
   for(const [route,href] of [
     ['wolhaya','gallery.html'],['wolhaya-behind','gallery.html'],
     ['code-night','gallery.html'],['code-night-behind','gallery.html'],
-    ['member-fragrance-match','contents.html'],['member-jiwoo','index.html#members']
+    ['member-fragrance-match','contents.html'],['member-jiwoo','about-night.html#members']
   ]){
     const page=JSON.parse(await readFile(new URL('../src/pages/'+route+'.json',import.meta.url),'utf8'));
     assert.equal(detailNavigation(page).parent.href,href,route);
