@@ -60,4 +60,5 @@ try{
  const summary={routes:reactRoutes.length,checks:all.length,passed:all.length-issues.length,flagged:issues.length,issues};
  await writeFile('/tmp/night-full-audit.json',JSON.stringify({summary,all},null,2));
  console.log('NIGHT_FULL_AUDIT_SUMMARY '+JSON.stringify(summary));
+ if(issues.length)process.exitCode=1;
 }finally{chrome.kill();await delay(350);await rm(profile,{recursive:true,force:true}).catch(()=>{});}
