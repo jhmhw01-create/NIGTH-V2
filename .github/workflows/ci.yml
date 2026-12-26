@@ -165,3 +165,21 @@ jobs:
             /tmp/night-v3-artist-mobile.png
             /tmp/night-v3-luna-mobile.png
             /tmp/night-v3-roster-mobile.png
+
+      - name: Upload V3 PROFILE review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-profile-review
+          path: |
+            /tmp/night-profile-about-desktop.png
+            /tmp/night-profile-roster-desktop.png
+            /tmp/night-profile-doha-desktop.png
+            /tmp/night-v3-profile-woohyun-desktop.png
+            /tmp/night-v3-profile-jiwoo-desktop.png
+            /tmp/night-v3-profile-ihwan-desktop.png
+            /tmp/night-v3-profile-taehoon-desktop.png
+            /tmp/night-v3-profile-doha-activities-desktop.png
+            /tmp/night-profile-about-mobile.png
+            /tmp/night-profile-roster-mobile.png
+            /tmp/night-profile-ihwan-mobile.png
+            /tmp/night-v3-profile-ihwan-activities-mobile.png

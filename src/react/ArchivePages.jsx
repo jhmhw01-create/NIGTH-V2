@@ -1,5 +1,6 @@
 import {catalogQuery} from './catalogQuery.mjs';
 import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
+import {v3ProfileFor,V3ProfileTabs,V3PersonalHighlights} from './V3Profile.jsx';
 import {createElement,useEffect,useRef,useState} from 'react';
 import {medleyClassName} from './medley.mjs';
 import {FeverVideo} from './FeverVideo.jsx';
@@ -151,6 +152,7 @@ function MusicHubIndexHeading({listen=false}){
 }
 
 export function ArchivePage({route,nodes}) {
+  const v3Member=v3ProfileFor(route);
   const [category,setCategory]=useState('all');
   const [year,setYear]=useState('all');
   const [ready,setReady]=useState(false);
@@ -279,7 +281,23 @@ export function ArchivePage({route,nodes}) {
     if(route==='history.html'&&cls.has('history-year-nav')){
       return <div key={key} className="year-guide"><span>연도를 선택해 주요 활동을 펼쳐 보세요.</span><a href="discography.html">발매 앨범 보기 →</a></div>;
     }
+    if(v3Member&&node.tag==='nav'&&cls.has('profile-member-tabs')) return <V3ProfileTabs key={key} member={v3Member}/>;
     let children=node.children.map((child,i)=>render(child,i));
+    if(route==='about-night.html'&&cls.has('about-night-hero-copy')){
+      const index=children.findIndex((child,i)=>typeof node.children[i]!=='string'&&classes(node.children[i]).has('about-night-lead'));
+      if(index>=0)children.splice(index,0,<p key="v3-group-title" className="v3-group-title">FIVE MEMBERS. ONE NIGHT.</p>);
+      children.push(<nav key="v3-group-links" className="v3-profile-quick" aria-label="NIGHT 공식 기록 바로가기"><a href="history.html">GROUP HISTORY ↗</a><a href="fanclub.html">LUNA ↗</a></nav>);
+    }
+    if(v3Member&&cls.has('member-profile-copy')){
+      children.unshift(<div key="v3-member-name" className="v3-member-cover-title"><span>MEMBER {v3Member.number} / 05 · OFFICIAL PROFILE</span><p>{v3Member.name}</p></div>);
+      children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
+    }
+    if(v3Member&&cls.has('portrait')&&node.tag==='div'){
+      children.push(<div key="v3-portrait-caption" className="v3-portrait-caption"><span>NIGHT / {v3Member.name}</span><span>{v3Member.number} — 05</span></div>);
+    }
+    if(v3Member&&node.tag==='section'&&cls.has('member-profile-hero')){
+      return <div key={key} className="v3-member-opening">{createElement(node.tag,props,...children)}<V3PersonalHighlights member={v3Member}/></div>;
+    }
     if(node.tag==='section'){
       const profile=profileSection(route,node);
       if(profile)return <section key={key} className={'profile-fold'+(cls.has('member-highlights-section')?' member-highlights-section':'')} aria-labelledby={props['aria-labelledby']}>

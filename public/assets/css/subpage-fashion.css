@@ -205,3 +205,92 @@ body[data-night-profile] .member-switch:hover strong{color:#fff}
   body[data-night-profile="member"] main .member-title{font-size:52px}
 }
 @media(prefers-reduced-motion:reduce){body[data-night-profile="group"] .about-night-member{transition:none}}
+
+/* NIGHT V3 / PROFILE: artist directory, member editorial dossier and personal feature links. */
+body[data-night-profile] .v3-profile-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+body[data-night-profile] .v3-profile-quick a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border:1px solid #625e6d;background:#15151b;color:#dbd8e3;font-size:11px;letter-spacing:.08em;text-decoration:none}
+body[data-night-profile] .v3-profile-quick a:hover,body[data-night-profile] .v3-profile-quick a:focus-visible{color:#f0edf5;background:#24232c;border-color:#a39daf}
+body[data-night-profile="group"] .about-night-hero{background:linear-gradient(145deg,#171620,#101015 60%,#0d0d12);align-items:stretch}
+body[data-night-profile="group"] .about-night-hero>img{height:100%;min-height:0;aspect-ratio:auto;object-fit:contain;background:#09090d}
+body[data-night-profile="group"] .about-night-hero .about-night-hero-copy{padding:clamp(24px,3vw,48px);border-left:1px solid #3b3945}
+body[data-night-profile="group"] .v3-group-title{font:400 clamp(30px,3.6vw,52px)/1.08 Georgia,serif;letter-spacing:-.035em;color:#f0edf6;margin:14px 0 17px;padding-top:20px;border-top:1px solid #464352}
+body[data-night-profile="group"] .about-night-hero .profile-official-logo{max-width:360px}
+body[data-night-profile="group"] .about-night-hero-copy .section-kicker{color:#c1b4df;font-size:11px;letter-spacing:.16em}
+body[data-night-profile="group"] .about-night-hero-copy .quote{color:#d3c7ee;border-color:#8b79af}
+body[data-night-profile="group"] .about-night-profile{gap:0;border-color:#3b3945}
+body[data-night-profile="group"] .about-night-profile>div{border-top:2px solid #81739f;background:#111116}
+body[data-night-profile="group"] .about-night-profile strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(16px,1.45vw,22px);font-weight:400;line-height:1.35;color:#f0edf6}
+body[data-night-profile="group"] .about-night-profile small{font-size:10px;letter-spacing:.12em;color:#beb3d6}
+body[data-night-profile="group"] .about-night-members{counter-reset:v3-roster;gap:14px}
+body[data-night-profile="group"] .about-night-member{counter-increment:v3-roster;border-color:#3b3945}
+body[data-night-profile="group"] .profile-roster-info::before{content:"0" counter(v3-roster) " / NIGHT";color:#bcaddf;display:block;font-size:10px;letter-spacing:.13em;margin-bottom:10px}
+body[data-night-profile="group"] .about-night-member strong{font-size:clamp(22px,2.3vw,32px)}
+body[data-night-profile="group"] .about-night-member .profile-roster-action{border-top:1px solid #3b3945;margin-top:14px;color:#d6cbec}
+body[data-night-profile="group"] .about-night-member:hover{border-color:#a294c4;transform:none}
+body[data-night-profile="member"] .v3-profile-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:8px;padding:15px 0 18px}
+body[data-night-profile="member"] .v3-profile-tabs a{min-width:0;display:flex;justify-content:flex-start;gap:10px;padding:7px;background:#111116;color:#cdc8d6;min-height:66px;border:1px solid #3b3945;letter-spacing:.04em;font-size:12px}
+body[data-night-profile="member"] .v3-profile-tabs .profile-member-hub{justify-content:center;margin:0;text-align:center}
+body[data-night-profile="member"] .v3-profile-tabs a img{width:42px;height:52px;object-fit:contain;display:block;background:#0a0a0d}
+body[data-night-profile="member"] .v3-profile-tabs a[aria-current="page"]{background:#24202f;border-color:#b2a2e0;color:#f3eefb}
+body[data-night-profile="member"] .v3-profile-tabs a:hover{background:#24232c;border-color:#9f92bd;color:#f3eefb}
+body[data-night-profile="member"] .v3-member-opening .member-profile-hero{padding:22px 0 0}
+body[data-night-profile="member"] .v3-member-opening .page-hero-grid{gap:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#111116;border:1px solid #3b3945;align-items:stretch}
+body[data-night-profile="member"] .member-profile-hero .portrait{display:flex;flex-direction:column;justify-content:center;min-width:0;border:0;border-right:1px solid #3b3945;background:#09090d;overflow:hidden;margin:0;width:100%;max-width:none}
+body[data-night-profile="member"] .member-profile-hero .portrait img{display:block;width:100%;height:auto;max-height:720px;aspect-ratio:1122/1402;object-fit:contain}
+body[data-night-profile="member"] .v3-portrait-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid #3b3945;color:#bcb4ce;letter-spacing:.13em;font-size:10px}
+body[data-night-profile="member"] .member-profile-copy{padding:clamp(24px,3.4vw,49px);background:linear-gradient(145deg,#171620,#101015 60%,#0d0d12)}
+body[data-night-profile="member"] .v3-member-cover-title{border-bottom:1px solid #464352;margin-bottom:18px;padding-bottom:14px}
+body[data-night-profile="member"] .v3-member-cover-title span{display:block;color:#c0b2e1;font-size:10px;line-height:1.4;letter-spacing:.16em}
+body[data-night-profile="member"] .v3-member-cover-title p{font:400 clamp(42px,6vw,86px)/.98 Georgia,serif;letter-spacing:-.045em;color:#f0edf6;margin:12px 0 0;overflow-wrap:anywhere}
+body[data-night-profile="member"] .member-profile-copy .member-meta{font-size:11px;letter-spacing:.12em;color:#c2b8d6}
+body[data-night-profile="member"] main .member-profile-copy .member-title{font-size:clamp(36px,3.8vw,55px);line-height:1.1;margin:10px 0 3px}
+body[data-night-profile="member"] .member-profile-copy .member-subtitle{font-size:clamp(14px,1.4vw,20px);color:#c2bfce;letter-spacing:.08em}
+body[data-night-profile="member"] .member-profile-copy .profile-lines-extended{grid-template-columns:minmax(73px,.4fr) minmax(0,1fr) minmax(73px,.4fr) minmax(0,1fr);gap:0 12px;margin-top:20px}
+body[data-night-profile="member"] .member-profile-copy .profile-lines-extended dt{font-size:10px;color:#bcb3cd;letter-spacing:.05em}
+body[data-night-profile="member"] .member-profile-copy .profile-lines-extended dd{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+body[data-night-profile="member"] .member-profile-copy .quote{margin:22px 0 0;color:#e4dbf5;border-color:#9380bd}
+body[data-night-profile="member"] .v3-personal-highlights{padding:34px 0 38px;scroll-margin-top:100px}
+body[data-night-profile="member"] .v3-personal-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+body[data-night-profile="member"] .v3-personal-head h2{font:400 clamp(33px,4vw,54px)/1.1 Georgia,serif;color:#f0edf6;margin:10px 0 0}
+body[data-night-profile="member"] .v3-personal-head .section-kicker{color:#bfb0de}
+body[data-night-profile="member"] .v3-personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body[data-night-profile="member"] .v3-personal-grid.v3-single-highlight{grid-template-columns:minmax(0,1fr)}
+body[data-night-profile="member"] .v3-personal-card{min-width:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center;background:#111116;border:1px solid #3b3945;overflow:hidden;text-decoration:none;gap:0}
+body[data-night-profile="member"] .v3-personal-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block;background:#09090d}
+body[data-night-profile="member"] .v3-personal-card>div{min-width:0;padding:20px}
+body[data-night-profile="member"] .v3-personal-card span{display:block;font-size:10px;color:#b9add6;letter-spacing:.10em;line-height:1.6}
+body[data-night-profile="member"] .v3-personal-card h3{font:400 clamp(23px,3vw,39px)/1.15 Georgia,Batang,serif;color:#f0edf6;margin:10px 0 16px;overflow-wrap:anywhere}
+body[data-night-profile="member"] .v3-personal-card strong{font-size:11px;line-height:1.6;letter-spacing:.08em;color:#dbd1f3;font-weight:400}
+body[data-night-profile="member"] .v3-personal-card:hover{border-color:#ab9ccf;background:#181721}
+body[data-night-profile="member"] .v3-single-highlight .v3-personal-card{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+body[data-night-profile="member"] .v3-single-highlight .v3-personal-card img{max-height:270px;aspect-ratio:16/9}
+body[data-night-profile="member"] .v3-personal-more{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px}
+body[data-night-profile="member"] .v3-personal-more a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid #625e6d;color:#d6cceb;font-size:11px;letter-spacing:.07em}
+body[data-night-profile] .profile-fold .year-folder>summary{border-left:2px solid #484250;background:#111116;padding:20px 14px}
+body[data-night-profile] .profile-fold .year-folder[open]>summary{border-left-color:#b6a5f1;background:#24202f}
+body[data-night-profile] .profile-fold .year-folder>section{background:#111116;border:1px solid #3b3945;border-top:0;padding:26px clamp(12px,2.4vw,32px)}
+@media(max-width:1100px){
+ body[data-night-profile="member"] .v3-profile-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-night-profile="member"] .member-profile-copy .profile-lines-extended{grid-template-columns:minmax(92px,.42fr) minmax(0,1fr)}
+}
+@media(max-width:860px){
+ body[data-night-profile="group"] .about-night-hero>img{height:auto;aspect-ratio:1672/941}
+ body[data-night-profile="group"] .about-night-hero .about-night-hero-copy{border-left:0;border-top:1px solid #3b3945;padding:24px 22px}
+ body[data-night-profile="member"] .v3-member-opening .page-hero-grid{grid-template-columns:minmax(0,1fr)}
+ body[data-night-profile="member"] .member-profile-hero .portrait{border-right:0;border-bottom:1px solid #3b3945}
+ body[data-night-profile="member"] .member-profile-hero .portrait img{max-height:590px}
+ body[data-night-profile="member"] .v3-personal-grid{grid-template-columns:minmax(0,1fr)}
+ body[data-night-profile="member"] .v3-personal-head{align-items:start;flex-direction:column;gap:12px}
+}
+@media(max-width:540px){
+ body[data-night-profile="member"] .v3-profile-tabs{gap:6px}
+ body[data-night-profile="member"] .v3-profile-tabs a{font-size:9px;min-height:54px;padding:5px;gap:5px}
+ body[data-night-profile="member"] .v3-profile-tabs a img{width:28px;height:35px}
+ body[data-night-profile="member"] .member-profile-copy{padding:20px 16px}
+ body[data-night-profile="member"] .member-profile-hero .portrait img{max-height:none}
+ body[data-night-profile="member"] .v3-member-cover-title p{font-size:clamp(42px,12vw,64px)}
+ body[data-night-profile="member"] .v3-personal-card{grid-template-columns:minmax(0,1fr)}
+ body[data-night-profile="member"] .v3-single-highlight .v3-personal-card{grid-template-columns:minmax(0,1fr)}
+ body[data-night-profile="member"] .v3-personal-card img{max-height:250px}
+ body[data-night-profile] .profile-fold .year-folder>summary{padding:16px 10px}
+}

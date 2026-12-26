@@ -143,7 +143,14 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".member-profile-hero .portrait img")).objectFit'),'contain');
   assert.equal(await evalPage('document.querySelectorAll(".profile-member-tabs a").length'),6);
   await screenshot('night-profile-doha-desktop');
-  await evalPage('document.querySelector(".profile-fold details").open=true; true');
+  assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),'DOHA');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-profile-tabs img").length'),5);
+  await click('.v3-profile-quick a[href="#v3-personal-archive"]');
+  await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'DOHA original personal record shortcut');
+  assert.equal(await evalPage('document.querySelector(".v3-personal-card").getAttribute("href")'),'doha-play-on.html');
+  await delay(500);
+  await screenshot('night-v3-profile-doha-activities-desktop');
+  await click('.v3-profile-quick a[href="#physical-profile"]');
   await until(()=>evalPage('document.querySelector(".member-physical-photo").getBoundingClientRect().height>0'),'physical profile disclosure');
   await click('.member-physical-photo');
   await until(()=>evalPage('document.getElementById("memberPhysicalDialog").open && document.querySelector("#memberPhysicalDialog img").naturalWidth===1024'),'original physical profile modal');
@@ -158,6 +165,11 @@ try {
     assert.equal(await evalPage('!!document.querySelector("a[href=\\\"'+personal+'\\\"]")'),true);
     assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
     assert.equal(await evalPage('document.querySelector(".profile-member-tabs [aria-current=page]").textContent'),slug.toUpperCase());
+    assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),slug.toUpperCase());
+    assert.equal(await evalPage('Array.from(document.querySelectorAll(".v3-personal-card")).some(a=>a.getAttribute("href")==='+JSON.stringify(personal)+')'),true);
+    await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'V3 original profile portrait '+slug);
+    await delay(400);
+    await screenshot('night-v3-profile-'+slug+'-desktop');
   }
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1300,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1300});
   await navigate('/about-night.html');
@@ -171,6 +183,13 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'mobile original portrait');
   await screenshot('night-profile-ihwan-mobile');
+  await click('.v3-profile-quick a[href="#v3-personal-archive"]');
+  await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'mobile IHWAN activities');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-personal-card").length'),2);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await delay(500);
+  await screenshot('night-v3-profile-ihwan-activities-mobile');
+  console.log('NIGHT V3 Profile: artist directory, original five portraits, five personal-archive links, picture navigation, physical modal and mobile verified.');
   console.log('NIGHT Profile: group hub, all five canonical member pages, physical modal, personal archive links, and mobile layout verified.');
   // MUSIC hubs retain the canonical album/track lists and deep-link behavior.
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1250,deviceScaleFactor:1,mobile:false});
