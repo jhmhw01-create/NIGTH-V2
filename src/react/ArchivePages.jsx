@@ -58,6 +58,34 @@ function profileSection(route,node){
   return {title,label:profileLabels[title]||title};
 }
 
+
+function MusicHubHero({route,title,description,className}){
+  const listen=route==='listen.html';
+  return <section className={className+' music-hero'}><div className="container music-hero-grid">
+    <div className="music-hero-copy reveal">
+      <span className="section-kicker">{listen?'NIGHT · TITLE TRACK ARCHIVE':'NIGHT · OFFICIAL MUSIC ARCHIVE'}</span>
+      <h1 className="section-title">{title}</h1><p className="section-desc">{description}</p>
+      <nav className="music-page-tabs" aria-label="MUSIC 바로가기">
+        <a href="discography.html" aria-current={!listen?'page':undefined}>DISCOGRAPHY</a>
+        <a href="listen.html" aria-current={listen?'page':undefined}>LISTEN</a>
+        <a href="era-archive.html">ERA TIMELINE</a>
+      </nav>
+    </div>
+    <article className="music-feature reveal" aria-labelledby={listen?'latest-track-title':'latest-album-title'}>
+      {listen?<a className="music-feature-image" href="fever-2031.html#music-video" aria-label="BAD MANNERS 뮤직비디오"><img src="assets/images/fever/097.webp" alt="BAD MANNERS 뮤직비디오 스틸컷" width="1600" height="669" loading="lazy" decoding="async"/></a>:<a className="music-feature-image" href="fever-2031.html" aria-label="FEVER 앨범 아카이브"><img src="assets/images/fever/008.webp" alt="NIGHT FEVER HIGH CLASS 단체 콘셉트 포토" width="1536" height="1024" loading="lazy" decoding="async"/></a>}
+      <div className="music-feature-copy">
+        <span className="section-kicker">{listen?'FEATURED TITLE TRACK · 2031.05.19':'FEATURED ALBUM · 2031.05.19'}</span>
+        <h2 id={listen?'latest-track-title':'latest-album-title'}>{listen?'BAD MANNERS':'FEVER'}</h2>
+        <p>{listen?'FEVER · THE HOTEL SOUNDTRACK':'THE HOTEL SOUNDTRACK · BAD MANNERS'}</p>
+        {listen?<nav className="music-feature-actions listen-jump-nav" aria-label="최신 음원 바로가기"><a href="#bad-manners">LISTEN TO BAD MANNERS</a><a href="fever-2031.html#music-video">WATCH MV</a></nav>:<nav className="music-feature-actions" aria-label="FEVER 앨범 바로가기"><a href="fever-2031.html">ALBUM ARCHIVE</a><a href="listen.html#bad-manners">LISTEN</a></nav>}
+      </div>
+    </article>
+  </div></section>;
+}
+function MusicHubIndexHeading({listen=false}){
+  return <div className="music-index-heading"><div><span className="section-kicker">{listen?'19 TITLE TRACKS · NIGHT':'EVERY ERA · NIGHT'}</span><h2>{listen?'Listen by year.':'Releases by year.'}</h2></div><p>{listen?'연도를 펼쳐 타이틀곡을 선택하면 공식 음원을 바로 들을 수 있어요.':'연도를 펼치면 해당 시기의 앨범과 타이틀곡, 트랙리스트로 이어집니다.'}</p></div>;
+}
+
 export function ArchivePage({route,nodes}) {
   const [category,setCategory]=useState('all');
   const [year,setYear]=useState('all');
@@ -163,6 +191,12 @@ export function ArchivePage({route,nodes}) {
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
     }
     const cls=classes(node);
+    // Presentation only: retain the authored album/audio source markup and records.
+    if(node.tag==='section'&&((route==='discography.html'&&cls.has('discography-hero'))||(route==='listen.html'&&cls.has('listen-hero')))){
+      const title=descendants(node,n=>n.tag==='h1')[0];
+      const description=descendants(node,n=>classes(n).has('section-desc'))[0];
+      return <MusicHubHero key={key} route={route} title={nodeText(title)} description={nodeText(description)} className={props.className}/>;
+    }
     if(route==='history.html'&&cls.has('history-year-nav')){
       return <div key={key} className="year-guide"><span>연도를 선택해 주요 활동을 펼쳐 보세요.</span><a href="discography.html">발매 앨범 보기 →</a></div>;
     }
@@ -192,6 +226,7 @@ export function ArchivePage({route,nodes}) {
         <YearFolder key={year} label={year} kind="타이틀" count={tracks.length} unit="곡" preview={tracks.map(t=>t.title).join(' / ')}>
           {tracks.map(t=>t.card)}
         </YearFolder>);
+      return <div key={key} className="music-index-block"><MusicHubIndexHeading listen/>{createElement(node.tag,props,...children)}</div>;
     }
     if(route==='fanclub.html'&&node.tag==='section'){
       const sections={
@@ -238,6 +273,7 @@ export function ArchivePage({route,nodes}) {
             </section>
           </YearFolder>;
         })];
+      return <div key={key} className="music-index-block"><MusicHubIndexHeading/>{createElement(node.tag,props,...children)}</div>;
     }
     if(route==='discography.html'&&cls.has('discography-meta')){
       const title=node.children.find(n=>typeof n!=='string'&&nodeText(n).includes('TITLE TRACK'));
