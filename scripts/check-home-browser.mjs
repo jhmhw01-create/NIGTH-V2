@@ -75,6 +75,58 @@ try {
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="false" && !document.querySelector("#night-main-content").inert'),'mobile menu closing');
   console.log('NIGHT Home: desktop/mobile layout, all 11 routes, disclosure controls, FEVER MV and back verified.');
+  // Profile hub: original group image/wordmark, visible five-member index, and links.
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
+  await navigate('/about-night.html');
+  assert.equal(await evalPage('document.body.dataset.nightProfile'),'group');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'NIGHT');
+  await until(()=>evalPage('document.querySelector(".profile-official-logo").naturalWidth===2048 && document.querySelector(".about-night-hero > img").naturalWidth===1672'),'group logo and original image');
+  assert.equal(await evalPage('document.querySelectorAll("#members .about-night-member").length'),5);
+  assert.equal(await evalPage('document.getElementById("members").closest("details")===null'),true);
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-profile-about-desktop');
+  await click('.profile-roster-link');
+  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth===1122'),'group to visible member roster');
+  await delay(900);
+  await screenshot('night-profile-roster-desktop');
+  await click('#members a[href="member-doha.html"]');
+  await until(()=>evalPage('location.pathname==="/member-doha.html" && document.readyState==="complete" && !!document.querySelector(".member-profile-copy")'),'roster to DOHA');
+  await delay(1000);
+  assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'윤도하');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".member-profile-hero .portrait img")).objectFit'),'contain');
+  assert.equal(await evalPage('document.querySelectorAll(".profile-member-tabs a").length'),6);
+  await screenshot('night-profile-doha-desktop');
+  await evalPage('document.querySelector(".profile-fold details").open=true; true');
+  await until(()=>evalPage('document.querySelector(".member-physical-photo").getBoundingClientRect().height>0'),'physical profile disclosure');
+  await click('.member-physical-photo');
+  await until(()=>evalPage('document.getElementById("memberPhysicalDialog").open && document.querySelector("#memberPhysicalDialog img").naturalWidth===1024'),'original physical profile modal');
+  await click('#memberPhysicalDialog button[aria-label="신체 프로필 이미지 닫기"]');
+  await until(()=>evalPage('!document.getElementById("memberPhysicalDialog").open'),'physical profile modal closes');
+  const memberPages=[['woohyun','성우현','woohyun-night-off.html'],['jiwoo','천지우','jiwoo-acting.html'],['ihwan','박이환','ihwan-musical.html'],['taehoon','유태훈','taehoon-camera-on-off.html']];
+  for(const [slug,name,personal] of memberPages){
+    await navigate('/member-'+slug+'.html');
+    assert.equal(await evalPage('document.body.dataset.nightProfile'),'member');
+    assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),name);
+    assert.equal(await evalPage('document.querySelectorAll(".member-physical-photo").length'),2);
+    assert.equal(await evalPage('!!document.querySelector("a[href=\\\"'+personal+'\\\"]")'),true);
+    assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evalPage('document.querySelector(".profile-member-tabs [aria-current=page]").textContent'),slug.toUpperCase());
+  }
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1300,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1300});
+  await navigate('/about-night.html');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await screenshot('night-profile-about-mobile');
+  await click('.profile-roster-link');
+  await until(()=>evalPage('location.hash==="#members" && document.querySelector("#members .about-night-member img").naturalWidth===1122'),'mobile roster');
+  await delay(900);
+  await screenshot('night-profile-roster-mobile');
+  await navigate('/member-ihwan.html');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'mobile original portrait');
+  await screenshot('night-profile-ihwan-mobile');
+  console.log('NIGHT Profile: group hub, all five canonical member pages, physical modal, personal archive links, and mobile layout verified.');
+
 }finally{
   ws?.close();
   chrome.kill();
