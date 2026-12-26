@@ -27,15 +27,21 @@ function EditorialFeature(){return <section className="section home-editorial"><
 function ReleaseLinks({update}) {
   if (!update?.release) return null;
   const {album, track, listenHref} = update.release;
+  const isFever = update.href === 'fever-2031.html';
   return (
-    <nav className="container home-release" aria-label="최신 앨범">
-      <a href={update.href}><span>NEW ALBUM</span><strong>{album}</strong><span aria-hidden="true">↗</span></a>
-      <a href={listenHref}><span aria-hidden="true">▶</span>{track} 듣기</a>
+    <nav className="container home-release home-release-feature" aria-label="최신 앨범">
+      <a className="home-release-identity" href={update.href}><span>NEW ALBUM</span><strong>{album}</strong><span>{track}</span></a>
+      <div className="home-release-actions">
+        <a className="btn" href={update.href}>ALBUM DETAILS</a>
+        {isFever && <a className="btn secondary" href={update.href+'#music-video'}>WATCH MV</a>}
+        <a className="btn secondary" href={listenHref}>{track} 듣기</a>
+        {isFever && <a className="btn secondary" href={update.href+'#highlight-medley'}>HIGHLIGHT MEDLEY</a>}
+      </div>
     </nav>
   );
 }
 
-function Hero() { return (<section className={"hero"}>{"\n"}<img alt={"NIGHT 단체 이미지"} className={"hero-image"} src={"assets/images/home-hero-night.webp"} width={"1672"} height={"941"} fetchPriority={"high"} decoding={"async"} />{"\n"}<div className={"hero-content"}>{"\n"}<p className={"eyebrow"}>{"Castle Entertainment · 5 Member Group"}</p>{"\n"}<h1 className={"hero-title"}>{"NIGHT"}</h1>{"\n"}<p className={"hero-debut"}>{"DEBUT · 2022.11.15"}</p>{"\n"}<p className={"hero-copy"}>{"강렬한 퍼포먼스와 도시적인 비주얼로 데뷔해, 앨범마다 새로운 음악과 무대를 선보여온 5인조 아이돌 그룹."}</p>{"\n"}<p className={"hero-slogan"}>{"WHEN THE NIGHT FALLS, WE SHINE."}</p>{"\n"}<div className={"cta-row"}>{"\n"}<a className={"btn"} href={"#members"}>{"MEET THE MEMBERS"}</a>{"\n"}<a className="btn secondary" href="#photobooks">PHOTO BOOKS</a><a className={"btn secondary"} href={"fanclub.html"}>{"OFFICIAL FANCLUB"}</a>{"\n"}</div>{"\n"}</div>{"\n"}</section>); }
+function Hero() { return (<section className={"hero"}>{"\n"}<img alt={"NIGHT 단체 이미지"} className={"hero-image"} src={"assets/images/home-hero-night.webp"} width={"1672"} height={"941"} fetchPriority={"high"} decoding={"async"} />{"\n"}<div className={"hero-content"}>{"\n"}<p className={"eyebrow"}>{"Castle Entertainment · 5 Member Group"}</p>{"\n"}<h1 className={"hero-title"}><img className="hero-official-logo" src="assets/images/branding/NIGHT_OFFICIAL_LOGO_VER2_ORIGINAL_SILVER.png" width="2048" height="682" alt="" decoding="async"/><span className="night-logo-text">NIGHT</span></h1>{"\n"}<p className={"hero-debut"}>{"DEBUT · 2022.11.15"}</p>{"\n"}<p className={"hero-copy"}>{"강렬한 퍼포먼스와 도시적인 비주얼로 데뷔해, 앨범마다 새로운 음악과 무대를 선보여온 5인조 아이돌 그룹."}</p>{"\n"}<p className={"hero-slogan"}>{"WHEN THE NIGHT FALLS, WE SHINE."}</p>{"\n"}<div className={"cta-row"}>{"\n"}<a className={"btn"} href={"#members"}>{"MEET THE MEMBERS"}</a>{"\n"}<a className="btn secondary" href="#photobooks">PHOTO BOOKS</a><a className={"btn secondary"} href={"fanclub.html"}>{"OFFICIAL FANCLUB"}</a>{"\n"}</div>{"\n"}</div>{"\n"}</section>); }
 
 function About() { return (<section className={"section"}>{"\n"}<div className={"container about-grid reveal"}>{"\n"}<div className={"about-visual"}><img alt={"NIGHT 멤버 프로필 이미지"} src={"assets/images/home-about-night.webp"} width={"512"} height={"341"} loading={"lazy"} decoding={"async"} /></div>{"\n"}<div className={"about-copy"}>{"\n"}<span className={"section-kicker"}>{"About NIGHT"}</span>{"\n"}<h2 className={"section-title"}>{"The irreplaceable idols."}</h2>{"\n"}<p>{"NIGHT는 CASTLE Entertainment 소속의 5인조 아이돌 그룹이다."}</p>{"\n"}<details className="home-about-more"><summary>그룹 이야기</summary><p>{"데뷔 초반 섹시 콘셉트와 강렬한 무대 장악력을 앞세워, 데뷔 약 10일 만에 Billboard Global Excl. U.S.에 처음 진입하며 빠르게 주목받았다."}</p>{"\n"}<p>{"이후 다양한 음악과 콘셉트를 선보이며, 서로 다른 다섯 멤버의 개성을 하나의 무대 위에서 NIGHT만의 스타일로 만들어왔다."}</p></details>{"\n"}<div style={{margin:"24px 0 30px"}}><a className={"btn secondary"} href={"about-night.html"}>{"ABOUT NIGHT →"}</a></div>{"\n"}<div className={"stats"}><div className={"stat"}><strong>{"5"}</strong><span>{"CURRENT MEMBERS"}</span></div><div className={"stat"}><strong>{"10D"}</strong><span>{"TO BILLBOARD ENTRY"}</span></div><div className={"stat"}><strong>{"2022—"}</strong><span>{"SINCE DEBUT"}</span></div></div>{"\n"}</div></div></section>); }
 

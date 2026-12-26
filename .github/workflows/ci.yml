@@ -29,6 +29,10 @@ jobs:
         run: npm run build
       - name: Verify production artifact
         run: npm run verify:dist
+      - name: Install Korean fonts for browser screenshots
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
       - name: Verify production preview in Chrome
         run: |
           npm run preview > /tmp/night-preview.log 2>&1 &
@@ -38,6 +42,7 @@ jobs:
             curl --fail --silent http://127.0.0.1:4173/ihwan-musical.html > /dev/null && break
             sleep 1
           done
+          node scripts/check-home-browser.mjs
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=1440,1200 --dump-dom http://127.0.0.1:4173/ihwan-musical.html > /tmp/ihwan-musical-dom.html
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=1440,1200 --screenshot=/tmp/ihwan-musical-desktop.png http://127.0.0.1:4173/ihwan-musical.html
           google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --window-size=390,844 --screenshot=/tmp/ihwan-musical-mobile.png http://127.0.0.1:4173/ihwan-musical.html
@@ -82,3 +87,13 @@ jobs:
             /tmp/woohyun-night-off-moments-desktop.png
             /tmp/woohyun-night-off-moments-mobile.png
             /tmp/member-woohyun-desktop.png
+
+      - name: Upload home review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-home-review
+          path: |
+            /tmp/night-home-desktop.png
+            /tmp/night-home-mobile.png
+            /tmp/night-home-menu-desktop.png
+            /tmp/night-home-menu-mobile.png

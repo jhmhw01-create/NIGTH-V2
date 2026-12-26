@@ -96,7 +96,7 @@ export function Header({route, activeNav}) {
     const active = activeNav === title || (!activeNav && route === href);
     return '<a href="' + escape(href) + '"' + (active ? ' aria-current="page"' : '') + '>' + title + '</a>';
   }).join('\n');
-  return '<header class="site-header"><nav class="nav container"><a class="brand" href="index.html">N<span>I</span>GHT</a><button class="menu-toggle" aria-label="메뉴 열기" type="button">☰</button><div class="nav-links">' + links + '</div></nav></header>';
+  return '<header class="site-header"><nav class="nav container"><a class="brand night-brand-logo" href="index.html" aria-label="NIGHT 공식 홈페이지"><img src="assets/images/branding/NIGHT_OFFICIAL_LOGO_VER2_ORIGINAL_SILVER.png" width="2048" height="682" alt="NIGHT" loading="lazy" decoding="async"/></a><button class="menu-toggle" aria-label="메뉴 열기" type="button">☰</button><div class="nav-links">' + links + '</div></nav></header>';
 }
 export function Footer() {
   return '<footer class="site-footer"><div class="footer-inner container"><span>© CASTLE ENTERTAINMENT. ALL RIGHTS RESERVED.</span><a href="index.html">BACK TO HOME</a></div></footer>';
