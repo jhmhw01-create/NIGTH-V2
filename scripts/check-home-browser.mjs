@@ -37,7 +37,14 @@ try {
   await screenshot('night-home-desktop');
   await click('#night-navigation details:nth-child(3) summary');
   await until(()=>evalPage('document.querySelector("#night-navigation details:nth-child(3)").open && document.querySelector("#night-navigation a[href=\\\"discography.html\\\"]").getBoundingClientRect().height>0'),'desktop music menu');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-navigation details:nth-child(3) .night-nav-dropdown")).backgroundColor'),'rgb(13, 13, 18)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("#night-navigation details:nth-child(3) .night-nav-dropdown a")).color'),'rgb(215, 212, 224)');
+  const menuItem=await evalPage('(()=>{const r=document.querySelector("#night-navigation details:nth-child(3) .night-nav-dropdown a").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...menuItem});
+  await until(()=>evalPage('getComputedStyle(document.querySelector("#night-navigation details:nth-child(3) .night-nav-dropdown a")).backgroundColor==="rgb(36, 35, 44)"'),'desktop dark hover');
+  await delay(250);
   await screenshot('night-home-menu-desktop');
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:10,y:10});
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   await until(()=>evalPage('!document.querySelector("#night-navigation details:nth-child(3)").open'),'Escape closes desktop menu');
   await click('.home-release-feature a[href="fever-2031.html#music-video"]');
