@@ -51,10 +51,12 @@ try {
   await click('.v3-campaign-controls button:nth-child(2)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="fever" && document.querySelector(".hero-image").naturalWidth===1536'),'FEVER featured campaign');
   assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'fever-2031.html');
+  await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
   await screenshot('night-v3-fever-desktop');
   await click('.v3-campaign-controls button:nth-child(3)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'LUNA campaign');
   assert.equal(await evalPage('document.querySelector(".v3-campaign-link").getAttribute("href")'),'luna9.html');
+  await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
   await screenshot('night-v3-luna-desktop');
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night" && document.querySelector(".hero-image").naturalWidth===1672'),'return to original group visual');
@@ -99,6 +101,7 @@ try {
   await click('.v3-campaign-controls button:nth-child(3)');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="luna" && document.querySelector(".hero-image").naturalWidth===1024'),'mobile LUNA campaign');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await evalPage('document.querySelector(".hero-image").decode().then(()=>true)');await delay(450);
   await screenshot('night-v3-luna-mobile');
   await click('.v3-campaign-controls button:first-child');
   await until(()=>evalPage('document.querySelector(".v3-hero").dataset.campaign==="night"'),'mobile back to artist');

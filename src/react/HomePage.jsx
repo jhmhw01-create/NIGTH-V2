@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 
 function PhotoBooks(){
   return <section id="photobooks" className="container home-books" aria-labelledby="books-heading">
@@ -50,6 +50,16 @@ const v3Campaigns=[
 function Hero(){
   const [selected,setSelected]=useState(0);
   const campaign=v3Campaigns[selected];
+  const selectionTicket=useRef(0);
+  useEffect(()=>{
+    for(const item of v3Campaigns.slice(1)){const image=new Image();image.fetchPriority='low';image.src=item.src;image.decode().catch(()=>{});}
+  },[]);
+  function chooseCampaign(index){
+    const ticket=++selectionTicket.current;
+    if(index===selected)return;
+    const image=new Image();image.src=v3Campaigns[index].src;
+    image.decode().catch(()=>{}).then(()=>{if(ticket===selectionTicket.current)setSelected(index);});
+  }
   return <section className="hero v3-hero" aria-label="NIGHT 공식 아티스트와 주요 활동" data-campaign={campaign.id}>
     <figure className="v3-hero-photo">
       <img alt={campaign.alt} className="hero-image" src={campaign.src} width={campaign.width} height={campaign.height} fetchPriority="high" decoding="async"/>
@@ -71,7 +81,7 @@ function Hero(){
       </div>
     </div>
     <div className="v3-campaign-controls" role="group" aria-label="공식 콘텐츠 선택">
-      {v3Campaigns.map((item,i)=><button key={item.id} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}><span className="v3-campaign-num">{item.number}</span><span className="v3-campaign-label"><strong>{item.label}</strong><small>{item.sub}</small></span><span className="v3-campaign-indicator" aria-hidden="true">{selected===i?'●':'○'}</span></button>)}
+      {v3Campaigns.map((item,i)=><button key={item.id} type="button" aria-pressed={selected===i} onClick={()=>chooseCampaign(i)}><span className="v3-campaign-num">{item.number}</span><span className="v3-campaign-label"><strong>{item.label}</strong><small>{item.sub}</small></span><span className="v3-campaign-indicator" aria-hidden="true">{selected===i?'●':'○'}</span></button>)}
     </div>
   </section>;
 }
