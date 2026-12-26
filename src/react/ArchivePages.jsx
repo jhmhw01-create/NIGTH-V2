@@ -19,6 +19,7 @@ function descendants(node,predicate) {
   return [...(predicate(node)?[node]:[]),...node.children.flatMap(child=>descendants(child,predicate))];
 }
 function nodeText(node) {return typeof node==='string' ? node : node.children.map(nodeText).join('');}
+function trackAnchor(node){return node.props.id||descendants(node,n=>n.tag==='source')[0]?.props.src?.split('/').at(-1)?.replace(/\.[^.]+$/,'');}
 
 export function YearFolder({label,count,preview,children,kind,unit="개",hidden=false}){
   return <details hidden={hidden} className="year-folder" name="night-years" onToggle={event=>{
@@ -259,6 +260,7 @@ export function ArchivePage({route,nodes}) {
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
     }
     const cls=classes(node);
+    if(route==='listen.html'&&cls.has('listen-card')&&trackAnchor(node))props.id=trackAnchor(node);
     if(node.tag==='section'&&((route==='notice.html'&&cls.has('notice-hero'))||(route==='fanclub.html'&&descendants(node,n=>n.tag==='h1').length))){
       const description=descendants(node,n=>classes(n).has('section-desc'))[0];
       const quote=descendants(node,n=>classes(n).has('quote'))[0];
@@ -320,7 +322,7 @@ export function ArchivePage({route,nodes}) {
         const year=slug==='after-midnight'?'2022':releaseOrder(slug,date).year;
         if(!grouped.has(year))grouped.set(year,[]);
         const title=nodeText(descendants(card,n=>n.tag==='h2')[0]);
-        grouped.get(year).push({id:card.props.id,title,year,search:album+' '+title+' '+date,card:children[i]});
+        grouped.get(year).push({id:trackAnchor(card),title,year,search:album+' '+title+' '+date,card:children[i]});
       });
       children=[...grouped].map(([year,tracks])=>
         <YearFolder key={year} label={year} kind="타이틀" count={tracks.length} unit="곡" preview={tracks.map(t=>t.title).join(' / ')}>

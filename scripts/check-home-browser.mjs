@@ -248,6 +248,12 @@ try {
   assert.equal(await evalPage('document.querySelector("#cinematic audio").autoplay'),false);
   await delay(450);
   await screenshot('night-v3-listen-search-player-desktop');
+  await navigate('/listen.html');
+  await evalPage('document.getElementById("v3-music-query").focus();true');
+  await cdp('Input.insertText',{text:'DREAMWALKER'});
+  await until(()=>evalPage('!!document.querySelector(".v3-music-results a[href=\\\"#dreamwalker\\\"]")'),'legacy track quick search');
+  await click('.v3-music-results a[href="#dreamwalker"]');
+  await until(()=>evalPage('location.hash==="#dreamwalker" && document.getElementById("dreamwalker").closest(".year-folder").open'),'legacy track anchor opens its existing player');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1240,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1240});
   await navigate('/discography.html');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
