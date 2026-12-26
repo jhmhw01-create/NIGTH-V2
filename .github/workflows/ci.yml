@@ -122,3 +122,19 @@ jobs:
             /tmp/night-music-discography-mobile.png
             /tmp/night-music-listen-mobile.png
             /tmp/night-music-listen-expanded-mobile.png
+
+      - name: Upload ARCHIVE review screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-archive-review
+          path: |
+            /tmp/night-archive-history-desktop.png
+            /tmp/night-archive-history-expanded-desktop.png
+            /tmp/night-archive-gallery-desktop.png
+            /tmp/night-archive-gallery-filter-desktop.png
+            /tmp/night-archive-contents-desktop.png
+            /tmp/night-archive-search-desktop.png
+            /tmp/night-archive-history-mobile.png
+            /tmp/night-archive-gallery-mobile.png
+            /tmp/night-archive-contents-mobile.png
+            /tmp/night-archive-search-mobile.png

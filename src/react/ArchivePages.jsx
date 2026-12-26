@@ -1,4 +1,5 @@
 import {catalogQuery} from './catalogQuery.mjs';
+import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
 import {createElement,useEffect,useRef,useState} from 'react';
 import {medleyClassName} from './medley.mjs';
 import {FeverVideo} from './FeverVideo.jsx';
@@ -58,6 +59,39 @@ function profileSection(route,node){
   return {title,label:profileLabels[title]||title};
 }
 
+
+
+function ArchiveHubHero({route,title,description,className}){
+  const page=route.replace('.html','');
+  const label=page==='history'?'NIGHT · OFFICIAL TIMELINE':page==='gallery'?'NIGHT · OFFICIAL VISUAL ARCHIVE':'NIGHT · OFFICIAL CONTENTS';
+  return <section className={className+' archive-hub-hero'}><div className="container archive-hub-grid">
+    <div className="archive-hub-copy reveal">
+      <span className="section-kicker">{label}</span><h1 className="section-title">{title}</h1><p className="section-desc">{description}</p>
+      <ArchiveHubTabs current={page}/>
+      {page==='gallery'&&<nav className="archive-hub-actions" aria-label="갤러리 영역 바로가기"><a href="#gallery-collections">COLLECTIONS</a><a href="#gallery-photos">PHOTO LIBRARY</a></nav>}
+      {page==='contents'&&<a className="archive-hub-direct" href="#content-archive">EXPLORE THE ARCHIVE</a>}
+      {page==='history'&&<nav className="archive-hub-actions" aria-label="활동 상세 아카이브"><a href="debut-archive.html">DEBUT ARCHIVE</a><a href="concert-archive.html">CONCERT ARCHIVE</a><a href="awards.html">AWARDS &amp; ACHIEVEMENTS</a><a href="press.html">PRESS ARCHIVE</a></nav>}
+    </div>
+    {page==='history'?<aside className="archive-hub-feature archive-timeline-feature reveal" aria-label="주요 활동 바로가기">
+      <span className="section-kicker">FROM DEBUT TO TODAY</span><h2>2022 — 2031.</h2>
+      <a href="debut-archive.html"><small>2022.11.15 · DEBUT</small><strong>AFTER MIDNIGHT</strong></a>
+      <a href="fever-2031.html"><small>2031.05.19 · ALBUM</small><strong>FEVER</strong></a>
+      <a href="luna9.html"><small>2031.11.20 · FANCLUB</small><strong>LUNA 9TH · NIGHT FLIGHT</strong></a>
+    </aside>:page==='gallery'?<aside className="archive-hub-feature archive-visual-feature reveal" aria-label="공식 화보 바로가기">
+      <span className="section-kicker">FEATURED PHOTOBOOKS</span>
+      <div className="archive-visual-pair">
+        <a href="code-night.html"><img src="assets/images/code-night/ch01-08.webp" alt="CODE : NIGHT 공식 화보" width="1536" height="1024" loading="lazy" decoding="async"/><span>CODE : NIGHT</span></a>
+        <a href="wolhaya.html"><img src="assets/images/wolhaya/01.webp" alt="月下夜 공식 한복 화보" width="1800" height="1200" loading="lazy" decoding="async"/><span>月下夜 · 월하야</span></a>
+      </div>
+      <p>원본 화보와 비하인드까지, NIGHT의 비주얼 기록.</p>
+    </aside>:<aside className="archive-hub-feature archive-story-feature reveal" aria-label="추천 콘텐츠 바로가기">
+      <span className="section-kicker">EXPLORE THE STORIES</span><h2>Off the stage.</h2>
+      <a href="night-originals.html"><small>ORIGINAL CONTENT</small><strong>NIGHT ORIGINALS</strong></a>
+      <a href="five-voices.html"><small>EDITORIAL · INTERVIEW</small><strong>FIVE VOICES</strong></a>
+      <a href="documentary-2029.html"><small>DOCUMENTARY · 2029</small><strong>MOMENTS OF THE NIGHT</strong></a>
+    </aside>}
+  </div></section>;
+}
 
 function MusicHubHero({route,title,description,className}){
   const listen=route==='listen.html';
@@ -191,6 +225,11 @@ export function ArchivePage({route,nodes}) {
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
     }
     const cls=classes(node);
+    if(node.tag==='section'&&((route==='history.html'&&cls.has('history-hero'))||(route==='gallery.html'&&cls.has('gallery-hero'))||(route==='contents.html'&&cls.has('contents-hero')))){
+      const title=descendants(node,n=>n.tag==='h1')[0];
+      const description=descendants(node,n=>classes(n).has('section-desc')||(route==='contents.html'&&n.tag==='p'&&!classes(n).has('eyebrow')))[0];
+      return <ArchiveHubHero key={key} route={route} title={nodeText(title)} description={nodeText(description)} className={props.className}/>;
+    }
     // Presentation only: retain the authored album/audio source markup and records.
     if(node.tag==='section'&&((route==='discography.html'&&cls.has('discography-hero'))||(route==='listen.html'&&cls.has('listen-hero')))){
       const title=descendants(node,n=>n.tag==='h1')[0];

@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {archiveState,searchRecords} from './search.mjs';
 import {imageProps} from './image-props.mjs';
+import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
 
 export function SearchArchive({catalog,dimensions={}}) {
   const [state,setState]=useState({query:'',category:'all',sort:'category'});
@@ -46,6 +47,7 @@ export function SearchArchive({catalog,dimensions={}}) {
       <h1 className="section-title">Find your NIGHT.</h1>
       <p className="search-scope">앨범·공연·멤버·콘텐츠 등 {catalog.records.length}개 아카이브 항목을 검색합니다. 개별 사진 검색은 제공하지 않습니다.</p>
       <p className="section-desc">사진은 갤러리에서, 자체 콘텐츠와 인터뷰는 콘텐츠에서 바로 찾아보세요.</p>
+      <ArchiveHubTabs current="archive"/>
       <div className="archive-shortcuts"><a href="gallery.html">GALLERY ↗</a><a href="contents.html">CONTENTS ↗</a><a href="discography.html">DISCOGRAPHY ↗</a><a href="listen.html">LISTEN ↗</a><a href="fanclub.html">LUNA ↗</a><a href="notice.html">NOTICE ↗</a></div>
     </div></section>
     <section className="section-tight"><div className="container">

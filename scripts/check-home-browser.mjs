@@ -172,6 +172,63 @@ try {
   await delay(500);
   await screenshot('night-music-listen-expanded-mobile');
   console.log('NIGHT Music: original title tracks and albums preserved, FEVER year and tracklist disclosures, cross-link, native dark players and mobile rendering verified.');
+  // ARCHIVE hubs: preserve the original disclosure and search controls.
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1350,deviceScaleFactor:1,mobile:false});
+  await navigate('/history.html');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'History');
+  assert.equal(await evalPage('document.querySelectorAll(".history-timeline .year-folder").length'),9);
+  assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
+  await screenshot('night-archive-history-desktop');
+  await click('.history-timeline .year-folder > summary');
+  await until(()=>evalPage('document.querySelector("#history-2031").getBoundingClientRect().height>0'),'2031 timeline opens');
+  assert.equal(await evalPage('Boolean(document.querySelector("#history-2031 a[href=\\\"fever-2031.html\\\"]"))'),true);
+  assert.equal(await evalPage('Boolean(document.querySelector("#history-2031 a[href=\\\"luna9.html\\\"]"))'),true);
+  await evalPage('document.getElementById("history-2031").scrollIntoView({block:"start",behavior:"instant"}); true');
+  await delay(400);
+  await screenshot('night-archive-history-expanded-desktop');
+  await navigate('/gallery.html');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Gallery');
+  assert.equal(await evalPage('document.querySelectorAll("#gallery-photo-grid .gallery-item").length'),64);
+  await until(()=>evalPage('document.querySelector(".archive-visual-pair img").naturalWidth===1536'),'original gallery visual');
+  await screenshot('night-archive-gallery-desktop');
+  await click('[data-collection-filter="visual"]');
+  await until(()=>evalPage('document.querySelector("[data-collection-filter=visual]").getAttribute("aria-pressed")==="true" && document.querySelector("[data-collection-group=visual]").getBoundingClientRect().height>0'),'gallery collection filter');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("[data-collection-filter=visual]")).backgroundColor'),'rgb(36, 35, 44)');
+  await evalPage('document.getElementById("gallery-collections").scrollIntoView({block:"start",behavior:"instant"}); true');
+  await delay(500);
+  await screenshot('night-archive-gallery-filter-desktop');
+  await click('[data-member-filter="ihwan"]');
+  await until(()=>evalPage('document.querySelector("[data-member-filter=ihwan]").getAttribute("aria-pressed")==="true" && document.querySelector("#gallery-photo-grid .gallery-item:not([hidden])").getBoundingClientRect().height>0'),'gallery member filter');
+  await click('#gallery-photo-grid .gallery-item:not([hidden])');
+  await until(()=>evalPage('document.getElementById("galleryLightbox").classList.contains("is-open") && document.querySelector("#galleryLightbox .lightbox-image").naturalWidth>0'),'gallery full image opens');
+  await click('#galleryLightbox .lightbox-close');
+  await until(()=>evalPage('!document.getElementById("galleryLightbox").classList.contains("is-open")'),'gallery full image closes');
+  await navigate('/contents.html');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Beyond the Stage.');
+  await until(()=>evalPage('!document.querySelector("[data-content-filter=daily]").disabled'),'contents filter ready');
+  await click('[data-content-filter="daily"]');
+  await until(()=>evalPage('document.querySelector("[data-content-filter=daily]").getAttribute("aria-pressed")==="true" && document.querySelector("#contents-grid .content-card:not([hidden])").getBoundingClientRect().height>0'),'contents daily filter');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector("[data-content-filter=daily]")).backgroundColor'),'rgb(36, 35, 44)');
+  await screenshot('night-archive-contents-desktop');
+  await cdp('Page.navigate',{url:origin+'/archive.html?q=FEVER'});
+  await until(()=>evalPage('document.readyState==="complete" && location.pathname==="/archive.html" && document.querySelector("#archive-query").value==="FEVER" && document.querySelector("#archive-grid").dataset.folded==="false"'),'archive search FEVER');
+  assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+  assert.equal(await evalPage('!!document.querySelector("#archive-grid a[href=\\\"fever-2031.html\\\"]")'),true);
+  assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
+  await delay(500);
+  await screenshot('night-archive-search-desktop');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1250,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1250});
+  for(const [path,file] of [['/history.html','night-archive-history-mobile'],['/gallery.html','night-archive-gallery-mobile'],['/contents.html','night-archive-contents-mobile'],['/archive.html','night-archive-search-mobile']]){
+    await navigate(path);
+    assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+    assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
+    await screenshot(file);
+  }
+  console.log('NIGHT Archive: nine year-groups, 64 existing rendered photo buttons and collection filters, content filtering, FEVER search and four mobile layouts verified.');
+
 
 
 }finally{
