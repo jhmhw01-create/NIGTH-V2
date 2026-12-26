@@ -210,23 +210,20 @@ body[data-night-surface="home"] .hero .btn:not(.secondary),
 body[data-night-surface="home"] .home-release-feature .btn:not(.secondary) {
   background:#d9d6e0;color:#111116;border-color:#d9d6e0;
 }
-body[data-night-surface="home"] :is(.hero,.home-release-feature) .btn:hover{border-color:#fff;box-shadow:none}
+body[data-night-surface="home"] .hero .btn:hover,body[data-night-surface="home"] .home-release-feature .btn:hover{border-color:#fff;box-shadow:none}
 body[data-night-surface="home"] .home-release-feature {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(24px,4vw,70px);
-  margin-top:clamp(24px,4vw,56px);padding:clamp(20px,3vw,44px);border:1px solid var(--line);
-  background:linear-gradient(135deg,#16151c,#0b0b0f);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:12px;padding:6px 0 12px;border:0;border-bottom:1px solid var(--line);background:transparent;
 }
-body[data-night-surface="home"] .home-release-feature:not(:has(.home-release-image)){grid-template-columns:1fr}
-body[data-night-surface="home"] .home-release-copy h2{font:400 clamp(52px,7.5vw,106px)/.95 Georgia,"Times New Roman",serif;color:var(--silver);letter-spacing:-.035em;margin:16px 0}
-body[data-night-surface="home"] .home-release-track{font-size:clamp(18px,2.3vw,30px);color:var(--text);letter-spacing:.1em;margin:0}
-body[data-night-surface="home"] .home-release-subtitle{font-size:13px;letter-spacing:.17em;color:var(--muted);margin:10px 0 20px}
-body[data-night-surface="home"] .home-release-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
-body[data-night-surface="home"] .home-release-image{display:block;min-width:0}
-body[data-night-surface="home"] .home-release-image img{width:100%;height:auto;object-fit:contain}
+body[data-night-surface="home"] .home-release-feature .home-release-identity{gap:14px;min-height:44px;flex-wrap:wrap}
+body[data-night-surface="home"] .home-release-feature .home-release-identity strong{font:400 clamp(24px,3.2vw,38px)/1 Georgia,"Times New Roman",serif;color:var(--silver)}
+body[data-night-surface="home"] .home-release-feature .home-release-identity span{color:var(--muted);font-size:12px}
+body[data-night-surface="home"] .home-release-actions{display:flex;gap:8px;flex-wrap:wrap}
+body[data-night-surface="home"] .home-release-feature .btn {font-size:11px;letter-spacing:.05em;padding:7px 12px;min-height:44px}
 body[data-night-surface="home"] .section-kicker{font-size:12px;color:var(--muted)}
 body[data-night-surface="home"] .section-desc{font-size:14px}
 body[data-night-surface="home"] .home-books small{color:var(--silver)}
-body[data-night-surface="home"] .home-books :is(a:hover,a:focus-visible){color:var(--silver);border-color:currentColor}
+body[data-night-surface="home"] .home-books a:hover,body[data-night-surface="home"] .home-books a:focus-visible{color:var(--silver);border-color:currentColor}
 body[data-night-surface="home"] #members{scroll-margin-top:90px}
 @media(max-width:860px){
   body[data-night-surface="home"] .hero{margin-top:16px}
@@ -234,8 +231,7 @@ body[data-night-surface="home"] #members{scroll-margin-top:90px}
   body[data-night-surface="home"] .hero-content>*{grid-column:auto;grid-row:auto}
   body[data-night-surface="home"] .hero-title{font-size:clamp(58px,14vw,108px);margin:0 0 16px}
   body[data-night-surface="home"] .hero-debut{margin:0 0 12px}
-  body[data-night-surface="home"] .home-release-feature{grid-template-columns:1fr;gap:24px}
-  body[data-night-surface="home"] .home-release-image{grid-row:1}
+  body[data-night-surface="home"] .home-release-feature{gap:8px}
 }
 @media(max-width:600px){
   body[data-night-surface="home"] .hero-content{padding:20px 16px}
@@ -243,5 +239,5 @@ body[data-night-surface="home"] #members{scroll-margin-top:90px}
   body[data-night-surface="home"] .hero .btn,body[data-night-surface="home"] .home-release-feature .btn{padding:9px 13px;font-size:11px}
   body[data-night-surface="home"] .hero-copy{font-size:14px}
   body[data-night-surface="home"] .hero-content .eyebrow,body[data-night-surface="home"] .hero-debut{font-size:11px}
-  body[data-night-surface="home"] .home-release-feature{padding:16px}
+  body[data-night-surface="home"] .home-release-feature{padding:6px 0 12px}
 }
