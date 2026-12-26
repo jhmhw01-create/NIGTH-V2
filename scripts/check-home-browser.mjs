@@ -36,6 +36,8 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(27, 26, 34)');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).color'),'rgb(239, 237, 243)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).backgroundColor'),'rgb(27, 26, 34)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).color'),'rgb(239, 237, 243)');
   const heroAction=await evalPage('(()=>{const r=document.querySelector(".hero .cta-row .btn:not(.secondary)").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
   await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...heroAction});
   await until(()=>evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor==="rgb(41, 40, 48)"'),'desktop hero dark hover');
@@ -63,6 +65,7 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on mobile');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".hero .cta-row .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
+  assert.equal(await evalPage('getComputedStyle(document.querySelector(".home-release-actions .btn:not(.secondary)")).backgroundColor'),'rgb(217, 214, 224)');
   await screenshot('night-home-mobile');
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="true" && document.querySelector("#night-main-content").inert'),'mobile menu opening');
