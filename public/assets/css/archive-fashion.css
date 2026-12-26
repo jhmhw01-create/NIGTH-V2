@@ -61,3 +61,53 @@ body.archive-explorer #archive-filters button::after{content:"↓";margin-left:a
 body.archive-explorer #archive-filters button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 @media(max-width:600px){body.archive-explorer #archive-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}body.archive-explorer #archive-filters button{font-size:12px;padding:10px 8px;word-break:keep-all;white-space:normal}}
 body.archive-explorer .archive-close{background:none;color:inherit;border:none;min-height:44px;text-decoration:underline;cursor:pointer}
+
+/* NIGHT ARCHIVE SEARCH: consistent with the three archive hubs. */
+body.archive-explorer{
+  --bg:#09090c;--bg-soft:#111116;--text:#efedf1;--silver:#d9d6e0;
+  --muted:#b6b3bf;--purple-soft:#b7aec7;--purple:#817b94;--line:rgba(217,214,224,.20);
+  --glow:none;background:var(--bg);color:var(--text);color-scheme:dark;
+}
+body.archive-explorer .site-header{background:rgba(9,9,12,.97);border-color:var(--line)}
+body.archive-explorer .archive-intro{padding:clamp(24px,3.8vw,52px) 0 22px}
+body.archive-explorer .archive-intro .section-kicker{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+body.archive-explorer .archive-intro .section-title{font-size:clamp(46px,6.2vw,90px);color:var(--text)}
+body.archive-explorer .archive-page-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+body.archive-explorer .archive-page-tabs a,body.archive-explorer .archive-shortcuts a{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+  border:1px solid #625e6d;border-radius:2px;background:#111116;color:#dbd8e3;
+  padding:9px 13px;font-size:12px;letter-spacing:.06em;text-decoration:none;
+}
+body.archive-explorer .archive-page-tabs a[aria-current="page"]{background:#24232c;color:#f0edf5;border-color:#a39daf}
+body.archive-explorer .archive-page-tabs a:hover,body.archive-explorer .archive-shortcuts a:hover{background:#292830;color:#f0edf5;border-color:#aba7b5}
+body.archive-explorer .archive-shortcuts{gap:8px;margin-top:16px}
+body.archive-explorer #archive-search-form{padding:22px;border:1px solid var(--line);background:#111116}
+body.archive-explorer .archive-search-row{gap:12px;align-items:center}
+body.archive-explorer .archive-search-row input{
+  min-width:0;background:#0b0b10;color:#efedf1;border:1px solid #625e6d;border-radius:2px;padding:12px 16px;font-size:17px;min-height:54px;
+}
+body.archive-explorer.archive-explorer .archive-search-row button,body.archive-explorer.archive-explorer .search-suggestions button,body.archive-explorer.archive-explorer #archive-more{
+  background:#111116;border:1px solid #625e6d;border-radius:2px;color:#dbd8e3;min-height:44px;padding:9px 14px;
+}
+body.archive-explorer.archive-explorer .archive-search-row button:hover,body.archive-explorer.archive-explorer .search-suggestions button:hover,body.archive-explorer.archive-explorer #archive-more:hover{background:#292830;color:#f0edf5;border-color:#aba7b5}
+body.archive-explorer .search-suggestions{gap:8px;margin:18px 0 24px}
+body.archive-explorer .search-suggestions>span{font-size:12px;color:var(--muted)}
+body.archive-explorer #archive-filters{gap:10px}
+body.archive-explorer #archive-filters button{background:#111116;color:var(--muted);border:1px solid #625e6d;border-radius:2px;padding:12px 14px}
+body.archive-explorer #archive-filters button[aria-pressed=true]{background:#24232c;color:#f0edf5;border-color:#a39daf}
+body.archive-explorer #archive-filters button:hover{background:#292830;color:#f0edf5;border-color:#aba7b5}
+body.archive-explorer #archive-sort{background:#111116;border:1px solid #625e6d;border-radius:2px;color:#dbd8e3;padding:8px 12px;min-height:44px;color-scheme:dark}
+body.archive-explorer .archive-result-card{background:#111116;border:1px solid var(--line);padding:14px;gap:20px;align-items:start}
+body.archive-explorer .archive-result-card:hover{background:#1b1a22;border-color:#a39daf}
+body.archive-explorer .archive-result-image{background:#0b0b10;border:1px solid #d9d6e016}
+body.archive-explorer .archive-result-image img{object-fit:contain;filter:none;opacity:1}
+body.archive-explorer .site-footer{background:#09090c;border-top-color:var(--line)}
+@media(max-width:600px){
+  body.archive-explorer #archive-search-form{padding:14px}
+  body.archive-explorer .archive-search-row{gap:8px}
+  body.archive-explorer .archive-search-row input{font-size:15px;padding:10px 8px}
+  body.archive-explorer.archive-explorer .archive-search-row button{padding:8px 10px}
+  body.archive-explorer .archive-page-tabs a,body.archive-explorer .archive-shortcuts a{padding:9px 11px;font-size:11px}
+  body.archive-explorer #archive-filters button{padding:10px 8px;font-size:12px}
+  body.archive-explorer .archive-result-card{padding:12px;gap:12px}
+}

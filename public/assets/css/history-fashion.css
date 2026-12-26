@@ -54,3 +54,61 @@ body:has(.history-section) .year-folder [id]{scroll-margin-top:110px}
   body:has(.history-section) .year-folder>summary{grid-template-columns:1fr auto 22px;gap:8px 12px;padding:16px 6px}
   body:has(.history-section) .year-folder>summary span{grid-row:2;grid-column:1/-1;font-size:11px}
 }
+
+/* NIGHT ARCHIVE: official black/silver family; all original content and controls remain. */
+body:has(.history-section){
+  --bg:#09090c;--bg-soft:#111116;--text:#efedf1;--silver:#d9d6e0;
+  --muted:#b6b3bf;--purple-soft:#b7aec7;--purple:#817b94;--line:rgba(217,214,224,.20);
+  --glow:none;background:var(--bg);color:var(--text);color-scheme:dark;
+}
+body:has(.history-section) .site-header{background:rgba(9,9,12,.97);border-color:var(--line)}
+body:has(.history-section) .history-hero.archive-hub-hero{min-height:0;padding:clamp(28px,4vw,56px) 0;border-bottom:1px solid var(--line);background:none}
+body:has(.history-section) .archive-hub-grid{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(24px,4.5vw,72px);align-items:center;
+}
+body:has(.history-section) .archive-hub-copy{min-width:0;padding:8px 0}
+body:has(.history-section) .archive-hub-copy .section-kicker,body:has(.history-section) .archive-hub-feature>.section-kicker{color:var(--muted);font-size:12px;letter-spacing:.14em}
+body:has(.history-section) .archive-hub-copy h1.section-title{font:400 clamp(46px,6.2vw,90px)/1.07 Georgia,serif;letter-spacing:-.035em;color:var(--text);margin:16px 0 22px;overflow-wrap:anywhere}
+body:has(.history-section) .archive-hub-copy .section-desc{font-size:16px;line-height:1.85;color:var(--muted);max-width:620px;word-break:keep-all;margin:0}
+body:has(.history-section) .archive-page-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+body:has(.history-section) .archive-page-tabs a,body:has(.history-section) .archive-hub-actions a,body:has(.history-section) .archive-hub-direct{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;
+  background:#111116;color:#dbd8e3;border:1px solid #625e6d;border-radius:2px;
+  padding:10px 14px;font-size:12px;line-height:1.4;letter-spacing:.06em;text-decoration:none;box-shadow:none;
+}
+body:has(.history-section) .archive-page-tabs a[aria-current="page"]{background:#24232c;color:#f0edf5;border-color:#a39daf}
+body:has(.history-section) .archive-page-tabs a:hover,body:has(.history-section) .archive-hub-actions a:hover,body:has(.history-section) .archive-hub-direct:hover{background:#292830;color:#f0edf5;border-color:#aba7b5}
+body:has(.history-section) .archive-hub-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+body:has(.history-section) .archive-hub-direct{margin-top:16px}
+body:has(.history-section) .archive-hub-feature{background:#111116;border:1px solid var(--line);padding:clamp(18px,2.4vw,32px);min-width:0}
+body:has(.history-section) .archive-hub-feature h2{font:400 clamp(32px,3.6vw,54px)/1.12 Georgia,serif;color:var(--silver);margin:10px 0 20px;letter-spacing:-.025em}
+body:has(.history-section) .archive-hub-feature>a{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--line);padding:14px 0;text-decoration:none}
+body:has(.history-section) .archive-hub-feature>a small{color:var(--muted);font-size:11px;letter-spacing:.1em;line-height:1.5}
+body:has(.history-section) .archive-hub-feature>a strong{font:400 clamp(16px,1.65vw,24px)/1.25 Georgia,serif;color:var(--text)}
+body:has(.history-section) .archive-hub-feature>a:hover strong{color:#fff}
+body:has(.history-section) .site-footer{background:#09090c;color:var(--muted);border-top-color:var(--line)}
+body:has(.history-section) .catalog-query input{background:#111116;border:1px solid #625e6d;color:var(--text);padding:9px 12px;border-radius:2px;min-height:44px}
+body:has(.history-section) .catalog-query button{color:#d9d6e0}
+@media(max-width:860px){
+  body:has(.history-section) .archive-hub-grid{grid-template-columns:1fr;gap:24px}
+  body:has(.history-section) .archive-hub-copy{padding:0}
+  body:has(.history-section) .archive-page-tabs{margin-top:20px}
+}
+@media(max-width:540px){
+  body:has(.history-section) .archive-hub-copy h1.section-title{font-size:clamp(40px,11vw,60px)}
+  body:has(.history-section) .archive-hub-copy .section-desc{font-size:14px}
+  body:has(.history-section) .archive-page-tabs a,body:has(.history-section) .archive-hub-actions a,body:has(.history-section) .archive-hub-direct{font-size:11px;padding:9px 12px}
+}
+
+body:has(.history-section) .year-guide{padding:24px 0}
+body:has(.history-section) .year-folder>summary{background:#101015;color:var(--silver);padding:20px 14px}
+body:has(.history-section) .year-folder>summary strong{color:var(--text)}
+body:has(.history-section) .year-folder>summary span,body:has(.history-section) .year-folder>summary small{color:var(--muted)}
+body:has(.history-section) .year-folder[open]>summary,body:has(.history-section) .year-folder>summary:hover{background:#24232c;color:#f0edf5}
+body:has(.history-section) .history-year{background:#111116;padding:30px 20px 42px;border:1px solid var(--line);border-top:0;grid-template-columns:130px minmax(0,1fr);gap:28px}
+body:has(.history-section) .history-event small{color:#c1bbcc}
+body:has(.history-section) .history-event h3{color:var(--text)}
+body:has(.history-section) .history-event a{color:#dedbe6}
+@media(max-width:860px){body:has(.history-section) .history-year{grid-template-columns:1fr;gap:16px;padding:20px 12px}}
+@media(max-width:680px){body:has(.history-section) .year-folder>summary{padding:16px 10px}}
