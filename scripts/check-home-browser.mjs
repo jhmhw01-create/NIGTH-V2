@@ -31,6 +31,7 @@ try {
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
   await navigate('/index.html');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'NIGHT');
+  await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on home and header');
   assert.equal(await evalPage('document.querySelectorAll("#night-navigation a").length'),11);
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
   await screenshot('night-home-desktop');
@@ -46,6 +47,7 @@ try {
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:844});
   await navigate('/index.html');
   assert.equal(await evalPage('document.documentElement.scrollWidth <= innerWidth'),true);
+  await until(()=>evalPage('document.querySelector(".hero-official-logo").naturalWidth===2048 && document.querySelector(".night-brand-logo img").naturalWidth===2048'),'original logo loaded on mobile');
   await screenshot('night-home-mobile');
   await click('.menu-toggle');
   await until(()=>evalPage('document.querySelector(".menu-toggle").getAttribute("aria-expanded")==="true" && document.querySelector("#night-main-content").inert'),'mobile menu opening');

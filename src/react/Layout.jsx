@@ -60,7 +60,7 @@ export function Header({activeNav = 'HOME'}) {
       onClick={()=>{setOpen(false);closeGroups()}}>{label}</a>;
   };
   return <header ref={header} className="site-header"><nav className="nav container" aria-label="주 메뉴">
-    <a className="brand" href="index.html">N<span>I</span>GHT</a>
+    <a className="brand night-brand-logo" href="index.html" aria-label="NIGHT 공식 홈페이지"><img src="assets/images/branding/NIGHT_OFFICIAL_LOGO_VER2_ORIGINAL_SILVER.png" width="2048" height="682" alt="NIGHT" loading="lazy" decoding="async"/></a>
     <button ref={toggle} className="menu-toggle" type="button" aria-label={open ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={open} aria-controls="night-navigation" onClick={() => {if(open)closeGroups();setOpen(!open)}}>{open?'×':'☰'}</button>
     <div ref={menu} id="night-navigation" className={'nav-links night-grouped-nav' + (open ? ' open' : '')}>
       {menuSections.map(({label,names}) => names.length===1 ? linkFor(names[0]) :

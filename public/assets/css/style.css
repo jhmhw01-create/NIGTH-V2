@@ -939,3 +939,9 @@ a.gallery-item{
   .site-header .nav #night-navigation .night-nav-dropdown a {min-height:44px;padding:9px 0}
 }
 @media(prefers-reduced-motion:reduce){.site-header .nav #night-navigation .night-nav-chevron{transition:none}}
+
+/* Original official NIGHT silver wordmark. Preserve its transparent canvas and aspect ratio. */
+.site-header .nav .night-brand-logo{display:flex;align-items:center;flex:0 0 auto;width:clamp(142px,15vw,190px);min-height:44px;line-height:1}
+.site-header .nav .night-brand-logo img{display:block;width:100%;height:auto;aspect-ratio:2048/682;object-fit:contain;filter:none}
+@media(max-width:980px){.site-header .nav .night-brand-logo{width:156px}}
+@media(max-width:600px){.site-header .nav .night-brand-logo{width:145px}}
