@@ -126,3 +126,78 @@ body[data-night-listen] .listen-album-link{display:inline-flex;min-height:44px;a
 body[data-night-listen] .listen-album-link:hover{background:#292830;color:#f0edf5;border-color:#aba7b5}
 body[data-night-listen] .listen-jump-nav.music-feature-actions{border:0;padding:0;gap:8px;margin-top:18px}
 @media(max-width:540px){body[data-night-listen] .listen-card{grid-template-columns:1fr;gap:9px;padding:16px 12px}body[data-night-listen] .listen-number{font-size:20px}}
+
+/* NIGHT V3 / MUSIC: campaign editorial frame, recent artwork and direct catalog access. */
+body[data-night-listen] .music-hero{padding:24px 0 28px;border-bottom:0}
+body[data-night-listen] .music-hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"feature intro";gap:0;align-items:stretch}
+body[data-night-listen] .music-feature{grid-area:feature;background:#111116;border:1px solid #3b3945}
+body[data-night-listen] .music-feature-image{background:#09090d}
+body[data-night-listen] .music-feature-image img{width:100%;height:auto;max-height:450px;object-fit:contain}
+body[data-night-listen] .music-feature-copy{padding:24px 26px;border-top:1px solid #3b3945}
+body[data-night-listen] .music-feature-copy .section-kicker{color:#c0b2e1}
+body[data-night-listen] .music-feature-copy h2{font-size:clamp(34px,4.8vw,68px);margin:10px 0 8px;color:#f0edf6}
+body[data-night-listen] .music-feature-copy p{color:#c2bcd0}
+body[data-night-listen] .music-hero-copy{grid-area:intro;display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4vw,60px);background:linear-gradient(145deg,#171620,#101015 60%,#0d0d12);border:1px solid #3b3945;border-left:0}
+body[data-night-listen] .v3-music-kicker{margin:0 0 18px;color:#c0b2e1;font-size:10px;letter-spacing:.17em}
+body[data-night-listen] .music-hero-copy .section-title{font-size:clamp(44px,5.4vw,78px);margin:12px 0 20px}
+body[data-night-listen] .v3-music-line{font:400 clamp(22px,2.7vw,39px)/1.12 Georgia,serif;color:#eee9f7;border-top:1px solid #464352;margin:0 0 14px;padding-top:18px;letter-spacing:-.02em;overflow-wrap:anywhere}
+body[data-night-listen] .music-page-tabs a[aria-current="page"]{background:#24202f;border-color:#aa9bd0;color:#f2eafb}
+body[data-night-listen] .music-feature-actions a:first-child{background:#211d2d;border-color:#81739f;color:#eee8f8}
+body[data-night-listen] .v3-music-shelf{padding:22px 0 28px;border-top:1px solid #3b3945;border-bottom:1px solid #3b3945}
+body[data-night-listen] .v3-music-shelf header{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:18px}
+body[data-night-listen] .v3-music-shelf header h2{font:400 clamp(28px,3.2vw,46px)/1.12 Georgia,serif;color:#f0edf6;margin:8px 0 0}
+body[data-night-listen] .v3-music-shelf header p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+body[data-night-listen] .v3-music-shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body[data-night-listen] .v3-music-shelf-card{min-width:0;background:#111116;border:1px solid #3b3945;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);align-items:center;text-decoration:none;overflow:hidden}
+body[data-night-listen] .v3-music-shelf-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#09090d}
+body[data-night-listen] .v3-music-shelf-card>div{padding:15px 13px;min-width:0}
+body[data-night-listen] .v3-music-shelf-card small{color:#b9add6;font-size:10px;letter-spacing:.08em}
+body[data-night-listen] .v3-music-shelf-card h3{font:400 clamp(18px,2.3vw,30px)/1.1 Georgia,serif;color:#eeeaf6;margin:8px 0;overflow-wrap:anywhere}
+body[data-night-listen] .v3-music-shelf-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+body[data-night-listen] .v3-music-shelf-card span{display:block;min-height:24px;font-size:9px;color:#cfc1ed;letter-spacing:.08em;margin-top:12px;line-height:1.5}
+body[data-night-listen] .v3-music-shelf-card:hover{background:#24202f;border-color:#a697c9}
+body[data-night-listen] .v3-music-quick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:start;gap:18px;padding:20px;background:#111116;border:1px solid #3b3945;margin:0 0 16px}
+body[data-night-listen] .v3-music-quick-query,.v3-music-quick-years{min-width:0}
+body[data-night-listen] .v3-music-quick-query label{display:block;color:#c1b3de;font-size:11px;letter-spacing:.15em;margin:0 0 12px}
+body[data-night-listen] .v3-music-quick-query>div:first-of-type{display:flex;gap:8px}
+body[data-night-listen] .v3-music-quick-query input{font:inherit;font-size:14px;min-width:0;flex:1;min-height:44px;padding:10px 12px;background:#15151b;border:1px solid #625e6d;color:#f0edf5;border-radius:2px}
+body[data-night-listen] .v3-music-quick-query button{font:inherit;border:1px solid #625e6d;background:#24232c;color:#e9e4f0;min-height:44px;padding:8px 13px;border-radius:2px;cursor:pointer;font-size:12px}
+body[data-night-listen] .v3-music-quick-query p,.v3-music-quick-years p{font-size:12px;color:var(--muted);line-height:1.65;margin:12px 0 0}
+body[data-night-listen] .v3-music-quick-years{border-left:1px solid #3b3945;padding-left:20px}
+body[data-night-listen] .v3-music-quick-years .section-kicker{color:#c1b3de}
+body[data-night-listen] .v3-music-quick-years nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+body[data-night-listen] .v3-music-quick-years a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #625e6d;padding:8px 12px;color:#e5dfef;background:#17151e;font:400 17px/1 Georgia,serif;text-decoration:none}
+body[data-night-listen] .v3-music-quick-years a:hover{background:#24232c;border-color:#a39daf;color:#fff}
+body[data-night-listen] .v3-music-results{margin-top:12px;border-top:1px solid #3b3945}
+body[data-night-listen] .v3-music-results a{display:grid;grid-template-columns:55px minmax(0,1fr) auto;gap:8px;min-height:44px;align-items:center;border-bottom:1px solid #3b3945;padding:9px 6px;color:var(--text)}
+body[data-night-listen] .v3-music-results a span{font-size:12px;color:#c0b4dd}
+body[data-night-listen] .v3-music-results a strong{font-size:13px;font-weight:400;overflow-wrap:anywhere}
+body[data-night-listen] .v3-music-results a:hover{background:#24202f}
+body[data-night-listen] .v3-music-more{margin-top:8px}
+body[data-night-listen] .v3-music-quick button:focus-visible,body[data-night-listen] .v3-music-quick input:focus-visible,body[data-night-listen] .v3-music-shelf-card:focus-visible{outline:2px solid #b6a5f1;outline-offset:2px}
+body[data-night-listen] .year-folder>summary{border-left:2px solid #484250;background:#111116}
+body[data-night-listen] .year-folder[open]>summary{border-left-color:#b6a5f1;background:#24202f}
+@media(max-width:1100px){body[data-night-listen] .v3-music-shelf-card{grid-template-columns:minmax(0,1fr)}body[data-night-listen] .v3-music-shelf-card img{aspect-ratio:16/10}}
+@media(max-width:860px){
+body[data-night-listen] .music-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "feature"}
+body[data-night-listen] .music-hero-copy{border-left:1px solid #3b3945;padding:22px}
+body[data-night-listen] .music-feature{border-top:0}
+body[data-night-listen] .v3-music-quick{grid-template-columns:minmax(0,1fr)}
+body[data-night-listen] .v3-music-quick-years{border-left:0;border-top:1px solid #3b3945;padding:14px 0 0}
+body[data-night-listen] .v3-music-shelf header{align-items:start;flex-direction:column;gap:8px}
+}
+@media(max-width:540px){
+body[data-night-listen] .music-hero-copy{padding:20px 16px}
+body[data-night-listen] .music-feature-copy{padding:18px 16px}
+body[data-night-listen] .v3-music-shelf-grid{gap:7px}
+body[data-night-listen] .v3-music-shelf-card>div{padding:8px 7px}
+body[data-night-listen] .v3-music-shelf-card h3{font-size:15px;overflow-wrap:anywhere}
+body[data-night-listen] .v3-music-shelf-card small,body[data-night-listen] .v3-music-shelf-card span{font-size:8px;letter-spacing:0}
+body[data-night-listen] .v3-music-shelf-card p{font-size:9px}
+body[data-night-listen] .v3-music-quick{padding:14px}
+body[data-night-listen] .v3-music-quick-years a{font-size:16px;padding:7px 10px}
+}
+
+body[data-night-listen] .listen-card{background:linear-gradient(145deg,#191622,#111116 60%);border-color:#4a445a}
+body[data-night-listen] .listen-number{color:#c5b7e1}
+body[data-night-listen] .listen-info audio{color-scheme:dark}

@@ -1,5 +1,6 @@
 import {catalogQuery} from './catalogQuery.mjs';
 import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
+import {V3MusicShelf,V3MusicQuickIndex} from './V3Music.jsx';
 import {v3ProfileFor,V3ProfileTabs,V3PersonalHighlights} from './V3Profile.jsx';
 import {createElement,useEffect,useRef,useState} from 'react';
 import {medleyClassName} from './medley.mjs';
@@ -128,8 +129,9 @@ function MusicHubHero({route,title,description,className}){
   const listen=route==='listen.html';
   return <section className={className+' music-hero'}><div className="container music-hero-grid">
     <div className="music-hero-copy reveal">
+      <p className="v3-music-kicker">{listen?'02 / TITLE TRACKS':'01 / RELEASE ARCHIVE'}</p>
       <span className="section-kicker">{listen?'NIGHT · TITLE TRACK ARCHIVE':'NIGHT · OFFICIAL MUSIC ARCHIVE'}</span>
-      <h1 className="section-title">{title}</h1><p className="section-desc">{description}</p>
+      <h1 className="section-title">{title}</h1><p className="v3-music-line">{listen?'THE SOUND OF EVERY NIGHT.':'EVERY ERA. ONE NIGHT.'}</p><p className="section-desc">{description}</p>
       <nav className="music-page-tabs" aria-label="MUSIC 바로가기">
         <a href="discography.html" aria-current={!listen?'page':undefined}>DISCOGRAPHY</a>
         <a href="listen.html" aria-current={listen?'page':undefined}>LISTEN</a>
@@ -141,8 +143,8 @@ function MusicHubHero({route,title,description,className}){
       <div className="music-feature-copy">
         <span className="section-kicker">{listen?'FEATURED TITLE TRACK · 2031.05.19':'FEATURED ALBUM · 2031.05.19'}</span>
         <h2 id={listen?'latest-track-title':'latest-album-title'}>{listen?'BAD MANNERS':'FEVER'}</h2>
-        <p>{listen?'FEVER · THE HOTEL SOUNDTRACK':'THE HOTEL SOUNDTRACK · BAD MANNERS'}</p>
-        {listen?<nav className="music-feature-actions listen-jump-nav" aria-label="최신 음원 바로가기"><a href="#bad-manners">LISTEN TO BAD MANNERS</a><a href="fever-2031.html#music-video">WATCH MV</a></nav>:<nav className="music-feature-actions" aria-label="FEVER 앨범 바로가기"><a href="fever-2031.html">ALBUM ARCHIVE</a><a href="listen.html#bad-manners">LISTEN</a></nav>}
+        <p>{listen?'FEVER · THE HOTEL SOUNDTRACK':'THE HOTEL SOUNDTRACK · BAD MANNERS · 8 TRACKS'}</p>
+        {listen?<nav className="music-feature-actions listen-jump-nav" aria-label="최신 음원 바로가기"><a href="#bad-manners">LISTEN TO BAD MANNERS</a><a href="fever-2031.html#music-video">WATCH MV</a></nav>:<nav className="music-feature-actions" aria-label="FEVER 앨범 바로가기"><a href="fever-2031.html">ALBUM ARCHIVE</a><a href="listen.html#bad-manners">LISTEN</a><a href="fever-2031.html#highlight-medley">HIGHLIGHT MEDLEY</a></nav>}
       </div>
     </article>
   </div></section>;
@@ -317,13 +319,14 @@ export function ArchivePage({route,nodes}) {
         const slug=album.toLowerCase().replaceAll(' ','-');
         const year=slug==='after-midnight'?'2022':releaseOrder(slug,date).year;
         if(!grouped.has(year))grouped.set(year,[]);
-        grouped.get(year).push({title:nodeText(descendants(card,n=>n.tag==='h2')[0]),card:children[i]});
+        const title=nodeText(descendants(card,n=>n.tag==='h2')[0]);
+        grouped.get(year).push({id:card.props.id,title,year,search:album+' '+title+' '+date,card:children[i]});
       });
       children=[...grouped].map(([year,tracks])=>
         <YearFolder key={year} label={year} kind="타이틀" count={tracks.length} unit="곡" preview={tracks.map(t=>t.title).join(' / ')}>
           {tracks.map(t=>t.card)}
         </YearFolder>);
-      return <div key={key} className="music-index-block"><MusicHubIndexHeading listen/>{createElement(node.tag,props,...children)}</div>;
+      return <div key={key} className="music-index-block"><V3MusicShelf listen/><MusicHubIndexHeading listen/><V3MusicQuickIndex listen records={[...grouped.values()].flat()}/>{createElement(node.tag,props,...children)}</div>;
     }
     if(route==='fanclub.html'&&node.tag==='section'){
       const sections={
@@ -370,7 +373,8 @@ export function ArchivePage({route,nodes}) {
             </section>
           </YearFolder>;
         })];
-      return <div key={key} className="music-index-block"><MusicHubIndexHeading/>{createElement(node.tag,props,...children)}</div>;
+      const records=[...groups].flatMap(([year,items])=>items.map(item=>{const heading=descendants(item,n=>n.tag==='h2'||n.tag==='h3')[0];return {id:item.props.id,title:heading?nodeText(heading):item.props.id,year,search:nodeText(item)};}));
+      return <div key={key} className="music-index-block"><V3MusicShelf/><MusicHubIndexHeading/><V3MusicQuickIndex records={records}/>{createElement(node.tag,props,...children)}</div>;
     }
     if(route==='discography.html'&&cls.has('discography-meta')){
       const title=node.children.find(n=>typeof n!=='string'&&nodeText(n).includes('TITLE TRACK'));

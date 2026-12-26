@@ -183,3 +183,20 @@ jobs:
             /tmp/night-profile-roster-mobile.png
             /tmp/night-profile-ihwan-mobile.png
             /tmp/night-v3-profile-ihwan-activities-mobile.png
+
+      - name: Upload V3 MUSIC review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-music-review
+          path: |
+            /tmp/night-music-discography-desktop.png
+            /tmp/night-v3-music-recent-desktop.png
+            /tmp/night-v3-music-search-desktop.png
+            /tmp/night-music-discography-expanded-desktop.png
+            /tmp/night-music-listen-desktop.png
+            /tmp/night-v3-listen-search-desktop.png
+            /tmp/night-v3-listen-search-player-desktop.png
+            /tmp/night-music-discography-mobile.png
+            /tmp/night-v3-music-recent-mobile.png
+            /tmp/night-music-listen-mobile.png
+            /tmp/night-music-listen-expanded-mobile.png
