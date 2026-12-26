@@ -42,20 +42,31 @@ export function SearchArchive({catalog,dimensions={}}) {
   const visible=results.slice(0,limit);
   const change=patch=>{if(patch.category!==undefined)setOpened(patch.category==='all'&&patch.sort===undefined);focusIndex.current=null;setState(previous=>({...previous,...patch}));setLimit(18);};
   return <main>
-    <section className="section archive-intro"><div className="container">
-      <span className="section-kicker">The Complete NIGHT Archive</span>
-      <h1 className="section-title">Find your NIGHT.</h1>
-      <p className="search-scope">앨범·공연·멤버·콘텐츠 등 {catalog.records.length}개 아카이브 항목을 검색합니다. 개별 사진 검색은 제공하지 않습니다.</p>
-      <p className="section-desc">사진은 갤러리에서, 자체 콘텐츠와 인터뷰는 콘텐츠에서 바로 찾아보세요.</p>
-      <ArchiveHubTabs current="archive"/>
-      <div className="archive-shortcuts"><a href="gallery.html">GALLERY ↗</a><a href="contents.html">CONTENTS ↗</a><a href="discography.html">DISCOGRAPHY ↗</a><a href="listen.html">LISTEN ↗</a><a href="fanclub.html">LUNA ↗</a><a href="notice.html">NOTICE ↗</a></div>
-    </div></section>
-    <section className="section-tight"><div className="container">
-      <form id="archive-search-form" role="search" onSubmit={event=>event.preventDefault()} onReset={event=>{event.preventDefault();change({query:'',category:'all',sort:'category'});}}>
+    <section className="section archive-intro v3-search-intro"><div className="container v3-search-grid">
+      <div className="v3-search-copy">
+        <span className="v3-archive-number">04 / COMPLETE ARCHIVE</span>
+        <span className="section-kicker">The Complete NIGHT Archive</span>
+        <h1 className="section-title">Find your NIGHT.</h1>
+        <p className="search-scope">앨범·공연·멤버·콘텐츠 등 {catalog.records.length}개 아카이브 항목을 검색합니다. 개별 사진 검색은 제공하지 않습니다.</p>
+        <p className="section-desc">사진은 갤러리에서, 자체 콘텐츠와 인터뷰는 콘텐츠에서 바로 찾아보세요.</p>
+        <ArchiveHubTabs current="archive"/>
+        <div className="archive-shortcuts"><a href="gallery.html">GALLERY ↗</a><a href="contents.html">CONTENTS ↗</a><a href="discography.html">DISCOGRAPHY ↗</a><a href="listen.html">LISTEN ↗</a><a href="fanclub.html">LUNA ↗</a><a href="notice.html">NOTICE ↗</a></div>
+      </div>
+      <aside className="v3-search-console" aria-label="NIGHT 통합 검색 도구">
+        <span className="section-kicker">SEARCH THE RECORDS</span><h2>{catalog.records.length} ARCHIVES.</h2>
+        <p>검색어를 입력하거나 바로 검색을 선택해 원하는 기록으로 이동하세요.</p>
+      <form id="archive-search-form" role="search" onSubmit={event=>{event.preventDefault();document.getElementById("archive-results")?.scrollIntoView({block:"start"});}} onReset={event=>{event.preventDefault();change({query:'',category:'all',sort:'category'});}}>
         <label htmlFor="archive-query">전체 아카이브 검색</label>
         <div className="archive-search-row"><input id="archive-query" type="search" placeholder="앨범, 멤버 이름 또는 콘텐츠" autoComplete="off" value={state.query} disabled={!ready} onChange={event=>change({query:event.target.value})}/><button type="reset" disabled={!ready}>초기화</button></div>
       </form>
       <div className="search-suggestions" role="group" aria-label="바로 검색"><span>바로 검색</span>{[...(catalog.suggestions??[]),'CODE NIGHT','월하야','LUNA','BEHIND','DOHA','WOOHYUN','JIWOO','IHWAN','TAEHOON'].map(query=><button key={query} type="button" disabled={!ready} onClick={()=>change({query,category:'all'})}>{query}</button>)}</div>
+
+        {expanded&&<p role="status" aria-live="polite">{results.length}개 기록 검색됨</p>}
+        <a className="v3-search-results-jump" href="#archive-results">VIEW RESULTS ↓</a>
+      </aside>
+    </div></section>
+    <section className="section-tight v3-archive-results" id="archive-results"><div className="container">
+      <div className="v3-results-heading"><div><span className="section-kicker">FILTER · EXPLORE</span><h2>Discover the archive.</h2></div><p>원하는 분류를 선택하면 해당 기록 목록을 펼쳐볼 수 있어요.</p></div>
       {(state.query.trim()||state.category!=='all')&&<div className="search-conditions" aria-label="선택한 검색 조건"><span>검색어: {state.query.trim()||'없음'}</span><span>분류: {state.category==='all'?'전체':catalog.labels[state.category]}</span><button type="button" onClick={()=>change({query:'',category:'all',sort:'category'})}>조건 모두 해제</button></div>}
       <div id="archive-filters" role="group" aria-label="아카이브 분류">{['all',...Object.keys(catalog.labels)].map(category=><button key={category} type="button" data-category={category} aria-pressed={expanded&&state.category===category} disabled={!ready} onClick={()=>change({category})}>{category==='all'?'전체':catalog.labels[category]} · {totals[category]??0}</button>)}</div>
       {!expanded&&<p role="status">분류를 선택하거나 검색어를 입력해 주세요.</p>}

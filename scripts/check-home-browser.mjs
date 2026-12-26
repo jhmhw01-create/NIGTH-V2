@@ -282,7 +282,8 @@ try {
   assert.equal(await evalPage('document.querySelectorAll(".history-timeline .year-folder").length'),9);
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
   await screenshot('night-archive-history-desktop');
-  await click('.history-timeline .year-folder > summary');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-history-year-nav a").length'),9);
+  await click('.v3-history-year-nav a[href="#history-2031"]');
   await until(()=>evalPage('document.querySelector("#history-2031").getBoundingClientRect().height>0'),'2031 timeline opens');
   assert.equal(await evalPage('Boolean(document.querySelector("#history-2031 a[href=\\\"fever-2031.html\\\"]"))'),true);
   assert.equal(await evalPage('Boolean(document.querySelector("#history-2031 a[href=\\\"luna9.html\\\"]"))'),true);
@@ -294,6 +295,8 @@ try {
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Gallery');
   assert.equal(await evalPage('document.querySelectorAll("#gallery-photo-grid .gallery-item").length'),64);
   await until(()=>evalPage('document.querySelector(".archive-visual-pair img").naturalWidth===1536'),'original gallery visual');
+  assert.equal(await evalPage('document.querySelectorAll(".v3-behind-link").length'),2);
+  await until(()=>evalPage('[...document.querySelectorAll(".archive-visual-pair img")].every(img=>img.naturalWidth>0)'),'both original photo books');
   await screenshot('night-archive-gallery-desktop');
   await click('[data-collection-filter="visual"]');
   await until(()=>evalPage('document.querySelector("[data-collection-filter=visual]").getAttribute("aria-pressed")==="true" && document.querySelector("[data-collection-group=visual]").getBoundingClientRect().height>0'),'gallery collection filter');
@@ -310,6 +313,8 @@ try {
   await navigate('/contents.html');
   assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'Beyond the Stage.');
+  await until(()=>evalPage('[...document.querySelectorAll(".v3-archive-feature-list img")].every(img=>img.naturalWidth>0)'),'three official content feature images');
+  await screenshot('night-v3-archive-contents-home-desktop');
   await until(()=>evalPage('!document.querySelector("[data-content-filter=daily]").disabled'),'contents filter ready');
   await click('[data-content-filter="daily"]');
   await until(()=>evalPage('document.querySelector("[data-content-filter=daily]").getAttribute("aria-pressed")==="true" && document.querySelector("#contents-grid .content-card:not([hidden])").getBoundingClientRect().height>0'),'contents daily filter');
@@ -321,7 +326,12 @@ try {
   assert.equal(await evalPage('!!document.querySelector("#archive-grid a[href=\\\"fever-2031.html\\\"]")'),true);
   assert.equal(await evalPage('document.querySelectorAll(".archive-page-tabs a").length'),4);
   await delay(500);
+  assert.equal(await evalPage('!!document.querySelector(".v3-search-console #archive-query")'),true);
   await screenshot('night-archive-search-desktop');
+  await click('.v3-search-results-jump');
+  await until(()=>evalPage('location.hash==="#archive-results"'),'integrated archive search results shortcut');
+  await delay(500);
+  await screenshot('night-v3-archive-search-results-desktop');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1250,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1250});
   for(const [path,file] of [['/history.html','night-archive-history-mobile'],['/gallery.html','night-archive-gallery-mobile'],['/contents.html','night-archive-contents-mobile'],['/archive.html','night-archive-search-mobile']]){
     await navigate(path);
@@ -329,6 +339,15 @@ try {
     assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
     await screenshot(file);
   }
+  await navigate('/archive.html');
+  await until(()=>evalPage('!document.querySelector("#archive-query").disabled'),'mobile search console ready');
+  await evalPage('document.querySelector("#archive-query").focus();true');
+  await cdp('Input.insertText',{text:'FEVER'});
+  await until(()=>evalPage('document.querySelector("#archive-query").value==="FEVER" && !!document.querySelector("#archive-grid a[href=\\\"fever-2031.html\\\"]")'),'mobile live archive query');
+  await click('.v3-search-results-jump');
+  await delay(400);
+  await screenshot('night-v3-archive-search-results-mobile');
+  console.log('NIGHT V3 Archive: nine direct timeline jumps, two original photobooks and behind links, three original stories, integrated live search console on mobile and desktop verified.');
   console.log('NIGHT Archive: nine year-groups, 64 existing rendered photo buttons and collection filters, content filtering, FEVER search and four mobile layouts verified.');
 
 

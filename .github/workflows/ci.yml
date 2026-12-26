@@ -200,3 +200,22 @@ jobs:
             /tmp/night-v3-music-recent-mobile.png
             /tmp/night-music-listen-mobile.png
             /tmp/night-music-listen-expanded-mobile.png
+
+      - name: Upload V3 ARCHIVE review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-archive-review
+          path: |
+            /tmp/night-archive-history-desktop.png
+            /tmp/night-archive-history-expanded-desktop.png
+            /tmp/night-archive-gallery-desktop.png
+            /tmp/night-archive-gallery-filter-desktop.png
+            /tmp/night-v3-archive-contents-home-desktop.png
+            /tmp/night-archive-contents-desktop.png
+            /tmp/night-archive-search-desktop.png
+            /tmp/night-v3-archive-search-results-desktop.png
+            /tmp/night-archive-history-mobile.png
+            /tmp/night-archive-gallery-mobile.png
+            /tmp/night-archive-contents-mobile.png
+            /tmp/night-archive-search-mobile.png
+            /tmp/night-v3-archive-search-results-mobile.png
