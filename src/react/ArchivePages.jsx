@@ -61,6 +61,36 @@ function profileSection(route,node){
 
 
 
+
+function CommunityHubHero({fanclub,description,quote,className}){
+  return <section className={className+' community-hub-hero'}><div className="container community-hub-grid">
+    <div className="community-hub-copy reveal">
+      <span className="section-kicker">{fanclub?'NIGHT · OFFICIAL FANCLUB':'NIGHT · OFFICIAL UPDATES'}</span>
+      {fanclub?<h1 className="community-logo-heading"><img src="assets/images/branding/LUNA_OFFICIAL_LOGO_PRIMARY_TRANSPARENT.png" alt="LUNA — NIGHT OFFICIAL FANCLUB" width="1254" height="1254" decoding="async"/></h1>:<h1 className="section-title">Notice</h1>}
+      <p className="section-desc">{description}</p>
+      {fanclub&&<p className="quote">{quote}</p>}
+      <nav className="community-hub-tabs" aria-label="공식 공지와 팬클럽 바로가기">
+        <a href="notice.html" aria-current={!fanclub?'page':undefined}>NOTICE</a><a href="fanclub.html" aria-current={fanclub?'page':undefined}>FANCLUB</a>
+      </nav>
+      {fanclub?<nav className="community-hub-actions" aria-label="팬클럽 아카이브 바로가기">
+        <a href="#membership">MEMBERSHIP</a><a href="#season-greetings">SEASON’S GREETINGS</a><a href="#with-luna-archive">WITH LUNA &amp; MORE</a>
+      </nav>:<a className="community-hub-direct" href="#notice-archive">EXPLORE NOTICES</a>}
+    </div>
+    {fanclub?<article className="community-feature luna-feature reveal">
+      <a href="luna9.html" className="community-feature-image"><img src="assets/images/luna9/36.webp" alt="LUNA 9기 NIGHT FLIGHT 공식 멤버십 키트" loading="lazy" decoding="async"/></a>
+      <div className="community-feature-copy">
+        <span className="section-kicker">LATEST MEMBERSHIP · 2031.11.20</span>
+        <h2>NIGHT FLIGHT</h2><p>Beyond the dawn, we fly together.</p>
+        <nav className="community-hub-actions" aria-label="LUNA 9기 바로가기"><a href="luna9.html">MEMBERSHIP KIT</a><a href="notice.html#luna9-recruitment">RECRUITMENT NOTICE</a></nav>
+      </div>
+    </article>:<aside className="community-feature notice-feature reveal" aria-label="최신 공식 소식">
+      <span className="section-kicker">LATEST UPDATES</span>
+      <a className="community-update" href="#luna9-recruitment"><small>2031.11.20 · FANCLUB</small><strong>LUNA 9TH · NIGHT FLIGHT</strong><span>NIGHT 공식 팬클럽 LUNA 9기 모집 안내 →</span></a>
+      <a className="community-update" href="#fever-2031-release"><small>2031.05.19 · RELEASE</small><strong>FEVER</strong><span>FEVER 발매 및 타이틀곡 〈Bad Manners〉 공개 →</span></a>
+    </aside>}
+  </div></section>;
+}
+
 function ArchiveHubHero({route,title,description,className}){
   const page=route.replace('.html','');
   const label=page==='history'?'NIGHT · OFFICIAL TIMELINE':page==='gallery'?'NIGHT · OFFICIAL VISUAL ARCHIVE':'NIGHT · OFFICIAL CONTENTS';
@@ -225,6 +255,16 @@ export function ArchivePage({route,nodes}) {
       props.className=[props.className,'night-house-photo-masonry'].filter(Boolean).join(' ');
     }
     const cls=classes(node);
+    if(node.tag==='section'&&((route==='notice.html'&&cls.has('notice-hero'))||(route==='fanclub.html'&&descendants(node,n=>n.tag==='h1').length))){
+      const description=descendants(node,n=>classes(n).has('section-desc'))[0];
+      const quote=descendants(node,n=>classes(n).has('quote'))[0];
+      return <CommunityHubHero key={key} fanclub={route==='fanclub.html'} description={nodeText(description)} quote={quote?nodeText(quote):''} className={props.className}/>;
+    }
+    if(route==='fanclub.html'&&node.tag==='img'&&props.src==='assets/images/luna9/LUNA_OFFICIAL_SYMBOL_TRANSPARENT.png'){
+      props.src='assets/images/branding/LUNA_OFFICIAL_SYMBOL_TRANSPARENT.png';
+      props.width=2048;props.height=2048;props.className='luna-official-symbol';
+    }
+    if(route==='notice.html'&&cls.has('notice-section'))props.id='notice-archive';
     if(node.tag==='section'&&((route==='history.html'&&cls.has('history-hero'))||(route==='gallery.html'&&cls.has('gallery-hero'))||(route==='contents.html'&&cls.has('contents-hero')))){
       const title=descendants(node,n=>n.tag==='h1')[0];
       const description=descendants(node,n=>classes(n).has('section-desc')||(route==='contents.html'&&n.tag==='p'&&!classes(n).has('eyebrow')))[0];

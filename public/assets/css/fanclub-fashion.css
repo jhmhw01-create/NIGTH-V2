@@ -97,3 +97,42 @@ body:has(.luna-membership-archive) .year-folder>summary strong{font-size:20px}
 body:has(.luna-membership-archive) .luna-fold .container{width:100%}
 body:has(.luna-membership-archive) .luna-fold:last-child{padding-bottom:60px}
 body:has(.luna-membership-archive) .luna-fold .year-folder>section{padding:32px 0}
+
+/* NIGHT V2 community refresh: scoped exclusively to this hub. */
+body:has(.luna-membership-archive){--bg:#09090c;--bg-soft:#111116;--text:#eeedf3;--muted:#b6b2c1;--silver:#e4e1ed;--purple-soft:#c1b6f6;--line:#34323e;background:#09090c;color:var(--text);color-scheme:dark}
+body:has(.luna-membership-archive) .site-header,body:has(.luna-membership-archive) .nav-links,body:has(.luna-membership-archive) .site-footer{background:#09090c;border-color:var(--line)}
+body:has(.luna-membership-archive) main>.community-hub-hero{padding:58px 0 40px;border-bottom:1px solid var(--line)}
+body:has(.luna-membership-archive) .community-hub-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:clamp(28px,6vw,96px);align-items:center}
+body:has(.luna-membership-archive) .community-hub-copy{min-width:0}
+body:has(.luna-membership-archive) .community-hub-copy .section-title{font:400 clamp(50px,7vw,98px)/1.08 Georgia,serif;color:var(--silver);letter-spacing:-.035em;margin:16px 0 20px}
+body:has(.luna-membership-archive) .community-hub-copy .section-desc{font-size:15px;line-height:1.9;max-width:570px;color:var(--muted)}
+body:has(.luna-membership-archive) .community-hub-tabs,body:has(.luna-membership-archive) .community-hub-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+body:has(.luna-membership-archive) :is(.community-hub-tabs a,.community-hub-actions a,.community-hub-direct){display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#15151b;border:1px solid #625e6d;color:#dbd8e3;border-radius:2px;padding:10px 14px;font-size:12px;letter-spacing:.06em;line-height:1.4;text-decoration:none;box-shadow:none}
+body:has(.luna-membership-archive) .community-hub-tabs a[aria-current=page],body:has(.luna-membership-archive) :is(.community-hub-tabs a,.community-hub-actions a,.community-hub-direct):hover{background:#24232c;border-color:#a39daf;color:#f0edf5}
+body:has(.luna-membership-archive) .community-hub-direct{margin-top:16px}
+body:has(.luna-membership-archive) .community-feature{min-width:0;background:#111116;border:1px solid var(--line);padding:clamp(18px,2.4vw,32px)}
+body:has(.luna-membership-archive) .community-feature h2{font:400 clamp(30px,4vw,52px)/1.1 Georgia,serif;color:var(--silver);margin:10px 0;letter-spacing:-.025em}
+body:has(.luna-membership-archive) .community-feature p{color:var(--muted);font:400 14px/1.65 Georgia,serif}
+body:has(.luna-membership-archive) .year-folder>summary{background:#101015;color:var(--silver);padding:20px 14px}
+body:has(.luna-membership-archive) .year-folder>summary strong{color:var(--text)}
+body:has(.luna-membership-archive) .year-folder>summary span,body:has(.luna-membership-archive) .year-folder>summary small{color:var(--muted)}
+body:has(.luna-membership-archive) .year-folder[open]>summary,body:has(.luna-membership-archive) .year-folder>summary:hover{background:#24232c;color:#f0edf5}
+@media(max-width:860px){body:has(.luna-membership-archive) .community-hub-grid{grid-template-columns:1fr;gap:24px}body:has(.luna-membership-archive) main>.community-hub-hero{padding:34px 0 32px}}
+@media(max-width:540px){body:has(.luna-membership-archive) .community-hub-copy .section-title{font-size:clamp(42px,11vw,62px)}body:has(.luna-membership-archive) :is(.community-hub-tabs a,.community-hub-actions a,.community-hub-direct){font-size:11px;padding:9px 12px}body:has(.luna-membership-archive) .year-folder>summary{padding:16px 10px}}
+
+body:has(.luna-membership-archive) .community-logo-heading{margin:0;line-height:0}
+body:has(.luna-membership-archive) .community-logo-heading img{width:min(340px,100%);height:auto;display:block;margin:-12px 0;object-fit:contain}
+body:has(.luna-membership-archive) .community-hub-copy .quote{color:#d2cbf1;font-size:clamp(17px,1.8vw,23px);margin:14px 0}
+body:has(.luna-membership-archive) .luna-feature{border-color:#514365;padding:0;overflow:hidden}
+body:has(.luna-membership-archive) .community-feature-image{display:block;background:#0c0b10}
+body:has(.luna-membership-archive) .community-feature-image img{width:100%;max-height:340px;object-fit:contain;display:block}
+body:has(.luna-membership-archive) .community-feature-copy{padding:clamp(18px,2.6vw,30px)}
+body:has(.luna-membership-archive) .community-feature .section-kicker{color:#c1b6f6}
+body:has(.luna-membership-archive) .community-feature .community-hub-actions a:first-child{border-color:#8170ba;background:#201b30;color:#eeeaf8}
+body:has(.luna-membership-archive) .luna-fold .year-folder>section{background:#111116;padding:30px clamp(12px,2vw,24px);border:1px solid var(--line);border-top:0}
+body:has(.luna-membership-archive) .luna-official-symbol{width:142px!important;height:auto;margin:0 auto 18px!important;object-fit:contain}
+body:has(.luna-membership-archive) .luna-archive-card,body:has(.luna-membership-archive) .bio-card{border-color:var(--line)}
+body:has(.luna-membership-archive) .lightstick-mode-list span{color:var(--silver);background:#18141f;border-color:#514365}
+body:has(.luna-membership-archive) .btn,body:has(.luna-membership-archive) .btn.secondary{background:#17141e;color:var(--silver);border:1px solid #625e6d;box-shadow:none}
+body:has(.luna-membership-archive) .btn:hover,body:has(.luna-membership-archive) .btn.secondary:hover{background:#24232c;color:#f0edf5}
+@media(max-width:540px){body:has(.luna-membership-archive) .community-logo-heading img{width:min(280px,100%);margin:-9px 0}body:has(.luna-membership-archive) .community-feature-image img{max-height:260px}}
