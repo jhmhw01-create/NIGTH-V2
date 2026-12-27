@@ -1,0 +1,32 @@
+{
+  "DOHA": {
+    "navy": "assets/images/signatures/navy/DOHA.png",
+    "white": "assets/images/signatures/white/DOHA.png",
+    "width": 216,
+    "height": 162
+  },
+  "WOOHYUN": {
+    "navy": "assets/images/signatures/navy/WOOHYUN.png",
+    "white": "assets/images/signatures/white/WOOHYUN.png",
+    "width": 225,
+    "height": 173
+  },
+  "JIWOO": {
+    "navy": "assets/images/signatures/navy/JIWOO.png",
+    "white": "assets/images/signatures/white/JIWOO.png",
+    "width": 244,
+    "height": 147
+  },
+  "IHWAN": {
+    "navy": "assets/images/signatures/navy/IHWAN.png",
+    "white": "assets/images/signatures/white/IHWAN.png",
+    "width": 217,
+    "height": 169
+  },
+  "TAEHOON": {
+    "navy": "assets/images/signatures/navy/TAEHOON.png",
+    "white": "assets/images/signatures/white/TAEHOON.png",
+    "width": 207,
+    "height": 173
+  }
+}

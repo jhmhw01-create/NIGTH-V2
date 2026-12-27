@@ -151,3 +151,9 @@ jobs:
             /tmp/night-community-notice-mobile.png
             /tmp/night-community-fanclub-mobile.png
             /tmp/night-community-membership-mobile.png
+
+      - name: Upload V2 member signature review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v2-signature-review
+          path: /tmp/night-v2-signature-*.png
