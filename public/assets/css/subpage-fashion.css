@@ -205,3 +205,11 @@ body[data-night-profile] .member-switch:hover strong{color:#fff}
   body[data-night-profile="member"] main .member-title{font-size:52px}
 }
 @media(prefers-reduced-motion:reduce){body[data-night-profile="group"] .about-night-member{transition:none}}
+
+/* Official member signatures, preserving V2's original profile structure and photography. */
+body[data-night-profile="member"] .member-signature{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+body[data-night-profile="member"] .member-signature figcaption{display:grid;gap:6px;min-width:0;color:var(--muted)}
+body[data-night-profile="member"] .member-signature figcaption span{font-size:10px;letter-spacing:.15em;line-height:1.5;overflow-wrap:anywhere}
+body[data-night-profile="member"] .member-signature figcaption strong{font:400 18px/1.2 Georgia,serif;color:var(--silver);letter-spacing:.045em}
+body[data-night-profile="member"] .member-signature img{display:block;object-fit:contain;object-position:center;width:min(43%,172px);height:112px;flex-shrink:0;max-width:100%}
+@media(max-width:480px){body[data-night-profile="member"] .member-signature{gap:12px;margin-top:18px;padding:10px 0}body[data-night-profile="member"] .member-signature img{width:min(48%,160px);height:105px}}
