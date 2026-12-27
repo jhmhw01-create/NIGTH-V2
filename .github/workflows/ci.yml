@@ -220,3 +220,20 @@ jobs:
             /tmp/night-archive-contents-mobile.png
             /tmp/night-archive-search-mobile.png
             /tmp/night-v3-archive-search-results-mobile.png
+
+      - name: Upload V3 NOTICE and FANCLUB review
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-v3-community-review
+          path: |
+            /tmp/night-community-notice-desktop.png
+            /tmp/night-community-notice-expanded-desktop.png
+            /tmp/night-v3-notice-search-desktop.png
+            /tmp/night-community-fanclub-desktop.png
+            /tmp/night-v3-luna-generations-desktop.png
+            /tmp/night-v3-luna-first-desktop.png
+            /tmp/night-community-membership-desktop.png
+            /tmp/night-community-notice-mobile.png
+            /tmp/night-community-fanclub-mobile.png
+            /tmp/night-v3-luna-generations-mobile.png
+            /tmp/night-community-membership-mobile.png

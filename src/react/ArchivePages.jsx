@@ -2,7 +2,7 @@ import {catalogQuery} from './catalogQuery.mjs';
 import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
 import {V3MusicShelf,V3MusicQuickIndex} from './V3Music.jsx';
 import {v3ProfileFor,V3ProfileTabs,V3PersonalHighlights} from './V3Profile.jsx';
-import {createElement,useEffect,useRef,useState} from 'react';
+import {createElement,Fragment,useEffect,useRef,useState} from 'react';
 import {medleyClassName} from './medley.mjs';
 import {FeverVideo} from './FeverVideo.jsx';
 import {NativeAudio} from './NativeAudio.jsx';
@@ -65,31 +65,53 @@ function profileSection(route,node){
 
 
 
+function lunaGenerationRecord(node){
+  const generation=descendants(node,n=>classes(n).has('luna-generation'))[0];
+  const number=generation?nodeText(generation).match(/LUNA\s+(\d+)/)?.[1]:undefined;
+  if(!number)return null;
+  const image=descendants(node,n=>n.tag==='img')[0];
+  const heading=descendants(node,n=>n.tag==='h3')[0];
+  return {number,id:node.props.id||'luna-generation-'+number,title:heading?nodeText(heading):'LUNA '+number,src:image?.props.src,alt:image?.props.alt||'LUNA '+number};
+}
+function V3LunaGenerationIndex({records}){
+  return <section className="v3-luna-index container" aria-labelledby="v3-luna-index-title">
+    <header><div><span className="section-kicker">LUNA · ALL GENERATIONS</span><h2 id="v3-luna-index-title">Every orbit.</h2></div><p>기수를 선택하면 해당 멤버십 기록을 펼쳐볼 수 있어요.</p></header>
+    <nav className="v3-luna-index-grid" aria-label="LUNA 멤버십 기수별 바로가기">{records.map(item=><a href={'#'+item.id} key={item.id}>
+      {item.src&&<img src={item.src} alt={item.alt} loading="lazy" decoding="async"/>}
+      <div><small>LUNA {item.number.padStart(2,'0')}</small><strong>{item.title}</strong></div>
+    </a>)}</nav>
+  </section>;
+}
 function CommunityHubHero({fanclub,description,quote,className}){
-  return <section className={className+' community-hub-hero'}><div className="container community-hub-grid">
+  return <section className={className+' community-hub-hero v3-community-hero'}><div className="container community-hub-grid">
     <div className="community-hub-copy reveal">
+      <span className="v3-community-number">{fanclub?'02 / OFFICIAL FANCLUB':'01 / OFFICIAL UPDATES'}</span>
       <span className="section-kicker">{fanclub?'NIGHT · OFFICIAL FANCLUB':'NIGHT · OFFICIAL UPDATES'}</span>
       {fanclub?<h1 className="community-logo-heading"><img src="assets/images/branding/LUNA_OFFICIAL_LOGO_PRIMARY_TRANSPARENT.png" alt="LUNA — NIGHT OFFICIAL FANCLUB" width="1254" height="1254" decoding="async"/></h1>:<h1 className="section-title">Notice</h1>}
+      <p className="v3-community-line">{fanclub?'UNDER THE SAME NIGHT.':'THE OFFICIAL RECORD.'}</p>
       <p className="section-desc">{description}</p>
       {fanclub&&<p className="quote">{quote}</p>}
       <nav className="community-hub-tabs" aria-label="공식 공지와 팬클럽 바로가기">
         <a href="notice.html" aria-current={!fanclub?'page':undefined}>NOTICE</a><a href="fanclub.html" aria-current={fanclub?'page':undefined}>FANCLUB</a>
       </nav>
       {fanclub?<nav className="community-hub-actions" aria-label="팬클럽 아카이브 바로가기">
-        <a href="#membership">MEMBERSHIP</a><a href="#season-greetings">SEASON’S GREETINGS</a><a href="#with-luna-archive">WITH LUNA &amp; MORE</a>
+        <a href="#membership">MEMBERSHIP</a><a href="#lightstick">MOONLIGHT</a><a href="#season-greetings">SEASON’S GREETINGS</a><a href="#with-luna-archive">WITH LUNA &amp; MORE</a>
       </nav>:<a className="community-hub-direct" href="#notice-archive">EXPLORE NOTICES</a>}
     </div>
     {fanclub?<article className="community-feature luna-feature reveal">
-      <a href="luna9.html" className="community-feature-image"><img src="assets/images/luna9/36.webp" alt="LUNA 9기 NIGHT FLIGHT 공식 멤버십 키트" loading="lazy" decoding="async"/></a>
+      <div className="v3-luna-edition-images">
+        <a href="luna9.html" className="community-feature-image"><img src="assets/images/luna9/36.webp" alt="LUNA 9기 NIGHT FLIGHT 공식 멤버십 키트" loading="lazy" decoding="async"/><span>MEMBERSHIP KIT ↗</span></a>
+        <a className="v3-luna-poster" href="notice.html#luna9-recruitment"><img src="assets/images/luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp" alt="LUNA 9기 NIGHT FLIGHT 모집 포스터" width="1024" height="1536" loading="lazy" decoding="async"/><span>OFFICIAL POSTER ↗</span></a>
+      </div>
       <div className="community-feature-copy">
         <span className="section-kicker">LATEST MEMBERSHIP · 2031.11.20</span>
         <h2>NIGHT FLIGHT</h2><p>Beyond the dawn, we fly together.</p>
         <nav className="community-hub-actions" aria-label="LUNA 9기 바로가기"><a href="luna9.html">MEMBERSHIP KIT</a><a href="notice.html#luna9-recruitment">RECRUITMENT NOTICE</a></nav>
       </div>
     </article>:<aside className="community-feature notice-feature reveal" aria-label="최신 공식 소식">
-      <span className="section-kicker">LATEST UPDATES</span>
-      <a className="community-update" href="#luna9-recruitment"><small>2031.11.20 · FANCLUB</small><strong>LUNA 9TH · NIGHT FLIGHT</strong><span>NIGHT 공식 팬클럽 LUNA 9기 모집 안내 →</span></a>
-      <a className="community-update" href="#fever-2031-release"><small>2031.05.19 · RELEASE</small><strong>FEVER</strong><span>FEVER 발매 및 타이틀곡 〈Bad Manners〉 공개 →</span></a>
+      <span className="section-kicker">LATEST UPDATES</span><h2 className="v3-notice-feature-title">Now announcing.</h2>
+      <a className="community-update v3-notice-update" href="#luna9-recruitment"><img src="assets/images/luna9/LUNA_9TH_NIGHT_FLIGHT_19_OFFICIAL_RECRUITMENT_POSTER.webp" alt="LUNA 9기 공식 모집 포스터" width="1024" height="1536" loading="lazy" decoding="async"/><div><small>2031.11.20 · FANCLUB</small><strong>LUNA 9TH · NIGHT FLIGHT</strong><span>NIGHT 공식 팬클럽 LUNA 9기 모집 안내 →</span></div></a>
+      <a className="community-update v3-notice-update" href="#fever-2031-release"><img src="assets/images/fever/008.webp" alt="FEVER 공식 앨범 이미지" width="1536" height="1024" loading="lazy" decoding="async"/><div><small>2031.05.19 · RELEASE</small><strong>FEVER</strong><span>FEVER 발매 및 타이틀곡 〈Bad Manners〉 공개 →</span></div></a>
     </aside>}
   </div></section>;
 }
@@ -215,7 +237,7 @@ export function ArchivePage({route,nodes}) {
   const contentCards=contents ? nodes.flatMap(n=>descendants(n,n=>classes(n).has('content-card'))) : [];
   const notices=notice ? nodes.flatMap(n=>descendants(n,n=>classes(n).has('notice-item'))) : [];
   const noticeRecord=node => ({category:node.props['data-notice-category'],year:nodeText(descendants(node,n=>n.tag==='time')[0]??'').slice(0,4)});
-  const visibleNotice=node => matchesNotice(noticeRecord(node),category,year);
+  const visibleNotice=node => matchesNotice(noticeRecord(node),category,year)&&(!term.trim()||match(nodeText(node)));
   const count=contents ? contentCards.filter(n=>matchesCard(n)&&matchesContents({category:n.props['data-category']},category)).length : notices.filter(visibleNotice).length;
   const filterKey=contents ? 'data-content-filter' : 'data-notice-filter';
   const buttons=nodes.flatMap(n=>descendants(n,n=>n.props[filterKey]!==undefined));
@@ -235,12 +257,12 @@ export function ArchivePage({route,nodes}) {
       const target=document.getElementById(id);
       if(!target)return;
       if(notice&&target.matches('.notice-item')){
-        setCategory('all');setYear('all');
+        setCategory('all');setYear('all');setTerm('');
         target.open=true;
       }
       const folder=target.closest('.year-folder');
       if(folder){
-        if(notice&&folder.hidden){setCategory('all');setYear('all');}
+        if(notice&&folder.hidden){setCategory('all');setYear('all');setTerm('');}
         folder.open=true;
         requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
         return;
@@ -270,13 +292,24 @@ export function ArchivePage({route,nodes}) {
     if(node.tag==='section'&&((route==='notice.html'&&cls.has('notice-hero'))||(route==='fanclub.html'&&descendants(node,n=>n.tag==='h1').length))){
       const description=descendants(node,n=>classes(n).has('section-desc'))[0];
       const quote=descendants(node,n=>classes(n).has('quote'))[0];
-      return <CommunityHubHero key={key} fanclub={route==='fanclub.html'} description={nodeText(description)} quote={quote?nodeText(quote):''} className={props.className}/>;
+      const fanclub=route==='fanclub.html';
+      const hero=<CommunityHubHero fanclub={fanclub} description={nodeText(description)} quote={quote?nodeText(quote):''} className={props.className}/>;
+      if(fanclub){
+        const records=nodes.flatMap(n=>descendants(n,n=>classes(n).has('luna-archive-card'))).map(lunaGenerationRecord).filter(Boolean).sort((a,b)=>Number(b.number)-Number(a.number));
+        return <Fragment key={key}>{hero}<V3LunaGenerationIndex records={records}/></Fragment>;
+      }
+      return <Fragment key={key}>{hero}</Fragment>;
     }
     if(route==='fanclub.html'&&node.tag==='img'&&props.src==='assets/images/luna9/LUNA_OFFICIAL_SYMBOL_TRANSPARENT.png'){
       props.src='assets/images/branding/LUNA_OFFICIAL_SYMBOL_TRANSPARENT.png';
       props.width=2048;props.height=2048;props.className='luna-official-symbol';
     }
     if(route==='notice.html'&&cls.has('notice-section'))props.id='notice-archive';
+    if(route==='fanclub.html'&&cls.has('lightstick-v2-feature'))props.id='lightstick';
+    if(route==='fanclub.html'&&cls.has('luna-archive-card')){
+      const record=lunaGenerationRecord(node);
+      if(record)props.id=record.id;
+    }
     if(node.tag==='section'&&((route==='history.html'&&cls.has('history-hero'))||(route==='gallery.html'&&cls.has('gallery-hero'))||(route==='contents.html'&&cls.has('contents-hero')))){
       const title=descendants(node,n=>n.tag==='h1')[0];
       const description=descendants(node,n=>classes(n).has('section-desc')||(route==='contents.html'&&n.tag==='p'&&!classes(n).has('eyebrow')))[0];
@@ -416,6 +449,11 @@ export function ArchivePage({route,nodes}) {
       if(cls.has('contents-filter-status'))children=!expanded?'분류를 선택하면 콘텐츠가 열립니다.':`${label} · ${count}개 기록`;
     }
     if(notice) {
+      if(cls.has('notice-tools'))return <div key={key} className="v3-notice-controls">
+        <div className="v3-notice-query"><div><span className="section-kicker">FIND AN UPDATE</span><label htmlFor="v3-notice-query">공지 제목·키워드 검색</label></div>
+        <div className="v3-notice-search-row"><input id="v3-notice-query" type="search" value={term} disabled={!ready} onChange={e=>setTerm(e.target.value)} placeholder="앨범, 팬클럽, 공연 등"/><button type="button" disabled={!ready} onClick={()=>setTerm('')}>초기화</button></div></div>
+        {createElement(node.tag,props,...children)}
+      </div>;
       if(props.id==='notice-year-filter') {props.value=year;props.disabled=!ready;props.onChange=event=>{
         const value=event.target.value;
         setYear(value);
@@ -436,7 +474,7 @@ export function ArchivePage({route,nodes}) {
           {createElement(node.tag,props,...children)}
         </YearFolder>;
       }
-      if(cls.has('notice-results'))children=`${label} · ${year==='all'?'전체 연도':year} · 공지 ${count}건`;
+      if(cls.has('notice-results'))children=`${label} · ${year==='all'?'전체 연도':year} · 공지 ${count}건${term.trim()?' · 검색: '+term.trim():''}`;
       if(cls.has('notice-empty'))props.hidden=count!==0;
     }
     if(gallery) {

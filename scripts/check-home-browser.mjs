@@ -364,7 +364,17 @@ try {
   assert.equal(await evalPage('getComputedStyle(document.body).backgroundColor'),'rgb(9, 9, 12)');
   assert.equal(await evalPage('document.querySelectorAll(".notice-item").length'),45);
   assert.equal(await evalPage('document.querySelectorAll(".notice-section .year-folder").length'),6);
+  await until(()=>evalPage('[...document.querySelectorAll(".v3-notice-update img")].every(img=>img.naturalWidth>0)'),'official notice thumbnails');
   await screenshot('night-community-notice-desktop');
+  await until(()=>evalPage('!document.querySelector("#v3-notice-query").disabled'),'notice keyword search ready');
+  await evalPage('document.getElementById("v3-notice-query").focus();true');
+  await cdp('Input.insertText',{text:'NIGHT FLIGHT'});
+  await until(()=>evalPage('document.querySelector("#v3-notice-query").value==="NIGHT FLIGHT" && !document.getElementById("luna9-recruitment").hidden && document.getElementById("fever-2031-release").hidden'),'notice keyword filter');
+  await evalPage('document.getElementById("notice-archive").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(400);
+  await screenshot('night-v3-notice-search-desktop');
+  await click('.v3-notice-search-row button');
+  await until(()=>evalPage('document.querySelector("#v3-notice-query").value==="" && !document.getElementById("fever-2031-release").hidden'),'notice keyword reset');
   await click('.community-update[href="#luna9-recruitment"]');
   await until(()=>evalPage('document.getElementById("luna9-recruitment").open && document.getElementById("luna9-recruitment").closest(".year-folder").open'),'LUNA recruitment notice opens');
   await until(()=>evalPage('document.querySelector("#luna9-recruitment img").naturalWidth>0'),'original recruitment poster');
@@ -380,7 +390,18 @@ try {
   await until(()=>evalPage('document.querySelector(".community-logo-heading img").naturalWidth===1254'),'new user-provided LUNA primary logo');
   assert.equal(await evalPage('document.querySelectorAll("#membership .luna-archive-card").length'),9);
   assert.equal(await evalPage('document.querySelectorAll(".luna-fold").length'),6);
+  await until(()=>evalPage('document.querySelectorAll(".v3-luna-index-grid a").length===9'),'nine generation shortcuts');
+  await until(()=>evalPage('[...document.querySelectorAll(".v3-luna-edition-images img")].every(img=>img.naturalWidth>0)'),'NIGHT FLIGHT original kit and recruitment poster');
   await screenshot('night-community-fanclub-desktop');
+  await evalPage('document.querySelector(".v3-luna-index").scrollIntoView({block:"start",behavior:"instant"});true');
+  await until(()=>evalPage('[...document.querySelectorAll(".v3-luna-index-grid img")].every(img=>img.naturalWidth>0)'),'nine original membership images');
+  await delay(450);
+  await screenshot('night-v3-luna-generations-desktop');
+  await click('.v3-luna-index-grid a[href="#luna-generation-1"]');
+  await until(()=>evalPage('location.hash==="#luna-generation-1" && document.getElementById("luna-generation-1").closest(".year-folder").open'),'first membership shortcut opens original record');
+  await delay(450);
+  await screenshot('night-v3-luna-first-desktop');
+  await navigate('/fanclub.html');
   await click('.community-hub-actions a[href="#membership"]');
   await until(()=>evalPage('document.querySelector("#membership").closest(".year-folder").open && document.querySelector(".luna-official-symbol").naturalWidth===2048'),'membership disclosure and new LUNA symbol');
   await delay(600);
@@ -393,11 +414,20 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".community-logo-heading img").naturalWidth===1254'),'mobile LUNA logo');
   await screenshot('night-community-fanclub-mobile');
+  await evalPage('document.querySelector(".v3-luna-index").scrollIntoView({block:"start",behavior:"instant"});true');
+  await delay(550);
+  await screenshot('night-v3-luna-generations-mobile');
+  await click('.v3-luna-index-grid a[href="#luna-generation-9"]');
+  await until(()=>evalPage('location.hash==="#luna-generation-9" && document.getElementById("luna-generation-9").closest(".year-folder").open'),'mobile ninth membership shortcut');
+  await navigate('/fanclub.html');
   await click('.community-hub-actions a[href="#membership"]');
   await until(()=>evalPage('document.querySelector("#membership").closest(".year-folder").open'),'mobile membership link');
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await delay(450);
   await screenshot('night-community-membership-mobile');
+  await click('.community-hub-actions a[href="#lightstick"]');
+  await until(()=>evalPage('document.getElementById("lightstick").closest(".year-folder").open'),'MOONLIGHT shortcut opens original lightstick information');
+  console.log('NIGHT V3 Community: all 45 notices with live keyword and category filters, nine generation shortcuts preserving all original records, supplied LUNA logo and symbol, MOONLIGHT and mobile checked.');
   console.log('NIGHT Community: 45 notices, six year groups, nine memberships, six fanclub sections, user original LUNA PNGs, deep links and mobile checked.');
 
   }
