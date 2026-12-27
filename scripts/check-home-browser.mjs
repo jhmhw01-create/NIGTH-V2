@@ -145,7 +145,10 @@ try {
   assert.equal(await evalPage('document.querySelector("h1").textContent.trim()'),'윤도하');
   assert.equal(await evalPage('getComputedStyle(document.querySelector(".member-profile-hero .portrait img")).objectFit'),'contain');
   assert.equal(await evalPage('document.querySelectorAll(".profile-member-tabs a").length'),6);
+  await until(()=>evalPage('document.querySelector(".v3-member-signature img").naturalWidth===216'),'DOHA original white signature');
   await screenshot('night-profile-doha-desktop');
+  await evalPage('document.querySelector(".v3-member-signature").scrollIntoView({block:"center",behavior:"instant"});true');
+  await delay(400);await screenshot('night-v3-signature-doha-desktop');
   assert.equal(await evalPage('document.querySelector(".v3-member-cover-title p").textContent'),'DOHA');
   assert.equal(await evalPage('document.querySelectorAll(".v3-profile-tabs img").length'),5);
   await click('.v3-profile-quick a[href="#v3-personal-archive"]');
@@ -173,6 +176,9 @@ try {
     await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'V3 original profile portrait '+slug);
     await delay(400);
     await screenshot('night-v3-profile-'+slug+'-desktop');
+    await until(()=>evalPage('document.querySelector(".v3-member-signature img").naturalWidth>0 && document.querySelector(".v3-member-signature img").getAttribute("src")==='+JSON.stringify('assets/images/signatures/white/'+slug.toUpperCase()+'.png')),'original white signature '+slug);
+    await evalPage('document.querySelector(".v3-member-signature").scrollIntoView({block:"center",behavior:"instant"});true');
+    await delay(350);await screenshot('night-v3-signature-'+slug+'-desktop');
   }
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:1300,deviceScaleFactor:1,mobile:true,screenWidth:390,screenHeight:1300});
   await navigate('/about-night.html');
@@ -186,12 +192,17 @@ try {
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await until(()=>evalPage('document.querySelector(".member-profile-hero .portrait img").naturalWidth===1122'),'mobile original portrait');
   await screenshot('night-profile-ihwan-mobile');
+  await until(()=>evalPage('document.querySelector(".v3-member-signature img").naturalWidth===217'),'mobile original IHWAN signature');
+  await evalPage('document.querySelector(".v3-member-signature").scrollIntoView({block:"center",behavior:"instant"});true');
+  assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
+  await delay(350);await screenshot('night-v3-signature-ihwan-mobile');
   await click('.v3-profile-quick a[href="#v3-personal-archive"]');
   await until(()=>evalPage('location.hash==="#v3-personal-archive" && document.querySelector(".v3-personal-card img").naturalWidth>0'),'mobile IHWAN activities');
   assert.equal(await evalPage('document.querySelectorAll(".v3-personal-card").length'),2);
   assert.equal(await evalPage('document.documentElement.scrollWidth<=innerWidth'),true);
   await delay(500);
   await screenshot('night-v3-profile-ihwan-activities-mobile');
+  console.log('NIGHT V3 Signatures: all five original white PNGs, correct member identity, mobile size and placement verified.');
   console.log('NIGHT V3 Profile: artist directory, original five portraits, five personal-archive links, picture navigation, physical modal and mobile verified.');
   console.log('NIGHT Profile: group hub, all five canonical member pages, physical modal, personal archive links, and mobile layout verified.');
   // MUSIC hubs retain the canonical album/track lists and deep-link behavior.

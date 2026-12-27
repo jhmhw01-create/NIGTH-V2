@@ -1,7 +1,7 @@
 import {catalogQuery} from './catalogQuery.mjs';
 import {ArchiveHubTabs} from './ArchiveHubTabs.jsx';
 import {V3MusicShelf,V3MusicQuickIndex} from './V3Music.jsx';
-import {v3ProfileFor,V3ProfileTabs,V3PersonalHighlights} from './V3Profile.jsx';
+import {v3ProfileFor,V3ProfileTabs,V3PersonalHighlights,V3MemberSignature} from './V3Profile.jsx';
 import {createElement,Fragment,useEffect,useRef,useState} from 'react';
 import {medleyClassName} from './medley.mjs';
 import {FeverVideo} from './FeverVideo.jsx';
@@ -333,6 +333,7 @@ export function ArchivePage({route,nodes}) {
     }
     if(v3Member&&cls.has('member-profile-copy')){
       children.unshift(<div key="v3-member-name" className="v3-member-cover-title"><span>MEMBER {v3Member.number} / 05 · OFFICIAL PROFILE</span><p>{v3Member.name}</p></div>);
+      children.push(<V3MemberSignature key="v3-member-signature" member={v3Member}/>);
       children.push(<nav key="v3-member-links" className="v3-profile-quick" aria-label="멤버 상세 기록 바로가기"><a href="#physical-profile">PHYSICAL PROFILE</a><a href="#v3-personal-archive">PERSONAL ARCHIVE</a></nav>);
     }
     if(v3Member&&cls.has('portrait')&&node.tag==='div'){

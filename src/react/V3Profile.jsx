@@ -1,4 +1,5 @@
 import {jiwooFilmography} from '../data/jiwooFilmography.mjs';
+import memberSignatures from '../data/member-signatures.json';
 
 const profiles=[
  {slug:'doha',number:'01',name:'DOHA',activities:[{title:'PLAY ON',kind:'VARIETY · SPORTS',href:'doha-play-on.html',src:'assets/images/DOHA-PLAY-ON/01-doha-play-on-temporary-member.webp',alt:'도하 PLAY ON 공식 기록'}]},
@@ -25,4 +26,10 @@ export function V3PersonalHighlights({member}){
    </div>
    <div className="v3-personal-more"><a href="luxury-brand-ambassador-2030.html">2030 LUXURY BRAND AMBASSADOR ↗</a><a href="five-voices.html">FIVE VOICES · INTERVIEW ↗</a></div>
  </div></section>;
+}
+
+export function V3MemberSignature({member}){
+ const signature=memberSignatures[member.name];
+ if(!signature)return null;
+ return <figure className="v3-member-signature"><figcaption><span>OFFICIAL SIGNATURE</span><strong>{member.name}</strong></figcaption><img src={signature.white} alt={member.name+' 공식 사인'} width={signature.width} height={signature.height} decoding="async"/></figure>;
 }
