@@ -6,7 +6,7 @@ import {reactRoutes} from '../src/react/routes.mjs';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const output = join(root, 'dist');
-const productionBase = 'https://jhmhw01-create.github.io/NIGTH-V2/';
+const productionBase = 'https://jhmhw01-create.github.io/NIGHT-V3/';
 const legacyRedirects = ['member-taehun.html'];
 
 const attrs = (node) => Object.fromEntries((node.attrs || []).map(({name, value}) => [name, value]));
@@ -31,6 +31,8 @@ const expectedFiles = [...reactRoutes, ...legacyRedirects].sort();
 assert.deepEqual(files, expectedFiles, 'dist HTML must contain every canonical route and only the known legacy redirect');
 
 const sitemap = await readFile(join(output, 'sitemap.xml'), 'utf8');
+const robots=await readFile(join(output,'robots.txt'),'utf8');
+assert.ok(robots.includes('Sitemap: '+productionBase+'sitemap.xml'),'robots must reference the V3 sitemap');
 const sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => match[1] === productionBase ? 'index.html' : match[1].replace(productionBase, ''))
   .sort();
@@ -58,6 +60,8 @@ for (const route of reactRoutes) {
   assert.ok(descriptions[0].content?.trim(), `${route}: meta description must not be empty`);
   const canonicalUrl = route === 'index.html' ? productionBase : `${productionBase}${route}`;
   assert.deepEqual(canonical.map((entry) => entry.href), [canonicalUrl], `${route}: canonical URL mismatch`);
+  assert.deepEqual(metas.filter(entry=>entry.property==='og:url').map(entry=>entry.content),[canonicalUrl],route+': Open Graph URL mismatch');
+  for(const item of metas.filter(entry=>['og:image','twitter:image'].includes(entry.property)||entry.name==='twitter:image'))assert.ok(item.content.startsWith(productionBase+'assets/images/'),route+': social image must point to V3');
   assert.equal(mains.length, 1, `${route}: expected one main landmark`);
   assert.equal(h1s.length, 1, `${route}: expected one h1`);
 

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 3,
   "summary": {
-    "images": 2921,
-    "bytes": 340393905,
+    "images": 2931,
+    "bytes": 340466828,
     "exactDuplicateGroups": 0,
-    "literalReferenceFound": 2591,
+    "literalReferenceFound": 2601,
     "knownDynamic": 330,
     "dynamicReviewRequired": 0,
     "emptyFiles": 0
@@ -1915,6 +1915,14 @@
     "assets/images/selfie": {
       "files": 26,
       "bytes": 3435684
+    },
+    "assets/images/signatures/navy": {
+      "files": 5,
+      "bytes": 36876
+    },
+    "assets/images/signatures/white": {
+      "files": 5,
+      "bytes": 36047
     },
     "assets/images/sometime": {
       "files": 75,

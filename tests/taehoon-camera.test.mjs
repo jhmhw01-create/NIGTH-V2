@@ -36,7 +36,7 @@ test('TAEHOON member entry follows KEYWORDS and precedes member navigation witho
 
 test('TAEHOON has one canonical route, neutral metadata and a stories search record for all required terms',()=>{
   assert(personalRoutes.includes(route));assert.equal(reactRoutes.filter(r=>r===route).length,1);
-  const head=enhanceHead(page);assert.match(head,/rel="canonical" href="https:\/\/jhmhw01-create.github.io\/NIGTH-V2\/taehoon-camera-on-off.html"/);
+  const head=enhanceHead(page);assert.match(head,/rel="canonical" href="https:\/\/jhmhw01-create.github.io\/NIGHT-V3\/taehoon-camera-on-off.html"/);
   assert.match(head,/og:image:width" content="1536/);assert.match(head,/og:image:height" content="1024/);
   const copy=page.headHtml.match(/<title>(.*?)<\/title>/)[1]+page.headHtml.match(/name="description" content="([^"]*)"/)[1];
   assert.doesNotMatch(copy,/20\d\d|EVERY|CAMERA · CONTENT|TAEHOON.S CAMERA ON-OFF/);

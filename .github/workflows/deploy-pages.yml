@@ -1,4 +1,4 @@
-name: Deploy NIGHT V2
+name: Deploy NIGHT V3 (independent repository)
 
 on:
   push:
@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   build:
+    # The V3 preview branch must never deploy to the original V2 Pages environment.
+    if: github.repository == 'jhmhw01-create/NIGHT-V3' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -42,6 +44,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.repository == 'jhmhw01-create/NIGHT-V3' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

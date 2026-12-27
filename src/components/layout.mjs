@@ -6,7 +6,7 @@ export const navigation = [
   ['NOTICE', 'notice.html'], ['FANCLUB', 'fanclub.html']
 ];
 const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const siteUrl = 'https://jhmhw01-create.github.io/NIGTH-V2/';
+const siteUrl = 'https://jhmhw01-create.github.io/NIGHT-V3/';
 const defaultDescription = 'NIGHT 공식 홈페이지. 그룹과 멤버, 음악, 공연, LUNA 및 공식 콘텐츠를 확인하세요.';
 const defaultImage = siteUrl + 'assets/images/home-hero-night.webp';
 const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080812'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='%23eeeae2'%3EN%3C/text%3E%3C/svg%3E";

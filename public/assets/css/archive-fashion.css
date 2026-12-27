@@ -111,3 +111,28 @@ body.archive-explorer .site-footer{background:#09090c;border-top-color:var(--lin
   body.archive-explorer #archive-filters button{padding:10px 8px;font-size:12px}
   body.archive-explorer .archive-result-card{padding:12px;gap:12px}
 }
+
+/* V3 integrated search: query console lives beside the archive introduction. */
+body.archive-explorer .v3-search-intro{padding:25px 0 32px}
+body.archive-explorer .v3-search-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;align-items:stretch}
+body.archive-explorer .v3-search-copy{min-width:0;border:1px solid #3b3945;background:linear-gradient(145deg,#171620,#101015 60%,#0d0d12);padding:clamp(24px,3.8vw,50px)}
+body.archive-explorer .v3-archive-number{display:block;color:#c0b2e1;font-size:10px;letter-spacing:.16em;line-height:1.7;margin:0 0 18px}
+body.archive-explorer .v3-search-copy .section-title{font:400 clamp(45px,5vw,76px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:12px 0 18px;color:#f0edf6;overflow-wrap:normal}
+body.archive-explorer .v3-search-copy .search-scope{color:#ddd5e8;border-top:1px solid #464352;padding-top:18px;line-height:1.85}
+body.archive-explorer .v3-search-console{min-width:0;background:#111116;border:1px solid #3b3945;border-left:0;padding:clamp(24px,3.8vw,50px)}
+body.archive-explorer .v3-search-console>.section-kicker{color:#c0b2e1}
+body.archive-explorer .v3-search-console h2{font:400 clamp(37px,4.5vw,62px)/1.1 Georgia,serif;margin:12px 0 15px;color:#f0edf6}
+body.archive-explorer .v3-search-console>p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 18px}
+body.archive-explorer .v3-search-console #archive-search-form{padding:16px;background:#17151e;border-color:#4f485d}
+body.archive-explorer .v3-search-console .search-suggestions{margin:16px 0}
+body.archive-explorer .v3-search-results-jump{display:inline-flex;min-height:44px;align-items:center;color:#d5c8ee;border-bottom:1px solid #81739f;font-size:11px;letter-spacing:.10em;text-decoration:none;margin-top:6px}
+body.archive-explorer .archive-page-tabs a[aria-current="page"]{background:#24202f;border-color:#aa9bd0;color:#f2eafb}
+body.archive-explorer .v3-archive-results{padding-top:0;scroll-margin-top:108px}
+body.archive-explorer .v3-results-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;border-top:1px solid #3b3945;padding:22px 0 16px;margin:0 0 6px}
+body.archive-explorer .v3-results-heading h2{font:400 clamp(32px,4vw,52px)/1.12 Georgia,serif;color:#f0edf6;margin:8px 0 0}
+body.archive-explorer .v3-results-heading p{color:var(--muted);font-size:13px;line-height:1.7;max-width:440px;margin:0}
+body.archive-explorer #archive-filters{background:#111116;padding:14px;border:1px solid #3b3945}
+body.archive-explorer #archive-filters button[aria-pressed=true]{border-color:#aa9bd0}
+body.archive-explorer .archive-result-card:hover{border-color:#aa9bd0}
+@media(max-width:860px){body.archive-explorer .v3-search-grid{grid-template-columns:minmax(0,1fr)}body.archive-explorer .v3-search-console{border-left:1px solid #3b3945;border-top:0;padding:24px}body.archive-explorer .v3-search-copy{padding:24px}body.archive-explorer .v3-results-heading{align-items:start;flex-direction:column;gap:12px}}
+@media(max-width:540px){body.archive-explorer .v3-search-copy,body.archive-explorer .v3-search-console{padding:20px 16px}body.archive-explorer .v3-search-copy .section-title{font-size:clamp(39px,10vw,52px)}body.archive-explorer .v3-search-console #archive-search-form{padding:12px}body.archive-explorer #archive-filters{padding:12px}}
