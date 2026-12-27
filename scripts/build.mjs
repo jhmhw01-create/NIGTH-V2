@@ -10,6 +10,7 @@ import {auditLegacyAssets} from './audit-legacy-assets.mjs';
 import {normalizeSeasonGreetingsPage} from './season-greetings-normalization.mjs';
 import {syncHubPage} from './hub-sync.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
+const siteBase = 'https://jhmhw01-create.github.io/NIGHT-V3/';
 const output = join(root, 'dist');
 await mkdir(output, {recursive:true});
 const pagesDir = join(root, 'src/pages');
@@ -32,7 +33,7 @@ for (const file of pages.filter(file => file.endsWith('.json')).sort()) {
 const legacyMemberRedirects = {'member-taehun.html':'member-taehoon.html'};
 for (const [legacyRoute, canonicalRoute] of Object.entries(legacyMemberRedirects)) {
   if (routes.has(legacyRoute)) throw Error('Legacy redirect conflicts with route: ' + legacyRoute);
-  await writeFile(join(output, legacyRoute),`<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>TAEHOON — NIGHT</title><link rel="canonical" href="${canonicalRoute}"/><meta http-equiv="refresh" content="0; url=${canonicalRoute}"/></head><body><p><a href="${canonicalRoute}">TAEHOON profile</a></p></body></html>`,'utf8');
+  await writeFile(join(output, legacyRoute),`<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>TAEHOON — NIGHT</title><link rel="canonical" href="${siteBase}${canonicalRoute}"/><meta http-equiv="refresh" content="0; url=${canonicalRoute}"/></head><body><p><a href="${canonicalRoute}">TAEHOON profile</a></p></body></html>`,'utf8');
 }
 await cp(join(root,'public'),output,{recursive:true});
 // Store the movie in transfer-sized parts, but serve one seekable fast-start MP4.
@@ -61,7 +62,6 @@ for(let i=0;i<27;i++){
 if(medleyHash.digest('hex')!=='383bc91bd5f21071ccbdde51001261fc8eb6c447080700c8efb0436db99d3f55'){
   throw new Error('Medley MP4 integrity check failed');
 }
-const siteBase = 'https://jhmhw01-create.github.io/NIGTH-V2/';
 const sitemapUrls = [...routes].sort().map(route => route === 'index.html' ? siteBase : siteBase + route);
 await writeFile(join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`,'utf8');
 await writeFile(join(output,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${siteBase}sitemap.xml\n`,'utf8');

@@ -1,9 +1,9 @@
-# NIGHT V2
+# NIGHT V3
 
 NIGHT의 공식 웹 아카이브입니다.
 기존 NIGHT 콘텐츠와 이후 개편 내용을 하나의 멀티페이지 사이트로 통합하며, 기존 페이지 주소와 아카이브 콘텐츠를 최대한 보존한 상태에서 React 기반 공통 구조로 관리합니다.
 
-Repository: https://github.com/jhmhw01-create/NIGTH-V2
+Repository: https://github.com/jhmhw01-create/NIGHT-V3
 
 ## 현재 구조
 
@@ -131,13 +131,13 @@ STORE는 NIGHT 세계관의 가상 MD 아카이브입니다. 기존 상품 데�
 
 이 저장소는 GitHub Pages에 자동 배포됩니다.
 
-https://jhmhw01-create.github.io/NIGTH-V2/
+https://jhmhw01-create.github.io/NIGHT-V3/
 
 현재 운영 흐름은 최신 `main` 확인 → 수정 → 전체 검증 → `main` 반영 → Pages 배포 → 운영 확인입니다. Pull Request는 선택 사항이며 배포 필수 조건이 아닙니다.
 
 `main`에 변경사항을 반영하면 GitHub Actions가 Node.js 22에서 `npm ci` → 자동/접근성 테스트 → 커밋된 미디어 기준 검증 → 빌드·pre-render·사이트/레거시 감사 → 배포 결과물 검증 순서로 실행합니다. 모든 gate가 성공한 현재 커밋의 `dist`만 Pages artifact로 업로드하고 배포합니다. 미디어 및 레거시 감사 기준은 CI가 자동 갱신하지 않으므로 기준 변경은 로컬에서 diff를 검토해 함께 커밋해야 합니다.
 
-ZIP 파일 자체를 저장소에 올리는 대신 프로젝트 내부 파일과 폴더를 버전 관리합니다. 기존 NIGHT 저장소에는 덮어쓰지 않으며 대상 저장소는 실제 주소대로 `NIGTH-V2`를 사용합니다.
+ZIP 파일 자체를 저장소에 올리는 대신 프로젝트 내부 파일과 폴더를 버전 관리합니다. 기존 `NIGTH-V2` 공식 홈페이지와 별개의 `NIGHT-V3` 저장소에서만 배포합니다. V3 미리보기 브랜치를 원래 저장소에서 실행하더라도 배포 작업은 건너뜁니다. 새 저장소의 GitHub Pages Source를 GitHub Actions로 설정한 뒤 V3 소스를 main에 반영합니다.
 
 ## 검수 원칙
 

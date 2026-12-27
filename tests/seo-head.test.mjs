@@ -11,7 +11,7 @@ test('SEO fallback gives core routes distinct canonical descriptions',()=>{
   assert.match(woohyun,/메인댄서 WOOHYUN 성우현의 공식 프로필/);
   assert.match(history,/데뷔부터 현재까지 주요 앨범, 공연, 팬클럽과 활동 기록/);
   assert.notEqual(woohyun.match(/name="description" content="([^"]+)"/)?.[1],history.match(/name="description" content="([^"]+)"/)?.[1]);
-  assert.match(woohyun,/rel="canonical" href="https:\/\/jhmhw01-create\.github\.io\/NIGTH-V2\/member-woohyun\.html"/);
+  assert.match(woohyun,/rel="canonical" href="https:\/\/jhmhw01-create\.github\.io\/NIGHT-V3\/member-woohyun\.html"/);
 });
 
 test('authored description remains the source for social metadata',()=>{
@@ -38,6 +38,6 @@ test('SEO enhancement never duplicates canonical, Open Graph or Twitter tags',()
 
 test('home canonical resolves to the site root',()=>{
   const head=enhanceHead(page('index.html','NIGHT — Official Website'));
-  assert.match(head,/rel="canonical" href="https:\/\/jhmhw01-create\.github\.io\/NIGTH-V2\/"/);
-  assert.doesNotMatch(head,/NIGTH-V2\/index\.html/);
+  assert.match(head,/rel="canonical" href="https:\/\/jhmhw01-create\.github\.io\/NIGHT-V3\/"/);
+  assert.doesNotMatch(head,/NIGHT-V3\/index\.html/);
 });
